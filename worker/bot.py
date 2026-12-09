@@ -8,6 +8,7 @@ posts that editors scheduled in the web app to the channel.
 
 import logging
 import os
+from contextlib import closing
 import sqlite3
 import sys
 
@@ -43,7 +44,9 @@ def database_status() -> str:
         return "database file not found (has the web service run migrations?)"
     try:
         # Open read-only: the worker must not create or change the schema.
-        with sqlite3.connect(f"file:{DATABASE_PATH}?mode=ro", uri=True) as conn:
+        # closing(): "with connect()" alone ends a transaction but leaves the
+        # file open.
+        with closing(sqlite3.connect(f"file:{DATABASE_PATH}?mode=ro", uri=True)) as conn:
             (tables,) = conn.execute(
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table'"
             ).fetchone()
@@ -98,9 +101,10 @@ def main() -> None:
     if not token:
         logger.error(
             "TELEGRAM_BOT_TOKEN is not set. Get a token from @BotFather, "
-            "put it in the .env file and restart the worker."
+            "put it in the .env file and run: docker compose up -d worker"
         )
-        sys.exit(1)
+        # Exit code 0: Docker restarts the worker only after a real crash.
+        sys.exit(0)
 
     logger.info("Starting worker, %s", database_status())
 
@@ -113,7 +117,9 @@ def main() -> None:
     else:
         logger.info("TELEGRAM_DISCUSSION_GROUP_ID is not set: comments cannot be "
                     "switched off per post.")
-    application.run_polling(allowed_updates=Update.ALL_TYPES)
+    # bootstrap_retries=-1: if Telegram cannot be reached at start (no
+    # internet yet), keep trying instead of exiting.
+    application.run_polling(allowed_updates=Update.ALL_TYPES, bootstrap_retries=-1)
 
 
 if __name__ == "__main__":

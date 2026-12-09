@@ -15,6 +15,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
+from baskets.models import Basket, BasketItem
 from catalog.models import Category, Price, Product
 from locations.models import City, District, Store
 
@@ -57,6 +58,15 @@ CATEGORIES = {
 }
 
 # (name, brand, category slug, unit, unit size, base price in so'm)
+# Demo basket: (product name, brand) -> quantity.
+DEMO_BASKET = {
+    ("Non (patir)", ""): 7,
+    ("Sut 2.5%", "Musaffo"): 3,
+    ("Shakar", ""): 1,
+    ("Kartoshka", ""): 2,
+    ("Piyoz", ""): 1,
+}
+
 PRODUCTS = [
     ("Sut 3.2%", "Nestle", "sut", "l", "0.9", 13500),
     ("Sut 2.5%", "Musaffo", "sut", "l", "1", 11000),
@@ -113,6 +123,7 @@ class Command(BaseCommand):
         else:
             history, promos = self.seed_prices(products, options["days"], rng)
             self.stdout.write(f"Prices: {history} history rows, {promos} promotions.")
+        self.seed_basket()
         self.stdout.write(
             self.style.SUCCESS(
                 f"Locations: {len(cities)} cities, {Store.objects.count()} stores. "
@@ -200,6 +211,17 @@ class Command(BaseCommand):
             )
         Price.objects.bulk_create(promos)
         return len(rows), len(promos)
+
+    def seed_basket(self):
+        """A weekly shopping basket, so the comparison page has data."""
+        basket, created = Basket.objects.get_or_create(
+            name="Haftalik savat",
+            defaults={"description": "Bir haftalik asosiy mahsulotlar"},
+        )
+        if created:
+            for (name, brand), quantity in DEMO_BASKET.items():
+                product = Product.objects.get(name=name, brand=brand)
+                BasketItem.objects.create(basket=basket, product=product, quantity=quantity)
 
 
 def _round(price):

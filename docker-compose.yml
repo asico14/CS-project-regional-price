@@ -33,6 +33,9 @@ services:
     depends_on:
       web:
         condition: service_healthy
+    # Start again after a crash. Without a token the worker exits with
+    # code 0, so it is not restarted in a loop.
+    restart: on-failure
 
 volumes:
   data:

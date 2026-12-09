@@ -1,10 +1,12 @@
 from datetime import timedelta
 
+from django.conf import settings
 from django.db import connection
 from django.db.models import Max, Q
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
+from django.views.static import serve
 
 from catalog.models import Price, Product
 from locations.models import Store
@@ -72,3 +74,13 @@ def health(request):
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
     return JsonResponse({"status": "ok", "database": "ok"})
+
+
+@staff_required
+def media(request, path):
+    """Uploaded post photos, for the preview in the post editor.
+
+    Staff only, with or without DEBUG; subscribers get the photos from
+    Telegram. MEDIA_ROOT is read on each request so tests can change it.
+    """
+    return serve(request, path, document_root=settings.MEDIA_ROOT)

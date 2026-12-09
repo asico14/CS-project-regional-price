@@ -106,8 +106,10 @@ class StartSchedulerTests(unittest.TestCase):
         original = os.environ.pop("TELEGRAM_BOT_TOKEN", None)
         if original is not None:
             self.addCleanup(os.environ.__setitem__, "TELEGRAM_BOT_TOKEN", original)
-        with self.assertRaises(SystemExit), self.assertLogs("worker", "ERROR"):
+        with self.assertRaises(SystemExit) as stop, self.assertLogs("worker", "ERROR"):
             bot.main()
+        # Code 0, so Docker's "restart: on-failure" does not loop.
+        self.assertEqual(stop.exception.code, 0)
 
 
 if __name__ == "__main__":

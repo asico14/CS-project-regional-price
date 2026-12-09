@@ -8,6 +8,7 @@ from django.test import RequestFactory, TestCase
 from django.urls import reverse
 from django.views import View
 
+from baskets.models import Basket
 from catalog.models import Price, Product
 from locations.models import City, Store
 
@@ -85,6 +86,8 @@ class SeedDemoTests(TestCase):
             (City.objects.count(), Store.objects.count(), Product.objects.count()),
         )
         self.assertEqual(counts[0], 5)
+        basket = Basket.objects.get(name="Haftalik savat")  # created once
+        self.assertEqual(basket.items.count(), 5)
         for store in Store.objects.select_related("district"):
             self.assertEqual(store.district.city_id, store.city_id)
 
