@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Generate a post · Regional Price & Deals{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Generate a post" %} · Regional Price & Deals{% endblock %}
 {% block content %}
 <div class="page-head">
   <div>
-    <h1>Generate a post</h1>
-    <span class="muted">Builds a draft from the current prices. You can edit it before it is scheduled.</span>
+    <h1>{% translate "Generate a post" %}</h1>
+    <span class="muted">{% translate "Builds a draft from the current prices. You can edit it before it is scheduled." %}</span>
   </div>
-  <a class="btn" href="{% url 'posts:post_list' %}">All posts</a>
+  <a class="btn" href="{% url 'posts:post_list' %}">{% translate "All posts" %}</a>
 </div>
 <div class="grid">
   {% for form in forms %}
@@ -17,7 +18,7 @@
       {% csrf_token %}
       <input type="hidden" name="kind" value="{{ form.kind }}">
       {% include "core/form_fields.html" %}
-      <button class="btn primary" type="submit">Generate draft</button>
+      <button class="btn primary" type="submit">{% translate "Generate draft" %}</button>
     </form>
   </section>
   {% endfor %}

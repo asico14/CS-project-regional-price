@@ -1,7 +1,7 @@
-{% if is_paginated %}
-<nav class="pagination" aria-label="Pages">
-  {% if page_obj.has_previous %}<a class="btn" href="?{% if filter_params %}{{ filter_params }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
-  <span class="muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.paginator.count }} total</span>
-  {% if page_obj.has_next %}<a class="btn" href="?{% if filter_params %}{{ filter_params }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+{% load i18n %}{% if is_paginated %}
+<nav class="pagination" aria-label="{% translate 'Pages' %}">
+  {% if page_obj.has_previous %}<a class="btn" href="?{% if filter_params %}{{ filter_params }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← {% translate "Previous" %}</a>{% endif %}
+  <span class="muted">{% blocktranslate with number=page_obj.number pages=page_obj.paginator.num_pages total=page_obj.paginator.count %}Page {{ number }} of {{ pages }} · {{ total }} total{% endblocktranslate %}</span>
+  {% if page_obj.has_next %}<a class="btn" href="?{% if filter_params %}{{ filter_params }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% translate "Next" %} →</a>{% endif %}
 </nav>
 {% endif %}

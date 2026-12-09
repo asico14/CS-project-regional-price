@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: regional-price\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 01:50+0500\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-12-09 12:00+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: uz\n"
@@ -203,3 +203,586 @@ msgstr "⏳ %(promo_until)s gacha amal qiladi"
 #, python-format
 msgid "📍 Address: %(address)s"
 msgstr "📍 Manzil: %(address)s"
+
+#, python-format
+msgid "%(counter)s price already entered for this day"
+msgid_plural "%(counter)s prices already entered for this day"
+msgstr[0] "Bu kun uchun %(counter)s ta narx allaqachon kiritilgan"
+
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s ta mahsulot"
+
+#, python-format
+msgid "%(counter)s store compared"
+msgid_plural "%(counter)s stores compared"
+msgstr[0] "%(counter)s ta do'kon solishtirildi"
+
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s kun"
+
+#, python-format
+msgid "%(total)s without missing"
+msgstr "yetishmaganlarsiz %(total)s"
+
+msgid "Active"
+msgstr "Faol"
+
+msgid "Add product"
+msgstr "Mahsulot qo'shish"
+
+msgid "Add products"
+msgstr "Mahsulot qo'shing"
+
+msgid "Address"
+msgstr "Manzil"
+
+msgid "All"
+msgstr "Hammasi"
+
+msgid "All categories"
+msgstr "Barcha toifalar"
+
+msgid "All cities"
+msgstr "Barcha shaharlar"
+
+msgid "All posts"
+msgstr "Barcha postlar"
+
+msgid ""
+"Allow comments under the post (needs a discussion group linked to the "
+"channel)."
+msgstr ""
+"Post ostida izohlarga ruxsat berish (kanalga bog'langan muhokama guruhi "
+"kerak)."
+
+msgid "Announces a store whose prices the channel now tracks."
+msgstr "Kanal endi narxlarini kuzatadigan do'konni e'lon qiladi."
+
+msgid "Basket"
+msgstr "Savat"
+
+msgid "Basket comparison"
+msgstr "Savatlarni solishtirish"
+
+msgid "Basket comparison post"
+msgstr "Savat solishtirish posti"
+
+#, python-format
+msgid "Basket “%(basket)s” saved."
+msgstr "“%(basket)s” savati saqlandi."
+
+msgid "Brand"
+msgstr "Brend"
+
+msgid ""
+"Builds a draft from the current prices. You can edit it before it is "
+"scheduled."
+msgstr ""
+"Joriy narxlardan qoralama tuzadi. Rejalashtirishdan oldin uni tahrirlashingiz"
+" mumkin."
+
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+msgid "Category"
+msgstr "Toifa"
+
+msgid "Change store or day"
+msgstr "Do'kon yoki kunni o'zgartirish"
+
+msgid "Cheapest"
+msgstr "Eng arzon"
+
+msgid "Choose the store you visited and the day the prices were seen."
+msgstr "Borgan do'koningizni va narxlar ko'rilgan kunni tanlang."
+
+msgid "Choose when to publish the post."
+msgstr "Post qachon chop etilishini tanlang."
+
+msgid "City"
+msgstr "Shahar"
+
+msgid "Comments"
+msgstr "Izohlar"
+
+msgid "Contents"
+msgstr "Tarkibi"
+
+msgid "Continue"
+msgstr "Davom etish"
+
+msgid "Current prices"
+msgstr "Joriy narxlar"
+
+msgid "Current prices of one product, cheapest store first."
+msgstr "Bitta mahsulotning joriy narxlari, eng arzon do'kon birinchi."
+
+msgid "Date"
+msgstr "Sana"
+
+msgid "Description"
+msgstr "Tavsif"
+
+msgid "Details"
+msgstr "Tafsilotlar"
+
+msgid "District"
+msgstr "Tuman"
+
+msgid "Draft"
+msgstr "Qoralama"
+
+msgid "Draft generated: check the text, then schedule it."
+msgstr "Qoralama tayyor: matnni tekshiring, so'ng rejalashtiring."
+
+#, python-format
+msgid "Draft “%(post)s” saved."
+msgstr "“%(post)s” qoralamasi saqlandi."
+
+msgid "Edit"
+msgstr "Tahrirlash"
+
+msgid "Edit basket"
+msgstr "Savatni tahrirlash"
+
+#, python-format
+msgid "Edit basket: %(basket)s"
+msgstr "Savatni tahrirlash: %(basket)s"
+
+msgid "Edit post"
+msgstr "Postni tahrirlash"
+
+msgid "Edit product"
+msgstr "Mahsulotni tahrirlash"
+
+#, python-format
+msgid "Edit product: %(object)s"
+msgstr "Mahsulotni tahrirlash: %(object)s"
+
+#, python-format
+msgid "Edit store: %(object)s"
+msgstr "Do'konni tahrirlash: %(object)s"
+
+msgid "Enter the price too."
+msgstr "Narxni ham kiriting."
+
+msgid "Extra hashtags"
+msgstr "Qo'shimcha heshteglar"
+
+msgid "Extra hashtags, separated by commas, e.g. \"sut, chegirma\"."
+msgstr "Qo'shimcha heshteglar, vergul bilan ajratilgan, masalan \"sut, chegirma\"."
+
+msgid "Filter"
+msgstr "Saralash"
+
+msgid "Generate"
+msgstr "Yaratish"
+
+msgid "Generate draft"
+msgstr "Qoralama yaratish"
+
+msgid "How much one item contains, e.g. 0.9 for a 0.9 l bottle."
+msgstr "Bitta mahsulotda qancha bor, masalan 0,9 l shisha uchun 0.9."
+
+msgid "Lang"
+msgstr "Til"
+
+msgid "Last"
+msgstr "Oxirgi"
+
+msgid "Leave a comment"
+msgstr "Izoh qoldirish"
+
+msgid "Leave empty to publish as soon as possible."
+msgstr "Imkon qadar tezroq chop etish uchun bo'sh qoldiring."
+
+msgid "Length:"
+msgstr "Uzunligi:"
+
+msgid "Life hack"
+msgstr "Layfxak"
+
+msgid "Make a post"
+msgstr "Post tayyorlash"
+
+msgid "Make a price post"
+msgstr "Narx posti tayyorlash"
+
+msgid "Most expensive"
+msgstr "Eng qimmat"
+
+msgid "Move back to drafts"
+msgstr "Qoralamalarga qaytarish"
+
+msgid "Must be above the promotion price."
+msgstr "Aksiya narxidan yuqori bo'lishi kerak."
+
+msgid "Must be above zero."
+msgstr "Noldan katta bo'lishi kerak."
+
+msgid "Name"
+msgstr "Nomi"
+
+msgid "New basket"
+msgstr "Yangi savat"
+
+msgid "New product"
+msgstr "Yangi mahsulot"
+
+msgid "New store post"
+msgstr "Yangi do'kon posti"
+
+msgid "Next"
+msgstr "Keyingi"
+
+msgid "No active products in this category."
+msgstr "Bu toifada faol mahsulotlar yo'q."
+
+msgid ""
+"No baskets yet. A basket is a shopping list whose total is compared between "
+"stores."
+msgstr ""
+"Hozircha savatlar yo'q. Savat bu xarid ro'yxati bo'lib, uning jami narxi "
+"do'konlar o'rtasida solishtiriladi."
+
+msgid "No posts here yet."
+msgstr "Bu yerda hozircha postlar yo'q."
+
+msgid "No price history for this period."
+msgstr "Bu davr uchun narxlar tarixi yo'q."
+
+msgid "No prices recorded yet."
+msgstr "Hozircha narxlar kiritilmagan."
+
+msgid "No products match the filter."
+msgstr "Saralashga mos mahsulot topilmadi."
+
+msgid "No store has prices for the products of this basket."
+msgstr "Hech bir do'konda bu savatdagi mahsulotlar narxi yo'q."
+
+msgid "No store has prices for these products."
+msgstr "Hech bir do'konda bu mahsulotlar narxi yo'q."
+
+msgid "No store in this city has prices for these products."
+msgstr "Bu shahardagi hech bir do'konda bu mahsulotlar narxi yo'q."
+
+msgid "No stores yet."
+msgstr "Hozircha do'konlar yo'q."
+
+#, python-format
+msgid ""
+"Not sold in any compared store: %(products)s. These are left out of every "
+"total."
+msgstr ""
+"Solishtirilgan do'konlarning hech birida sotilmaydi: %(products)s. Ular jami "
+"summaga kiritilmagan."
+
+msgid "Nothing to save: all price fields were empty."
+msgstr "Saqlash uchun hech narsa yo'q: barcha narx maydonlari bo'sh."
+
+#, python-format
+msgid "Older than %(stale_days)s days"
+msgstr "%(stale_days)s kundan eski"
+
+msgid "One running promotion: new price, old price, discount and end date."
+msgstr "Bitta joriy aksiya: yangi narx, eski narx, chegirma va tugash sanasi."
+
+msgid "Only promotions have an end date."
+msgstr "Tugash sanasi faqat aksiyalarda bo'ladi."
+
+msgid "Optional photo. With a photo the text limit is 1024 characters."
+msgstr "Ixtiyoriy rasm. Rasm bilan matn chegarasi 1024 belgi."
+
+msgid "Optional. Must be a district of the chosen city."
+msgstr "Ixtiyoriy. Tanlangan shaharning tumani bo'lishi kerak."
+
+msgid "Optional: the city the post is about (adds a hashtag)."
+msgstr "Ixtiyoriy: post qaysi shahar haqida (heshteg qo'shadi)."
+
+#, python-format
+msgid "Page %(number)s of %(pages)s · %(total)s total"
+msgstr "%(number)s / %(pages)s sahifa · jami %(total)s"
+
+msgid "Pages"
+msgstr "Sahifalar"
+
+#, python-format
+msgid "Per %(unit)s"
+msgstr "1 %(unit)s uchun"
+
+msgid "Photo"
+msgstr "Rasm"
+
+msgid "Post"
+msgstr "Post"
+
+msgid "Previous"
+msgstr "Oldingi"
+
+msgid "Price history"
+msgstr "Narxlar tarixi"
+
+msgid "Price history chart"
+msgstr "Narxlar tarixi grafigi"
+
+msgid "Price post"
+msgstr "Narx posti"
+
+msgid "Price tracking"
+msgstr "Narxlarni kuzatish"
+
+msgid "Price, so'm"
+msgstr "Narx, so'm"
+
+msgid "Prices cannot be entered for future days."
+msgstr "Kelajakdagi kunlar uchun narx kiritib bo'lmaydi."
+
+#, python-format
+msgid "Prices seen on %(day)s"
+msgstr "%(day)s kuni ko'rilgan narxlar"
+
+msgid "Prices to save:"
+msgstr "Saqlanadigan narxlar:"
+
+msgid "Product"
+msgstr "Mahsulot"
+
+msgid "Product review"
+msgstr "Mahsulot sharhi"
+
+#, python-format
+msgid "Product “%(object)s” created."
+msgstr "“%(object)s” mahsuloti qo'shildi."
+
+#, python-format
+msgid "Product “%(object)s” saved."
+msgstr "“%(object)s” mahsuloti saqlandi."
+
+msgid "Promo until"
+msgstr "Aksiya tugashi"
+
+msgid "Promotion post"
+msgstr "Aksiya posti"
+
+msgid "Publish at"
+msgstr "Chop etish vaqti"
+
+msgid "Published"
+msgstr "Chop etilgan"
+
+msgid "Publishing"
+msgstr "Chop etilmoqda"
+
+msgid "Quantity"
+msgstr "Miqdori"
+
+msgid "Ranks the stores by the price of a whole basket."
+msgstr "Do'konlarni butun savat narxi bo'yicha saralaydi."
+
+msgid "Regular price"
+msgstr "Odatiy narx"
+
+msgid "Remove"
+msgstr "O'chirish"
+
+msgid "Reset"
+msgstr "Tozalash"
+
+msgid "Rubric"
+msgstr "Rukn"
+
+msgid "Save"
+msgstr "Saqlash"
+
+msgid "Save and compare"
+msgstr "Saqlash va solishtirish"
+
+msgid "Save and schedule"
+msgstr "Saqlash va rejalashtirish"
+
+msgid "Save as draft"
+msgstr "Qoralama sifatida saqlash"
+
+msgid "Save prices"
+msgstr "Narxlarni saqlash"
+
+#, python-format
+msgid "Saved %(count)s price for %(store)s on %(day)s."
+msgid_plural "Saved %(count)s prices for %(store)s on %(day)s."
+msgstr[0] "%(store)s uchun %(day)s sanasiga %(count)s ta narx saqlandi."
+
+msgid "Search"
+msgstr "Qidirish"
+
+msgid "Search name or brand"
+msgstr "Nomi yoki brendi bo'yicha qidirish"
+
+msgid "Seen on"
+msgstr "Ko'rilgan sana"
+
+msgid "Show inactive"
+msgstr "Nofaollarni ko'rsatish"
+
+msgid "Shown in bold above the text."
+msgstr "Matn ustida qalin harflarda ko'rsatiladi."
+
+msgid "Size"
+msgstr "Hajmi"
+
+msgid "Start typing…"
+msgstr "Yozishni boshlang…"
+
+msgid "Status"
+msgstr "Holati"
+
+msgid "Store"
+msgstr "Do'kon"
+
+msgid "Store news"
+msgstr "Do'kon yangiliklari"
+
+msgid "Store ranking"
+msgstr "Do'konlar reytingi"
+
+#, python-format
+msgid "Store “%(object)s” created."
+msgstr "“%(object)s” do'koni qo'shildi."
+
+#, python-format
+msgid "Store “%(object)s” saved."
+msgstr "“%(object)s” do'koni saqlandi."
+
+msgid ""
+"Stores missing products are ranked after complete ones. Their “≈” total fills"
+" each missing product with its average price in the other stores."
+msgstr ""
+"Mahsuloti yetishmaydigan do'konlar to'liqlaridan keyin turadi. Ularning “≈” "
+"summasida yetishmagan mahsulot boshqa do'konlardagi o'rtacha narxi bilan "
+"hisoblanadi."
+
+msgid "Telegram preview"
+msgstr "Telegram'dagi ko'rinishi"
+
+msgid "Text"
+msgstr "Matn"
+
+msgid "The basket is empty."
+msgstr "Savat bo'sh."
+
+#, python-format
+msgid ""
+"The post is %(length)s characters long (with title and hashtags); Telegram "
+"allows %(limit)s for a message. Shorten it by %(over)s characters."
+msgstr ""
+"Post uzunligi %(length)s belgi (sarlavha va heshteglar bilan); Telegram xabar"
+" uchun %(limit)s belgiga ruxsat beradi. Uni %(over)s belgiga qisqartiring."
+
+#, python-format
+msgid ""
+"The post is %(length)s characters long (with title and hashtags); Telegram "
+"allows %(limit)s for a photo caption. Shorten it by %(over)s characters."
+msgstr ""
+"Post uzunligi %(length)s belgi (sarlavha va heshteglar bilan); Telegram rasm "
+"izohi uchun %(limit)s belgiga ruxsat beradi. Uni %(over)s belgiga "
+"qisqartiring."
+
+msgid "The post needs some text."
+msgstr "Postga matn kerak."
+
+msgid "The regular price must be above the promotion price."
+msgstr "Odatiy narx aksiya narxidan yuqori bo'lishi kerak."
+
+msgid "The size must be above zero."
+msgstr "Hajm noldan katta bo'lishi kerak."
+
+msgid "There are no prices for this product yet."
+msgstr "Bu mahsulot uchun hozircha narxlar yo'q."
+
+msgid "This district belongs to a different city."
+msgstr "Bu tuman boshqa shaharga tegishli."
+
+msgid "This post can no longer be changed."
+msgstr "Bu postni endi o'zgartirib bo'lmaydi."
+
+#, python-format
+msgid "This post is %(status)s and cannot be edited."
+msgstr "Bu post holati: %(status)s, uni tahrirlab bo'lmaydi."
+
+msgid "This price is not a running promotion."
+msgstr "Bu narx joriy aksiya emas."
+
+msgid ""
+"Tip: type a price and press Enter to jump to the next product. Grey numbers "
+"are the last known prices."
+msgstr ""
+"Maslahat: narxni yozib Enter bosing, keyingi mahsulotga o'tasiz. Kulrang "
+"raqamlar oxirgi ma'lum narxlar."
+
+msgid "Title"
+msgstr "Sarlavha"
+
+msgid "Total, so'm"
+msgstr "Jami, so'm"
+
+msgid "Unit"
+msgstr "O'lchov birligi"
+
+msgid "Updated"
+msgstr "Yangilangan"
+
+msgid "You save by choosing the cheapest"
+msgstr "Eng arzonini tanlab tejaysiz"
+
+msgid "best"
+msgstr "eng yaxshi"
+
+msgid "cheapest"
+msgstr "eng arzon"
+
+msgid "inactive"
+msgstr "nofaol"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "litre"
+msgstr "litr"
+
+#, python-format
+msgid "missing %(count)s: %(products)s"
+msgstr "%(count)s ta yo'q: %(products)s"
+
+msgid "old"
+msgstr "eski"
+
+msgid "pack"
+msgstr "qadoq"
+
+msgid "photo"
+msgstr "rasm"
+
+msgid "photo caption"
+msgstr "rasm izohi"
+
+msgid "piece"
+msgstr "dona"
+
+msgid "promo"
+msgstr "aksiya"
+
+msgid "vs best"
+msgstr "eng yaxshidan farqi"
+
+msgid "vs cheapest"
+msgstr "eng arzondan farqi"
+
+#, python-format
+msgid "“%(post)s” is scheduled for %(when)s."
+msgstr "“%(post)s” %(when)s ga rejalashtirildi."
+
+#, python-format
+msgid "“%(post)s” moved back to drafts."
+msgstr "“%(post)s” qoralamalarga qaytarildi."

@@ -161,7 +161,7 @@ class PostPageTests(StaffTestCase):
         response = self.client.post(reverse("posts:post_create"),
                                     self.data(body="x" * 4100))
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Telegram allows 4096", str(response.context["form"].errors))
+        self.assertIn("Telegram xabar uchun 4096", str(response.context["form"].errors))
         self.assertFalse(Post.objects.exists())
 
     def test_caption_limit_with_photo(self):
@@ -176,7 +176,7 @@ class PostPageTests(StaffTestCase):
         with self.settings(MEDIA_ROOT=self.tmp_media()):
             response = self.client.post(reverse("posts:post_create"),
                                         self.data(body="x" * 1100, image=photo))
-            self.assertIn("Telegram allows 1024", str(response.context["form"].errors))
+            self.assertIn("Telegram rasm izohi uchun 1024", str(response.context["form"].errors))
             photo.seek(0)
             response = self.client.post(reverse("posts:post_create"),
                                         self.data(body="x" * 900, image=photo))
@@ -288,7 +288,7 @@ class StatusActionTests(StaffTestCase):
                                    scheduled_at=timezone.now())
         response = self.client.post(reverse("posts:post_unschedule", args=[post.pk]),
                                     follow=True)
-        self.assertContains(response, "can no longer be changed")
+        self.assertContains(response, "endi o&#x27;zgartirib bo&#x27;lmaydi")
         post.refresh_from_db()
         self.assertEqual(post.status, "published")
 

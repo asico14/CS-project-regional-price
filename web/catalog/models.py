@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class Category(models.Model):
@@ -28,10 +29,10 @@ class Product(models.Model):
     """
 
     class Unit(models.TextChoices):
-        KILOGRAM = "kg", "kg"
-        LITRE = "l", "litre"
-        PIECE = "pc", "piece"
-        PACK = "pack", "pack"
+        KILOGRAM = "kg", _("kg")
+        LITRE = "l", _("litre")
+        PIECE = "pc", _("piece")
+        PACK = "pack", _("pack")
 
     name = models.CharField(max_length=150)
     brand = models.CharField(max_length=100, blank=True)
@@ -181,11 +182,11 @@ class Price(models.Model):
     def clean(self):
         if self.regular_price is not None and self.regular_price <= self.price:
             raise ValidationError(
-                {"regular_price": "The regular price must be above the promotion price."}
+                {"regular_price": _("The regular price must be above the promotion price.")}
             )
         if self.promo_until and self.regular_price is None:
             raise ValidationError(
-                {"promo_until": "Only promotions have an end date."}
+                {"promo_until": _("Only promotions have an end date.")}
             )
 
     def save(self, *args, **kwargs):

@@ -1,5 +1,6 @@
 from django import forms
 from django.forms import inlineformset_factory
+from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Product
 
@@ -10,6 +11,11 @@ class BasketForm(forms.ModelForm):
     class Meta:
         model = Basket
         fields = ["name", "description", "is_active"]
+        labels = {
+            "name": _("Name"),
+            "description": _("Description"),
+            "is_active": _("Active"),
+        }
         widgets = {"description": forms.Textarea(attrs={"rows": 3})}
 
 
@@ -17,6 +23,7 @@ class BasketItemForm(forms.ModelForm):
     class Meta:
         model = BasketItem
         fields = ["product", "quantity"]
+        labels = {"product": _("Product"), "quantity": _("Quantity")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -27,7 +34,7 @@ class BasketItemForm(forms.ModelForm):
     def clean_quantity(self):
         quantity = self.cleaned_data["quantity"]
         if quantity is not None and quantity <= 0:
-            raise forms.ValidationError("Must be above zero.")
+            raise forms.ValidationError(_("Must be above zero."))
         return quantity
 
 

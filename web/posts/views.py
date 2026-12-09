@@ -1,6 +1,8 @@
 from django.contrib import messages
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django.views.generic import ListView
 
@@ -39,8 +41,8 @@ class PostListView(StaffRequiredMixin, ListView):
 def post_edit(request, pk=None):
     post = get_object_or_404(Post, pk=pk) if pk else Post()
     if post.pk and not post.is_editable:
-        messages.warning(request, f"A {post.get_status_display().lower()} post "
-                                  "cannot be edited.")
+        messages.warning(request, _("This post is %(status)s and cannot be edited.")
+                         % {"status": post.get_status_display().lower()})
         return redirect("posts:post_list")
 
     action = request.POST.get("action", PostForm.ACTION_DRAFT)
@@ -51,10 +53,12 @@ def post_edit(request, pk=None):
             form.instance.created_by = request.user
         post = form.save()
         if post.status == Post.Status.SCHEDULED:
-            messages.success(request, f"“{post}” is scheduled for "
-                                      f"{post.scheduled_at:%d.%m.%Y %H:%M}.")
+            messages.success(request, _("“%(post)s” is scheduled for %(when)s.") % {
+                "post": post,
+                "when": f"{timezone.localtime(post.scheduled_at):%d.%m.%Y %H:%M}",
+            })
         else:
-            messages.success(request, f"Draft “{post}” saved.")
+            messages.success(request, _("Draft “%(post)s” saved.") % {"post": post})
         return redirect("posts:post_edit", pk=post.pk)
     return render(request, "posts/post_form.html", {
         "form": form,
@@ -68,9 +72,9 @@ def post_unschedule(request, pk):
     post = get_object_or_404(Post, pk=pk)
     if post.can_change_status(Post.Status.DRAFT):
         post.unschedule()
-        messages.success(request, f"“{post}” moved back to drafts.")
+        messages.success(request, _("“%(post)s” moved back to drafts.") % {"post": post})
     else:
-        messages.error(request, "This post can no longer be changed.")
+        messages.error(request, _("This post can no longer be changed."))
     return redirect("posts:post_edit", pk=post.pk)
 
 
@@ -115,7 +119,7 @@ def post_generate(request):
             post.created_by = request.user
             post.save()
             messages.success(
-                request, "Draft generated: check the text, then schedule it."
+                request, _("Draft generated: check the text, then schedule it.")
             )
             return redirect("posts:post_edit", pk=post.pk)
     return render(request, "posts/post_generate.html", {"forms": forms})

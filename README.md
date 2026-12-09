@@ -11,7 +11,8 @@ Editors record prices in a small back office. The platform compares stores
 and baskets, writes channel posts in Uzbek or Russian, and a Telegram bot
 worker publishes the scheduled posts to the channel.
 
-**Status:** Complete (Parts 1–30).
+**Status:** Complete (Parts 1–30), plus production mode and full Uzbek/Russian
+translation of the back office.
 
 ## Features
 - **Locations and catalog:** cities, districts, stores, categories and
@@ -36,14 +37,15 @@ worker publishes the scheduled posts to the channel.
   fresh prices.
 - **Worker:** publishes due posts, never sends a post twice, and can switch
   comments off for a single post.
-- **i18n:** the site and the posts are in Uzbek by default, with Russian as
-  the second language.
+- **i18n:** every back-office page, form, message and channel post is in
+  Uzbek by default, with Russian as the second language.
 
 ## Stack
 - Python 3.12, Django 5.2, Pillow
+- gunicorn + WhiteNoise (web server and static files, no debug mode needed)
 - SQLite (one file on a shared Docker volume)
 - python-telegram-bot 21.x
-- Chart.js 4 (from a CDN, product page only)
+- Chart.js 4 (bundled in `catalog/static`, product page only)
 - Docker Compose (web + worker services)
 
 ## Setup
@@ -63,7 +65,7 @@ where the bot is an administrator.
    docker compose up --build
    ```
 3. Create an admin user, then load the demo data (5 cities, 14 stores,
-   24 products, 60 days of prices with promotions):
+   24 products, 60 days of prices with promotions and a weekly basket):
    ```bash
    docker compose exec web python manage.py createsuperuser
    docker compose exec web python manage.py seed_demo
@@ -71,8 +73,9 @@ where the bot is an administrator.
 4. Open http://localhost:8000/ and log in. In Telegram, send `/start`,
    `/ping` or `/status` to the bot.
 
-Without a bot token the worker stops with an error message in its log. The
-web app works without it.
+Without a bot token the worker stops with an error message in its log and is
+not restarted; the web app works without it. After a crash, Docker restarts
+the worker, and it keeps trying if Telegram cannot be reached at start.
 
 Useful commands:
 ```bash
@@ -85,7 +88,8 @@ docker compose down                                  # stop (add -v to delete th
 ### Environment variables
 | Variable | Service | Purpose |
 |---|---|---|
-| `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS` | web | Django settings |
+| `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` | web | Django settings |
+| `DJANGO_DEBUG` | web | `0` for normal use (default in `.env.example`), `1` for detailed error pages |
 | `DATABASE_PATH` | both | SQLite file, `/data/db.sqlite3` in Docker |
 | `MEDIA_ROOT` | both | uploaded post photos, `/data/media` in Docker |
 | `TELEGRAM_BOT_TOKEN` | worker | bot token from @BotFather |
@@ -123,7 +127,8 @@ flowchart LR
 ```
 
 - **web** (`web/`) is the Django project. It applies migrations on start
-  and serves the back office on port 8000. The apps are:
+  and serves the back office on port 8000 with gunicorn. WhiteNoise serves
+  the static files; uploaded photos are served to logged-in staff only. The apps are:
   - `locations` (cities, districts, stores)
   - `catalog` (categories, products, prices, price entry, product page)
   - `baskets` (baskets and the comparison logic)
@@ -253,6 +258,11 @@ To set this up:
 ### Languages
 - `LANGUAGE_CODE = "uz"`, `LANGUAGES = uz, ru`. The language switcher is in
   the top bar.
+- All pages, form labels, errors and messages are translated. A test
+  (`core/tests_i18n.py`) opens every page in both languages and fails if
+  English text is left.
+- Generators run entirely in the post's language, so product units are
+  translated too (`1 litr` / `1 литр`).
 - Translations live in `web/locale/{uz,ru}/LC_MESSAGES/`. The compiled
   `.mo` files are committed, so the image does not need gettext.
 - The generator templates (`web/posts/templates/posts/generators/*.txt`)
@@ -285,10 +295,10 @@ worker/
 ```
 
 ## Tests
-- **web:** 111 Django tests (98% line coverage). They cover models and
+- **web:** 115 Django tests (98% line coverage). They cover models and
   constraints, permissions, every page and form, price history, basket
-  ranking, hashtags, length limits, i18n, generators, admin, and the
-  worker-schema check.
+  ranking, hashtags, length limits, i18n (every page in both languages),
+  staff-only photos, generators, admin, and the worker-schema check.
 - **worker:** 39 unittest tests (94% line coverage). They cover due-post
   selection, the atomic claim with two connections, stale recovery,
   publishing (photo or text, limits, escaping, every Telegram error),
@@ -301,17 +311,18 @@ The final check was a fresh clone run with `cp .env.example .env` and
 - a post scheduled in Django was claimed and marked published by the
   worker loop on the shared volume.
 
+The later production-mode and translation changes were checked with both
+test suites and with `collectstatic` plus `DJANGO_DEBUG=0` outside Docker.
+Run `docker compose up --build` once more to check them in the containers.
+
 ## Limitations
 - **SQLite** suits one small team. Many editors writing at the same time
   would need PostgreSQL. The worker's claim would then also need
   `SELECT … FOR UPDATE SKIP LOCKED` or the same conditional `UPDATE`.
-- **Development server:** the web service runs `manage.py runserver`, which
-  also serves the static files and photos only while `DJANGO_DEBUG=1`.
-  Production would need gunicorn, `collectstatic` and a web server for
-  `/static` and `/media`.
-- **Translations:** only the navigation, login page, dashboard and all
-  channel post texts are translated. The other back-office pages are still
-  in English.
+- **HTTPS:** gunicorn serves plain HTTP on port 8000. A public deployment
+  would put a reverse proxy with TLS (e.g. Caddy or nginx) in front of it.
+- **Django admin:** the admin pages use Django's own translations; model and
+  field names there are still in English.
 - **Editing published posts:** a published post is not edited or deleted in
   Telegram when it changes in the back office. The worker only sends new
   messages.
@@ -324,7 +335,6 @@ The final check was a fresh clone run with `cp .env.example .env` and
 - **Comments:** comments can only be switched off at publication time, and
   only if the bot is an administrator of the linked group. Switching them
   on or off later is not supported.
-- **Chart.js** loads from a CDN, so the product chart needs internet access.
 
 ## License
 Educational project — TTPU CS 2026-27.

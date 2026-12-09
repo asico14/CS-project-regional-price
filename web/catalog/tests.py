@@ -6,7 +6,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from core.testing import StaffTestCase
 
@@ -27,7 +27,9 @@ class CatalogModelTests(TestCase):
         )
         milk.refresh_from_db()
         self.assertEqual(str(self.dairy), "Sut mahsulotlari")
-        self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0.9 litre")
+        self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0.9 litr")  # uz is the default
+        with translation.override("ru"):
+            self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0.9 литр")
 
     def test_defaults(self):
         eggs = Product.objects.create(name="Tuxum", category=self.dairy)
@@ -35,7 +37,7 @@ class CatalogModelTests(TestCase):
         self.assertEqual(eggs.unit, Product.Unit.PIECE)
         self.assertEqual(eggs.unit_size, 1)
         self.assertTrue(eggs.is_active)
-        self.assertEqual(str(eggs), "Tuxum, 1 piece")
+        self.assertEqual(str(eggs), "Tuxum, 1 dona")
 
     def test_same_product_in_other_size_is_allowed_but_duplicate_is_not(self):
         Product.objects.create(name="Sut", category=self.dairy, unit="l", unit_size=1)
@@ -280,7 +282,7 @@ class ProductDetailTests(StaffTestCase):
         self.assertEqual([r["is_cheapest"] for r in rows], [True, False])
         self.assertEqual(rows[1]["diff_percent"], 5)
         self.assertEqual(response.context["savings"], 500)
-        self.assertContains(response, "cheapest")
+        self.assertContains(response, "eng arzon")
 
     def test_city_filter(self):
         response = self.client.get(self.url, {"city": "qoqon"})
@@ -291,7 +293,7 @@ class ProductDetailTests(StaffTestCase):
     def test_no_prices(self):
         other = Product.objects.create(name="Qatiq", category=self.milk.category)
         response = self.client.get(reverse("catalog:product_detail", args=[other.pk]))
-        self.assertContains(response, "No prices recorded yet")
+        self.assertContains(response, "Hozircha narxlar kiritilmagan")
 
 
 class PriceHistoryTests(TestCase):
@@ -331,6 +333,8 @@ class PriceHistoryTests(TestCase):
         response = self.client.get(url, {"days": "30"})
         self.assertEqual(response.context["period"], 30)
         self.assertContains(response, 'id="history-data"')
-        self.assertContains(response, "chart.js@4.4.1")
+        # Chart.js is bundled, so the chart also works without internet.
+        self.assertContains(response, "catalog/vendor/chart.umd.js")
+        self.assertNotContains(response, "cdn.jsdelivr.net")
         # Unknown periods fall back to the default.
         self.assertEqual(self.client.get(url, {"days": "x"}).context["period"], 90)

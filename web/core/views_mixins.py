@@ -1,28 +1,32 @@
 """Small reusable pieces for the create/edit views of all apps."""
 
 from django.contrib import messages
+from django.urls import reverse
 
 
 class FormPageMixin:
     """Fills the context of ``core/object_form.html`` and shows a message.
 
-    Set ``noun`` (e.g. "product") and ``cancel_url_name`` on the view.
+    Set on the view: ``cancel_url_name`` and four translatable texts, where
+    ``%(object)s`` is replaced by the object, e.g.
+    ``title_edit = _("Edit store: %(object)s")``.
     """
 
     template_name = "core/object_form.html"
-    noun = "object"
     cancel_url_name = None
+    title_new = ""
+    title_edit = ""
+    message_created = ""
+    message_saved = ""
 
     def get_cancel_url(self):
-        from django.urls import reverse
-
         return reverse(self.cancel_url_name)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         editing = getattr(self, "object", None) is not None and self.object.pk
         context["form_title"] = (
-            f"Edit {self.noun}: {self.object}" if editing else f"New {self.noun}"
+            self.title_edit % {"object": self.object} if editing else self.title_new
         )
         context["cancel_url"] = self.get_cancel_url()
         return context
@@ -30,6 +34,6 @@ class FormPageMixin:
     def form_valid(self, form):
         created = form.instance.pk is None
         response = super().form_valid(form)
-        verb = "created" if created else "saved"
-        messages.success(self.request, f"{self.noun.capitalize()} “{self.object}” {verb}.")
+        text = self.message_created if created else self.message_saved
+        messages.success(self.request, text % {"object": self.object})
         return response

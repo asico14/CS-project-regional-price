@@ -1,4 +1,5 @@
 from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, ListView, UpdateView
 
 from core.permissions import StaffRequiredMixin
@@ -35,7 +36,10 @@ class StoreListView(StaffRequiredMixin, ListView):
 class StoreFormMixin(StaffRequiredMixin, FormPageMixin):
     model = Store
     form_class = StoreForm
-    noun = "store"
+    title_new = _("New store")
+    title_edit = _("Edit store: %(object)s")
+    message_created = _("Store “%(object)s” created.")
+    message_saved = _("Store “%(object)s” saved.")
     cancel_url_name = "locations:store_list"
     success_url = reverse_lazy("locations:store_list")
 

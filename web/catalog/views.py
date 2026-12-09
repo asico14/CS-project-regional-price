@@ -6,6 +6,9 @@ from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _lazy
+from django.utils.translation import ngettext
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from core.permissions import StaffRequiredMixin, staff_required
@@ -55,7 +58,10 @@ class ProductListView(StaffRequiredMixin, ListView):
 class ProductFormMixin(StaffRequiredMixin, FormPageMixin):
     model = Product
     form_class = ProductForm
-    noun = "product"
+    title_new = _lazy("New product")
+    title_edit = _lazy("Edit product: %(object)s")
+    message_created = _lazy("Product “%(object)s” created.")
+    message_saved = _lazy("Product “%(object)s” saved.")
     cancel_url_name = "catalog:product_list"
 
     def get_success_url(self):
@@ -108,11 +114,13 @@ def price_entry(request):
         if rows:
             with transaction.atomic():
                 Price.objects.bulk_create(rows)
-            messages.success(
-                request, f"Saved {len(rows)} prices for {store} on {day:%d.%m.%Y}."
-            )
+            messages.success(request, ngettext(
+                "Saved %(count)s price for %(store)s on %(day)s.",
+                "Saved %(count)s prices for %(store)s on %(day)s.",
+                len(rows),
+            ) % {"count": len(rows), "store": store, "day": f"{day:%d.%m.%Y}"})
             return redirect(request.get_full_path())
-        messages.warning(request, "Nothing to save: all price fields were empty.")
+        messages.warning(request, _("Nothing to save: all price fields were empty."))
 
     already = Price.objects.filter(store=store, observed_on=day).count()
     return render(request, "catalog/price_entry.html", {

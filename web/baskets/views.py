@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.db import transaction
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.generic import ListView
 
 from core.permissions import StaffRequiredMixin, staff_required
@@ -31,7 +32,7 @@ def basket_edit(request, pk=None):
             basket = form.save()
             formset.instance = basket
             formset.save()
-        messages.success(request, f"Basket “{basket}” saved.")
+        messages.success(request, _("Basket “%(basket)s” saved.") % {"basket": basket})
         return redirect("baskets:basket_compare", pk=basket.pk)
     return render(request, "baskets/basket_form.html", {
         "form": form,

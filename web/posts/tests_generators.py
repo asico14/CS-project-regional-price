@@ -42,7 +42,7 @@ class PromotionGeneratorTests(GeneratorData):
                          ("promotion", "uz", self.kokand))
         self.assertEqual(post.title, "Aksiya: Korzinka")
         self.assertEqual(post.body.splitlines(), [
-            "🔥 Sut, Musaffo, 1 litre",
+            "🔥 Sut, Musaffo, 1 litr",
             "🏪 Korzinka, Qo'qon",
             "💰 Hozir 9 000 so'm, avval 12 000 so'm edi (−25%)",
             f"⏳ {until:%d.%m.%Y} gacha amal qiladi",
@@ -50,6 +50,8 @@ class PromotionGeneratorTests(GeneratorData):
         ])
         ru = generators.promotion_post(promo, "ru")
         self.assertEqual(ru.title, "Акция: Korzinka")
+        # The product name (with its unit) is in the post language too.
+        self.assertIn("Sut, Musaffo, 1 литр", ru.body)
         self.assertIn("Сейчас 9 000 сум вместо 12 000 сум", ru.body)
 
     def test_not_a_promotion(self):
@@ -66,7 +68,7 @@ class PricePostGeneratorTests(GeneratorData):
         self.assertEqual(post.title, "Narxlar: Sut")
         self.assertIsNone(post.city)
         lines = post.body.splitlines()
-        self.assertEqual(lines[0], "📊 Farg'ona vodiysida Sut, Musaffo, 1 litre narxlari:")
+        self.assertEqual(lines[0], "📊 Farg'ona vodiysida Sut, Musaffo, 1 litr narxlari:")
         self.assertEqual(lines[1], "")  # blank line before the list
         self.assertEqual(lines[2:5], [
             "1. Makro (Qo'qon) — 9 000 so'm ✅",
@@ -119,7 +121,7 @@ class GeneratePageTests(GeneratorData, StaffTestCase):
         response = self.client.post(reverse("posts:post_generate"), {
             "kind": "price", "price-product": self.milk.pk, "price-language": "uz",
         })
-        self.assertContains(response, "no prices for this product")
+        self.assertContains(response, "Bu mahsulot uchun hozircha narxlar yo")
         self.assertFalse(Post.objects.exists())
 
 
@@ -205,4 +207,4 @@ class GenerateAllKindsPageTests(BasketData, StaffTestCase):
             "kind": "comparison", "comparison-basket": self.basket.pk,
             "comparison-language": "uz",
         })
-        self.assertContains(response, "No store has prices")
+        self.assertContains(response, "Hech bir do&#x27;konda bu savatdagi")

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: regional-price\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 01:50+0500\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-12-09 12:00+0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
@@ -134,8 +134,7 @@ msgstr "сум"
 
 #, python-format
 msgid "💰 Shopping at %(best)s instead of %(worst)s saves %(savings)s so'm."
-msgstr ""
-"💰 Покупая в %(best)s, а не в %(worst)s, вы сэкономите %(savings)s сум."
+msgstr "💰 Покупая в %(best)s, а не в %(worst)s, вы сэкономите %(savings)s сум."
 
 msgid ""
 "* Not every product is sold there; the missing ones are counted at their "
@@ -173,8 +172,8 @@ msgid ""
 "💡 The difference between the cheapest and the most expensive store is "
 "%(difference)s so'm (%(percent)s%%)."
 msgstr ""
-"💡 Разница между самым дешёвым и самым дорогим магазином — %(difference)s сум"
-" (%(percent)s%%)."
+"💡 Разница между самым дешёвым и самым дорогим магазином — %(difference)s сум "
+"(%(percent)s%%)."
 
 #, python-format
 msgid "Prices as of %(date)s."
@@ -200,3 +199,596 @@ msgstr "⏳ Действует до %(promo_until)s"
 #, python-format
 msgid "📍 Address: %(address)s"
 msgstr "📍 Адрес: %(address)s"
+
+#, python-format
+msgid "%(counter)s price already entered for this day"
+msgid_plural "%(counter)s prices already entered for this day"
+msgstr[0] "За этот день уже внесена %(counter)s цена"
+msgstr[1] "За этот день уже внесены %(counter)s цены"
+msgstr[2] "За этот день уже внесено %(counter)s цен"
+msgstr[3] "За этот день уже внесено %(counter)s цены"
+
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s товар"
+msgstr[1] "%(counter)s товара"
+msgstr[2] "%(counter)s товаров"
+msgstr[3] "%(counter)s товара"
+
+#, python-format
+msgid "%(counter)s store compared"
+msgid_plural "%(counter)s stores compared"
+msgstr[0] "Сравнён %(counter)s магазин"
+msgstr[1] "Сравнено %(counter)s магазина"
+msgstr[2] "Сравнено %(counter)s магазинов"
+msgstr[3] "Сравнено %(counter)s магазина"
+
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s дней"
+
+#, python-format
+msgid "%(total)s without missing"
+msgstr "%(total)s без недостающих"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Add product"
+msgstr "Добавить товар"
+
+msgid "Add products"
+msgstr "Добавьте товары"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "All"
+msgstr "Все"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "All cities"
+msgstr "Все города"
+
+msgid "All posts"
+msgstr "Все посты"
+
+msgid ""
+"Allow comments under the post (needs a discussion group linked to the "
+"channel)."
+msgstr ""
+"Разрешить комментарии под постом (нужна группа обсуждения, привязанная к "
+"каналу)."
+
+msgid "Announces a store whose prices the channel now tracks."
+msgstr "Сообщает о магазине, цены которого теперь отслеживает канал."
+
+msgid "Basket"
+msgstr "Корзина"
+
+msgid "Basket comparison"
+msgstr "Сравнение корзин"
+
+msgid "Basket comparison post"
+msgstr "Пост со сравнением корзины"
+
+#, python-format
+msgid "Basket “%(basket)s” saved."
+msgstr "Корзина «%(basket)s» сохранена."
+
+msgid "Brand"
+msgstr "Бренд"
+
+msgid ""
+"Builds a draft from the current prices. You can edit it before it is "
+"scheduled."
+msgstr ""
+"Создаёт черновик по текущим ценам. Его можно отредактировать перед "
+"планированием."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Change store or day"
+msgstr "Сменить магазин или день"
+
+msgid "Cheapest"
+msgstr "Дешевле всего"
+
+msgid "Choose the store you visited and the day the prices were seen."
+msgstr "Выберите магазин, в котором вы были, и день, когда видели цены."
+
+msgid "Choose when to publish the post."
+msgstr "Выберите, когда опубликовать пост."
+
+msgid "City"
+msgstr "Город"
+
+msgid "Comments"
+msgstr "Комментарии"
+
+msgid "Contents"
+msgstr "Состав"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Current prices"
+msgstr "Текущие цены"
+
+msgid "Current prices of one product, cheapest store first."
+msgstr "Текущие цены одного товара, сначала самый дешёвый магазин."
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "District"
+msgstr "Район"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Draft generated: check the text, then schedule it."
+msgstr "Черновик создан: проверьте текст, затем запланируйте его."
+
+#, python-format
+msgid "Draft “%(post)s” saved."
+msgstr "Черновик «%(post)s» сохранён."
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Edit basket"
+msgstr "Изменить корзину"
+
+#, python-format
+msgid "Edit basket: %(basket)s"
+msgstr "Изменить корзину: %(basket)s"
+
+msgid "Edit post"
+msgstr "Изменить пост"
+
+msgid "Edit product"
+msgstr "Изменить товар"
+
+#, python-format
+msgid "Edit product: %(object)s"
+msgstr "Изменить товар: %(object)s"
+
+#, python-format
+msgid "Edit store: %(object)s"
+msgstr "Изменить магазин: %(object)s"
+
+msgid "Enter the price too."
+msgstr "Укажите и цену."
+
+msgid "Extra hashtags"
+msgstr "Дополнительные хештеги"
+
+msgid "Extra hashtags, separated by commas, e.g. \"sut, chegirma\"."
+msgstr "Дополнительные хештеги через запятую, например \"sut, chegirma\"."
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Generate"
+msgstr "Сгенерировать"
+
+msgid "Generate draft"
+msgstr "Создать черновик"
+
+msgid "How much one item contains, e.g. 0.9 for a 0.9 l bottle."
+msgstr "Сколько содержит одна единица, например 0.9 для бутылки 0,9 л."
+
+msgid "Lang"
+msgstr "Язык"
+
+msgid "Last"
+msgstr "Последняя"
+
+msgid "Leave a comment"
+msgstr "Оставить комментарий"
+
+msgid "Leave empty to publish as soon as possible."
+msgstr "Оставьте пустым, чтобы опубликовать как можно скорее."
+
+msgid "Length:"
+msgstr "Длина:"
+
+msgid "Life hack"
+msgstr "Лайфхак"
+
+msgid "Make a post"
+msgstr "Сделать пост"
+
+msgid "Make a price post"
+msgstr "Сделать пост о ценах"
+
+msgid "Most expensive"
+msgstr "Дороже всего"
+
+msgid "Move back to drafts"
+msgstr "Вернуть в черновики"
+
+msgid "Must be above the promotion price."
+msgstr "Должна быть выше акционной цены."
+
+msgid "Must be above zero."
+msgstr "Должно быть больше нуля."
+
+msgid "Name"
+msgstr "Название"
+
+msgid "New basket"
+msgstr "Новая корзина"
+
+msgid "New product"
+msgstr "Новый товар"
+
+msgid "New store post"
+msgstr "Пост о новом магазине"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "No active products in this category."
+msgstr "В этой категории нет активных товаров."
+
+msgid ""
+"No baskets yet. A basket is a shopping list whose total is compared between "
+"stores."
+msgstr ""
+"Корзин пока нет. Корзина — это список покупок, сумма которого сравнивается "
+"между магазинами."
+
+msgid "No posts here yet."
+msgstr "Здесь пока нет постов."
+
+msgid "No price history for this period."
+msgstr "За этот период нет истории цен."
+
+msgid "No prices recorded yet."
+msgstr "Цены ещё не внесены."
+
+msgid "No products match the filter."
+msgstr "Нет товаров, подходящих под фильтр."
+
+msgid "No store has prices for the products of this basket."
+msgstr "Ни в одном магазине нет цен на товары этой корзины."
+
+msgid "No store has prices for these products."
+msgstr "Ни в одном магазине нет цен на эти товары."
+
+msgid "No store in this city has prices for these products."
+msgstr "Ни в одном магазине этого города нет цен на эти товары."
+
+msgid "No stores yet."
+msgstr "Магазинов пока нет."
+
+#, python-format
+msgid ""
+"Not sold in any compared store: %(products)s. These are left out of every "
+"total."
+msgstr ""
+"Не продаётся ни в одном из сравниваемых магазинов: %(products)s. Они не "
+"учтены в суммах."
+
+msgid "Nothing to save: all price fields were empty."
+msgstr "Нечего сохранять: все поля цен пустые."
+
+#, python-format
+msgid "Older than %(stale_days)s days"
+msgstr "Старше %(stale_days)s дней"
+
+msgid "One running promotion: new price, old price, discount and end date."
+msgstr "Одна текущая акция: новая цена, старая цена, скидка и дата окончания."
+
+msgid "Only promotions have an end date."
+msgstr "Дата окончания бывает только у акций."
+
+msgid "Optional photo. With a photo the text limit is 1024 characters."
+msgstr "Необязательное фото. С фото лимит текста — 1024 символа."
+
+msgid "Optional. Must be a district of the chosen city."
+msgstr "Необязательно. Должен быть районом выбранного города."
+
+msgid "Optional: the city the post is about (adds a hashtag)."
+msgstr "Необязательно: город, о котором пост (добавляет хештег)."
+
+#, python-format
+msgid "Page %(number)s of %(pages)s · %(total)s total"
+msgstr "Страница %(number)s из %(pages)s · всего %(total)s"
+
+msgid "Pages"
+msgstr "Страницы"
+
+#, python-format
+msgid "Per %(unit)s"
+msgstr "За 1 %(unit)s"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Post"
+msgstr "Пост"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Price history"
+msgstr "История цен"
+
+msgid "Price history chart"
+msgstr "График истории цен"
+
+msgid "Price post"
+msgstr "Пост о ценах"
+
+msgid "Price tracking"
+msgstr "Отслеживание цен"
+
+msgid "Price, so'm"
+msgstr "Цена, сум"
+
+msgid "Prices cannot be entered for future days."
+msgstr "Нельзя вводить цены за будущие дни."
+
+#, python-format
+msgid "Prices seen on %(day)s"
+msgstr "Цены от %(day)s"
+
+msgid "Prices to save:"
+msgstr "Цен к сохранению:"
+
+msgid "Product"
+msgstr "Товар"
+
+msgid "Product review"
+msgstr "Обзор товара"
+
+#, python-format
+msgid "Product “%(object)s” created."
+msgstr "Товар «%(object)s» создан."
+
+#, python-format
+msgid "Product “%(object)s” saved."
+msgstr "Товар «%(object)s» сохранён."
+
+msgid "Promo until"
+msgstr "Акция до"
+
+msgid "Promotion post"
+msgstr "Пост об акции"
+
+msgid "Publish at"
+msgstr "Опубликовать в"
+
+msgid "Published"
+msgstr "Опубликован"
+
+msgid "Publishing"
+msgstr "Публикуется"
+
+msgid "Quantity"
+msgstr "Количество"
+
+msgid "Ranks the stores by the price of a whole basket."
+msgstr "Ранжирует магазины по стоимости всей корзины."
+
+msgid "Regular price"
+msgstr "Обычная цена"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Rubric"
+msgstr "Рубрика"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save and compare"
+msgstr "Сохранить и сравнить"
+
+msgid "Save and schedule"
+msgstr "Сохранить и запланировать"
+
+msgid "Save as draft"
+msgstr "Сохранить как черновик"
+
+msgid "Save prices"
+msgstr "Сохранить цены"
+
+#, python-format
+msgid "Saved %(count)s price for %(store)s on %(day)s."
+msgid_plural "Saved %(count)s prices for %(store)s on %(day)s."
+msgstr[0] "Сохранена %(count)s цена для %(store)s на %(day)s."
+msgstr[1] "Сохранены %(count)s цены для %(store)s на %(day)s."
+msgstr[2] "Сохранено %(count)s цен для %(store)s на %(day)s."
+msgstr[3] "Сохранено %(count)s цены для %(store)s на %(day)s."
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search name or brand"
+msgstr "Поиск по названию или бренду"
+
+msgid "Seen on"
+msgstr "Дата"
+
+msgid "Show inactive"
+msgstr "Показать неактивные"
+
+msgid "Shown in bold above the text."
+msgstr "Показывается жирным над текстом."
+
+msgid "Size"
+msgstr "Объём"
+
+msgid "Start typing…"
+msgstr "Начните писать…"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Store"
+msgstr "Магазин"
+
+msgid "Store news"
+msgstr "Новости магазинов"
+
+msgid "Store ranking"
+msgstr "Рейтинг магазинов"
+
+#, python-format
+msgid "Store “%(object)s” created."
+msgstr "Магазин «%(object)s» создан."
+
+#, python-format
+msgid "Store “%(object)s” saved."
+msgstr "Магазин «%(object)s» сохранён."
+
+msgid ""
+"Stores missing products are ranked after complete ones. Their “≈” total fills"
+" each missing product with its average price in the other stores."
+msgstr ""
+"Магазины, где не хватает товаров, идут после полных. В их сумме «≈» "
+"недостающий товар посчитан по средней цене в других магазинах."
+
+msgid "Telegram preview"
+msgstr "Предпросмотр в Telegram"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "The basket is empty."
+msgstr "Корзина пуста."
+
+#, python-format
+msgid ""
+"The post is %(length)s characters long (with title and hashtags); Telegram "
+"allows %(limit)s for a message. Shorten it by %(over)s characters."
+msgstr ""
+"Длина поста — %(length)s символов (с заголовком и хештегами); Telegram "
+"разрешает %(limit)s для сообщения. Сократите его на %(over)s символов."
+
+#, python-format
+msgid ""
+"The post is %(length)s characters long (with title and hashtags); Telegram "
+"allows %(limit)s for a photo caption. Shorten it by %(over)s characters."
+msgstr ""
+"Длина поста — %(length)s символов (с заголовком и хештегами); Telegram "
+"разрешает %(limit)s для подписи к фото. Сократите его на %(over)s символов."
+
+msgid "The post needs some text."
+msgstr "В посте должен быть текст."
+
+msgid "The regular price must be above the promotion price."
+msgstr "Обычная цена должна быть выше акционной."
+
+msgid "The size must be above zero."
+msgstr "Объём должен быть больше нуля."
+
+msgid "There are no prices for this product yet."
+msgstr "На этот товар пока нет цен."
+
+msgid "This district belongs to a different city."
+msgstr "Этот район относится к другому городу."
+
+msgid "This post can no longer be changed."
+msgstr "Этот пост больше нельзя изменить."
+
+#, python-format
+msgid "This post is %(status)s and cannot be edited."
+msgstr "Статус поста: %(status)s, его нельзя изменить."
+
+msgid "This price is not a running promotion."
+msgstr "Эта цена не является текущей акцией."
+
+msgid ""
+"Tip: type a price and press Enter to jump to the next product. Grey numbers "
+"are the last known prices."
+msgstr ""
+"Совет: введите цену и нажмите Enter, чтобы перейти к следующему товару. Серые"
+" числа — последние известные цены."
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "Total, so'm"
+msgstr "Итого, сум"
+
+msgid "Unit"
+msgstr "Единица"
+
+msgid "Updated"
+msgstr "Обновлено"
+
+msgid "You save by choosing the cheapest"
+msgstr "Экономия при выборе самого дешёвого"
+
+msgid "best"
+msgstr "лучший"
+
+msgid "cheapest"
+msgstr "дешевле всего"
+
+msgid "inactive"
+msgstr "неактивен"
+
+msgid "kg"
+msgstr "кг"
+
+msgid "litre"
+msgstr "литр"
+
+#, python-format
+msgid "missing %(count)s: %(products)s"
+msgstr "нет %(count)s: %(products)s"
+
+msgid "old"
+msgstr "устарела"
+
+msgid "pack"
+msgstr "уп."
+
+msgid "photo"
+msgstr "фото"
+
+msgid "photo caption"
+msgstr "подпись к фото"
+
+msgid "piece"
+msgstr "шт."
+
+msgid "promo"
+msgstr "акция"
+
+msgid "vs best"
+msgstr "разница с лучшим"
+
+msgid "vs cheapest"
+msgstr "разница с дешёвым"
+
+#, python-format
+msgid "“%(post)s” is scheduled for %(when)s."
+msgstr "«%(post)s» запланирован на %(when)s."
+
+#, python-format
+msgid "“%(post)s” moved back to drafts."
+msgstr "«%(post)s» возвращён в черновики."

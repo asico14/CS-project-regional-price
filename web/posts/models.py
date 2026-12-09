@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from .hashtags import build_hashtags
 
@@ -21,19 +22,19 @@ class Post(models.Model):
     """
 
     class Rubric(models.TextChoices):
-        PROMOTION = "promotion", "Promotion"
-        PRICE = "price", "Price tracking"
-        COMPARISON = "comparison", "Basket comparison"
-        REVIEW = "review", "Product review"
-        LIFEHACK = "lifehack", "Life hack"
-        STORE_NEWS = "store_news", "Store news"
+        PROMOTION = "promotion", _("Promotion")
+        PRICE = "price", _("Price tracking")
+        COMPARISON = "comparison", _("Basket comparison")
+        REVIEW = "review", _("Product review")
+        LIFEHACK = "lifehack", _("Life hack")
+        STORE_NEWS = "store_news", _("Store news")
 
     class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        SCHEDULED = "scheduled", "Scheduled"
-        PUBLISHING = "publishing", "Publishing"
-        PUBLISHED = "published", "Published"
-        FAILED = "failed", "Failed"
+        DRAFT = "draft", _("Draft")
+        SCHEDULED = "scheduled", _("Scheduled")
+        PUBLISHING = "publishing", _("Publishing")
+        PUBLISHED = "published", _("Published")
+        FAILED = "failed", _("Failed")
 
     class Language(models.TextChoices):
         UZBEK = "uz", "O'zbekcha"
@@ -148,7 +149,7 @@ class Post(models.Model):
 
     def clean(self):
         if self.status == self.Status.SCHEDULED and self.scheduled_at is None:
-            raise ValidationError({"scheduled_at": "Choose when to publish the post."})
+            raise ValidationError({"scheduled_at": _("Choose when to publish the post.")})
 
     def schedule(self, when=None):
         """Editor action: queue the post for the worker."""

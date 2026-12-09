@@ -1,5 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class City(models.Model):
@@ -66,5 +67,5 @@ class Store(models.Model):
     def clean(self):
         if self.district_id and self.city_id and self.district.city_id != self.city_id:
             raise ValidationError(
-                {"district": "This district belongs to a different city."}
+                {"district": _("This district belongs to a different city.")}
             )

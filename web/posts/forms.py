@@ -1,6 +1,8 @@
 from django import forms
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext as _g
+from django.utils.translation import gettext_lazy as _
 
 from baskets.models import Basket
 from catalog.models import Price, Product
@@ -30,8 +32,27 @@ class PostForm(forms.ModelForm):
                 attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"
             ),
         }
+        labels = {
+            "rubric": _("Rubric"),
+            "language": _("Language"),
+            "city": _("City"),
+            "title": _("Title"),
+            "body": _("Text"),
+            "extra_tags": _("Extra hashtags"),
+            "image": _("Photo"),
+            "comments_enabled": _("Comments"),
+            "scheduled_at": _("Publish at"),
+        }
         help_texts = {
-            "scheduled_at": "Leave empty to publish as soon as possible.",
+            "title": _("Shown in bold above the text."),
+            "image": _("Optional photo. With a photo the text limit is 1024 characters."),
+            "city": _("Optional: the city the post is about (adds a hashtag)."),
+            "extra_tags": _('Extra hashtags, separated by commas, e.g. "sut, chegirma".'),
+            "comments_enabled": _(
+                "Allow comments under the post (needs a discussion group linked "
+                "to the channel)."
+            ),
+            "scheduled_at": _("Leave empty to publish as soon as possible."),
         }
 
     def __init__(self, *args, action=ACTION_DRAFT, **kwargs):
@@ -41,7 +62,7 @@ class PostForm(forms.ModelForm):
     def clean_body(self):
         body = self.cleaned_data["body"].strip()
         if not body:
-            raise forms.ValidationError("The post needs some text.")
+            raise forms.ValidationError(_("The post needs some text."))
         return body
 
     def has_image(self):
@@ -63,11 +84,20 @@ class PostForm(forms.ModelForm):
         length = telegram_length(text)
         limit = length_limit(self.has_image())
         if length > limit:
-            where = "a photo caption" if self.has_image() else "a message"
+            if self.has_image():
+                message = _g(
+                    "The post is %(length)s characters long (with title and "
+                    "hashtags); Telegram allows %(limit)s for a photo caption. "
+                    "Shorten it by %(over)s characters."
+                )
+            else:
+                message = _g(
+                    "The post is %(length)s characters long (with title and "
+                    "hashtags); Telegram allows %(limit)s for a message. "
+                    "Shorten it by %(over)s characters."
+                )
             raise forms.ValidationError(
-                f"The post is {length} characters long (with title and "
-                f"hashtags); Telegram allows {limit} for {where}. "
-                f"Shorten it by {length - limit} characters."
+                message % {"length": length, "limit": limit, "over": length - limit}
             )
         if self.action == self.ACTION_SCHEDULE and not cleaned.get("scheduled_at"):
             cleaned["scheduled_at"] = timezone.now()
@@ -92,7 +122,9 @@ class GeneratorForm(forms.Form):
     title = ""
     help = ""
 
-    language = forms.ChoiceField(choices=Post.Language.choices, initial="uz")
+    language = forms.ChoiceField(
+        choices=Post.Language.choices, initial="uz", label=_("Language")
+    )
 
     def __init__(self, *args, **kwargs):
         kwargs.setdefault("prefix", self.kind)
@@ -104,10 +136,10 @@ class GeneratorForm(forms.Form):
 
 class PromotionGeneratorForm(GeneratorForm):
     kind = "promotion"
-    title = "Promotion post"
-    help = "One running promotion: new price, old price, discount and end date."
+    title = _("Promotion post")
+    help = _("One running promotion: new price, old price, discount and end date.")
 
-    price = forms.ModelChoiceField(queryset=Price.objects.none(), label="Promotion")
+    price = forms.ModelChoiceField(queryset=Price.objects.none(), label=_("Promotion"))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -119,8 +151,9 @@ class PromotionGeneratorForm(GeneratorForm):
             .select_related("product", "store__city")
             .order_by("product__name", "store__name")
         )
+        som = _g("so'm")
         self.fields["price"].label_from_instance = lambda p: (
-            f"{p.product} — {p.store} — {p.price} so'm (−{p.discount_percent}%)"
+            f"{p.product} — {p.store} — {p.price} {som} (−{p.discount_percent}%)"
         )
 
     def generate(self):
@@ -130,14 +163,16 @@ class PromotionGeneratorForm(GeneratorForm):
 
 class PriceGeneratorForm(GeneratorForm):
     kind = "price"
-    title = "Price post"
-    help = "Current prices of one product, cheapest store first."
+    title = _("Price post")
+    help = _("Current prices of one product, cheapest store first.")
 
     product = forms.ModelChoiceField(
-        queryset=Product.objects.filter(is_active=True).select_related("category")
+        queryset=Product.objects.filter(is_active=True).select_related("category"),
+        label=_("Product"),
     )
     city = forms.ModelChoiceField(
-        queryset=City.objects.all(), required=False, empty_label="All cities"
+        queryset=City.objects.all(), required=False, empty_label=_("All cities"),
+        label=_("City"),
     )
 
     def clean(self):
@@ -158,12 +193,15 @@ class PriceGeneratorForm(GeneratorForm):
 
 class ComparisonGeneratorForm(GeneratorForm):
     kind = "comparison"
-    title = "Basket comparison post"
-    help = "Ranks the stores by the price of a whole basket."
+    title = _("Basket comparison post")
+    help = _("Ranks the stores by the price of a whole basket.")
 
-    basket = forms.ModelChoiceField(queryset=Basket.objects.filter(is_active=True))
+    basket = forms.ModelChoiceField(
+        queryset=Basket.objects.filter(is_active=True), label=_("Basket")
+    )
     city = forms.ModelChoiceField(
-        queryset=City.objects.all(), required=False, empty_label="All cities"
+        queryset=City.objects.all(), required=False, empty_label=_("All cities"),
+        label=_("City"),
     )
 
     def clean(self):
@@ -184,13 +222,14 @@ class ComparisonGeneratorForm(GeneratorForm):
 
 class NewStoreGeneratorForm(GeneratorForm):
     kind = "new_store"
-    title = "New store post"
-    help = "Announces a store whose prices the channel now tracks."
+    title = _("New store post")
+    help = _("Announces a store whose prices the channel now tracks.")
 
     store = forms.ModelChoiceField(
         queryset=Store.objects.filter(is_active=True)
         .select_related("city")
-        .order_by("-created_at")
+        .order_by("-created_at"),
+        label=_("Store"),
     )
 
     def generate(self):

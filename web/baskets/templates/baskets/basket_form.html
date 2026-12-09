@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% block title %}{% if basket %}Edit {{ basket }}{% else %}New basket{% endif %} · Regional Price & Deals{% endblock %}
+{% load i18n %}
+{% block title %}{% if basket %}{% blocktranslate %}Edit basket: {{ basket }}{% endblocktranslate %}{% else %}{% translate "New basket" %}{% endif %} · Regional Price & Deals{% endblock %}
 {% block content %}
 <section class="card" style="max-width: 760px">
-  <h1>{% if basket %}Edit basket: {{ basket }}{% else %}New basket{% endif %}</h1>
+  <h1>{% if basket %}{% blocktranslate %}Edit basket: {{ basket }}{% endblocktranslate %}{% else %}{% translate "New basket" %}{% endif %}</h1>
   <form method="post" novalidate>
     {% csrf_token %}
     {% include "core/form_fields.html" %}
 
-    <h2>Products</h2>
+    <h2>{% translate "Products" %}</h2>
     {{ formset.management_form }}
     {% if formset.non_form_errors %}<div class="errors">{{ formset.non_form_errors }}</div>{% endif %}
     <div class="table-wrap">
       <table id="items">
-        <thead><tr><th>Product</th><th style="width: 9rem">Quantity</th><th>Remove</th></tr></thead>
+        <thead><tr><th>{% translate "Product" %}</th><th style="width: 9rem">{% translate "Quantity" %}</th><th>{% translate "Remove" %}</th></tr></thead>
         <tbody>
         {% for item in formset %}
           <tr class="item-row">
@@ -31,10 +32,10 @@
         <td></td>
       </tr>
     </template>
-    <p><button class="btn" type="button" id="add-row">+ Add product</button></p>
+    <p><button class="btn" type="button" id="add-row">+ {% translate "Add product" %}</button></p>
 
-    <button class="btn primary" type="submit">Save and compare</button>
-    <a class="btn" href="{% if basket %}{% url 'baskets:basket_compare' basket.pk %}{% else %}{% url 'baskets:basket_list' %}{% endif %}">Cancel</a>
+    <button class="btn primary" type="submit">{% translate "Save and compare" %}</button>
+    <a class="btn" href="{% if basket %}{% url 'baskets:basket_compare' basket.pk %}{% else %}{% url 'baskets:basket_list' %}{% endif %}">{% translate "Cancel" %}</a>
   </form>
 </section>
 {% endblock %}

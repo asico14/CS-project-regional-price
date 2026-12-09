@@ -1,5 +1,6 @@
 from django import forms
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from locations.models import Store
 
@@ -10,14 +11,22 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ["name", "brand", "category", "unit", "unit_size", "is_active"]
+        labels = {
+            "name": _("Name"),
+            "brand": _("Brand"),
+            "category": _("Category"),
+            "unit": _("Unit"),
+            "unit_size": _("Size"),
+            "is_active": _("Active"),
+        }
         help_texts = {
-            "unit_size": "How much one item contains, e.g. 0.9 for a 0.9 l bottle.",
+            "unit_size": _("How much one item contains, e.g. 0.9 for a 0.9 l bottle."),
         }
 
     def clean_unit_size(self):
         size = self.cleaned_data["unit_size"]
         if size is not None and size <= 0:
-            raise forms.ValidationError("The size must be above zero.")
+            raise forms.ValidationError(_("The size must be above zero."))
         return size
 
     def clean_name(self):
@@ -31,10 +40,11 @@ class PriceEntryStartForm(forms.Form):
     """Step 1 of the daily price entry: which store and which day."""
 
     store = forms.ModelChoiceField(
-        queryset=Store.objects.filter(is_active=True).select_related("city")
+        queryset=Store.objects.filter(is_active=True).select_related("city"),
+        label=_("Store"),
     )
     observed_on = forms.DateField(
-        label="Date",
+        label=_("Date"),
         initial=timezone.localdate,
         widget=forms.DateInput(attrs={"type": "date"}),
     )
@@ -42,7 +52,7 @@ class PriceEntryStartForm(forms.Form):
     def clean_observed_on(self):
         day = self.cleaned_data["observed_on"]
         if day > timezone.localdate():
-            raise forms.ValidationError("Prices cannot be entered for future days.")
+            raise forms.ValidationError(_("Prices cannot be entered for future days."))
         return day
 
 
@@ -68,11 +78,11 @@ class PriceEntryForm(forms.Form):
                 }),
             )
             self.fields[f"regular_{pid}"] = forms.IntegerField(
-                required=False, min_value=1, label="Regular price",
+                required=False, min_value=1, label=_("Regular price"),
                 widget=forms.NumberInput(attrs={"inputmode": "numeric"}),
             )
             self.fields[f"until_{pid}"] = forms.DateField(
-                required=False, label="Promo until",
+                required=False, label=_("Promo until"),
                 widget=forms.DateInput(attrs={"type": "date"}),
             )
             self.rows.append({
@@ -92,14 +102,14 @@ class PriceEntryForm(forms.Form):
             until = cleaned.get(f"until_{pid}")
             if price is None:
                 if regular or until:
-                    self.add_error(f"price_{pid}", "Enter the price too.")
+                    self.add_error(f"price_{pid}", _("Enter the price too."))
                 continue
             if regular is not None and regular <= price:
                 self.add_error(
-                    f"regular_{pid}", "Must be above the promotion price."
+                    f"regular_{pid}", _("Must be above the promotion price.")
                 )
             if until and regular is None:
-                self.add_error(f"until_{pid}", "Only promotions have an end date.")
+                self.add_error(f"until_{pid}", _("Only promotions have an end date."))
         return cleaned
 
     def entered_prices(self):

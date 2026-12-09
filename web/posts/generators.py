@@ -5,9 +5,12 @@ in the post editor before scheduling. The text comes from the templates in
 ``posts/templates/posts/generators/``, rendered in the post's language.
 """
 
+import functools
+import inspect
+
 from django.template.loader import render_to_string
 from django.utils import translation
-from django.utils.translation import gettext_noop
+from django.utils.translation import gettext, gettext_noop
 
 from baskets.services import compare_basket
 from catalog.models import Price
@@ -29,6 +32,24 @@ def translate(message, language):
         return translation.gettext(message)
 
 
+def in_post_language(generator):
+    """Run a whole generator in the post's language.
+
+    Product names include the translated unit ("1 litr" / "1 литр"), so they
+    must be built in the post's language too, not only the templates.
+    """
+    signature = inspect.signature(generator)
+
+    @functools.wraps(generator)
+    def wrapper(*args, **kwargs):
+        bound = signature.bind(*args, **kwargs)
+        bound.apply_defaults()
+        with translation.override(bound.arguments["language"]):
+            return generator(*args, **kwargs)
+
+    return wrapper
+
+
 MAX_PRICE_ROWS = 10
 
 # Titles are translated when the post is generated, in the post language.
@@ -40,10 +61,11 @@ def _date(day):
     return day.strftime("%d.%m.%Y")
 
 
+@in_post_language
 def promotion_post(price, language="uz"):
     """A post about one running promotion (a Price with a regular_price)."""
     if not price.is_promotion:
-        raise ValueError("This price is not a running promotion.")
+        raise ValueError(gettext("This price is not a running promotion."))
     store = price.store
     body = render_text("promotion", {
         "product": str(price.product),
@@ -64,6 +86,7 @@ def promotion_post(price, language="uz"):
     )
 
 
+@in_post_language
 def price_post(product, language="uz", city=None):
     """Current prices of one product, cheapest store first."""
     prices = (
@@ -75,7 +98,7 @@ def price_post(product, language="uz", city=None):
         prices = prices.filter(store__city=city)
     prices = sorted(prices, key=lambda p: (p.effective_price, p.store.name))
     if not prices:
-        raise ValueError("There are no prices for this product yet.")
+        raise ValueError(gettext("There are no prices for this product yet."))
     cheapest, dearest = prices[0].effective_price, prices[-1].effective_price
     shown = prices[:MAX_PRICE_ROWS]
     body = render_text("price", {
@@ -109,12 +132,13 @@ COMPARISON_TITLE = gettext_noop("Where is the basket cheapest?")
 NEW_STORE_TITLE = gettext_noop("New store")
 
 
+@in_post_language
 def comparison_post(basket, language="uz", city=None):
     """Store ranking for a basket (see baskets.services.compare_basket)."""
     comparison = compare_basket(basket, city=city)
     results = comparison.results
     if not results:
-        raise ValueError("No store has prices for the products of this basket.")
+        raise ValueError(gettext("No store has prices for the products of this basket."))
     shown = results[:MAX_RANKING_ROWS]
     best, worst = results[0], results[-1]
     rows = []
@@ -150,6 +174,7 @@ def comparison_post(basket, language="uz", city=None):
     )
 
 
+@in_post_language
 def new_store_post(store, language="uz"):
     """Announce a store whose prices the channel now tracks."""
     product_count = (

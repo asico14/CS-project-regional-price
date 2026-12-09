@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .models import Store
 
@@ -7,8 +8,15 @@ class StoreForm(forms.ModelForm):
     class Meta:
         model = Store
         fields = ["name", "city", "district", "address", "is_active"]
+        labels = {
+            "name": _("Name"),
+            "city": _("City"),
+            "district": _("District"),
+            "address": _("Address"),
+            "is_active": _("Active"),
+        }
         help_texts = {
-            "district": "Optional. Must be a district of the chosen city.",
+            "district": _("Optional. Must be a district of the chosen city."),
         }
 
     def __init__(self, *args, **kwargs):

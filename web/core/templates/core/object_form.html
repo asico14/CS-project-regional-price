@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% comment %}
 Generic create/edit page. The view passes: form, form_title, cancel_url.
 {% endcomment %}
@@ -9,8 +10,8 @@ Generic create/edit page. The view passes: form, form_title, cancel_url.
   <form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
     {% include "core/form_fields.html" %}
-    <button class="btn primary" type="submit">Save</button>
-    <a class="btn" href="{{ cancel_url }}">Cancel</a>
+    <button class="btn primary" type="submit">{% translate "Save" %}</button>
+    <a class="btn" href="{{ cancel_url }}">{% translate "Cancel" %}</a>
   </form>
 </section>
 {% endblock %}
