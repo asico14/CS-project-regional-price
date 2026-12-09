@@ -1,0 +1,30 @@
+# Server additions on top of docker-compose.yml (used by deploy/update.sh):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# - Caddy is the only public entry point. It gets a free HTTPS certificate
+#   for SITE_DOMAIN (e.g. 34-56-78-90.sslip.io) and forwards to Django.
+# - Django's port 8000 is no longer published to the internet.
+
+services:
+  web:
+    ports: !reset []
+    environment:
+      DJANGO_HTTPS: "1"
+
+  caddy:
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from ${SITE_DOMAIN:?set SITE_DOMAIN in .env} --to web:8000
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Keeps the HTTPS certificate between restarts.
+      - caddy_data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy_data:

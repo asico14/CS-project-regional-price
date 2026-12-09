@@ -96,6 +96,14 @@ docker compose down                                  # stop (add -v to delete th
 | `TELEGRAM_CHANNEL_ID` | worker | channel the posts are published to |
 | `TELEGRAM_DISCUSSION_GROUP_ID` | worker | optional: linked discussion group |
 | `SCHEDULER_INTERVAL_SECONDS` | worker | how often due posts are checked (default 30) |
+| `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_HTTPS`, `SITE_DOMAIN` | web, caddy | set by `deploy/update.sh` on the server |
+
+## Running it online (free, on Google Cloud)
+The site and the bot can run around the clock on Google Cloud's free
+`e2-micro` server, with HTTPS from Caddy and a free `…sslip.io` address.
+Every push to `main` runs the tests in GitHub Actions and, if they pass,
+updates the server over SSH. Step-by-step guide:
+[deploy/GOOGLE_CLOUD.md](deploy/GOOGLE_CLOUD.md).
 
 ## Using the platform
 1. **Enter prices** (menu → *Narx kiritish*): choose a store and a day,
@@ -276,6 +284,9 @@ cd web && python manage.py makemessages -l uz -l ru && python manage.py compilem
 ## Project structure
 ```
 docker-compose.yml   web + worker services and the shared "data" volume
+docker-compose.prod.yml  server additions: Caddy (HTTPS) in front of web
+.github/workflows/   deploy.yml: tests on every push, then deploy to the server
+deploy/              Google Cloud guide, setup-server.sh, update.sh, manage.sh
 .env.example         template for the local .env file
 web/
   config/            settings, URLs
@@ -311,16 +322,20 @@ The final check was a fresh clone run with `cp .env.example .env` and
 - a post scheduled in Django was claimed and marked published by the
   worker loop on the shared volume.
 
-The later production-mode and translation changes were checked with both
-test suites and with `collectstatic` plus `DJANGO_DEBUG=0` outside Docker.
-Run `docker compose up --build` once more to check them in the containers.
+The production-mode and translation changes were checked again in Docker:
+the images built, the web service became healthy, `seed_demo` ran and all
+tests passed inside the containers. The server setup was tried with
+`deploy/update.sh` and Caddy on `https://localhost`: login over HTTPS,
+secure cookies, HTTP-to-HTTPS redirect, and repeat deploys all worked.
 
 ## Limitations
 - **SQLite** suits one small team. Many editors writing at the same time
   would need PostgreSQL. The worker's claim would then also need
   `SELECT … FOR UPDATE SKIP LOCKED` or the same conditional `UPDATE`.
-- **HTTPS:** gunicorn serves plain HTTP on port 8000. A public deployment
-  would put a reverse proxy with TLS (e.g. Caddy or nginx) in front of it.
+- **Server size:** the free `e2-micro` VM has 1 GB of memory (plus 2 GB
+  swap from the setup script). That is enough for a small editor team.
+- **Backups:** the database lives on the server's disk only. Copy it now
+  and then (see *Everyday use* in `deploy/GOOGLE_CLOUD.md`).
 - **Django admin:** the admin pages use Django's own translations; model and
   field names there are still in English.
 - **Editing published posts:** a published post is not edited or deleted in
