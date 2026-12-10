@@ -1,0 +1,81 @@
+# Publishes the scheduled posts to Telegram, every 10 minutes, without a
+# server. The back office runs on a laptop and saves its data, encrypted,
+# to the "data" branch (office.ps1). This job unpacks a copy, sends the
+# posts that are due and records the results in ledger.json on the
+# "publish-log" branch, which the laptop reads back. See worker/datasync.py.
+#
+# Repository secrets:
+#   DATA_KEY                      - the key in the laptop's .env file
+#   TELEGRAM_BOT_TOKEN            - from @BotFather
+#   TELEGRAM_CHANNEL_ID           - e.g. @RegionalPrice
+#   TELEGRAM_DISCUSSION_GROUP_ID  - optional, -100... number of the group
+name: Publish scheduled posts
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+# One run at a time: the publish log relies on it.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # to push the publish log
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATA_KEY: ${{ secrets.DATA_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the saved data
+        id: data
+        run: |
+          if [ -z "$DATA_KEY" ]; then
+            echo "::notice::No DATA_KEY secret yet, so nothing was published. See LAPTOP_AND_GITHUB.md."
+            exit 0
+          fi
+          if ! git ls-remote --exit-code --heads origin data > /dev/null; then
+            echo "::notice::No data saved from the laptop yet (run office.cmd once)."
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin data
+          git show FETCH_HEAD:bundle.enc > "$RUNNER_TEMP/bundle.enc"
+          parent=""
+          if git ls-remote --exit-code --heads origin publish-log > /dev/null; then
+            git fetch --no-tags --depth=1 origin publish-log
+            git show FETCH_HEAD:ledger.json > "$RUNNER_TEMP/ledger.json"
+            parent=$(git rev-parse FETCH_HEAD)
+          fi
+          echo "parent=$parent" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.data.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: worker/requirements.txt
+
+      - name: Publish the due posts
+        if: steps.data.outputs.ready == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_DISCUSSION_GROUP_ID: ${{ secrets.TELEGRAM_DISCUSSION_GROUP_ID }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          pip install -q -r worker/requirements.txt
+          python worker/datasync.py publish \
+            --bundle "$RUNNER_TEMP/bundle.enc" \
+            --ledger "$RUNNER_TEMP/ledger.json" \
+            --workdir "$RUNNER_TEMP/data" \
+            --parent "${{ steps.data.outputs.parent }}"

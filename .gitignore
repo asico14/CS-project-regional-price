@@ -38,3 +38,5 @@ Thumbs.db
 .coverage
 htmlcov/
 .pytest_cache/
+# Laptop + GitHub sync (office.ps1)
+.sync/

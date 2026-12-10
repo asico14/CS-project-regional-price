@@ -28,9 +28,9 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
-# On the server the site is reached through Caddy over HTTPS (see
-# docker-compose.prod.yml). Caddy talks to Django over plain HTTP and says
-# in X-Forwarded-Proto that the browser used HTTPS.
+# Only for a site reached through an HTTPS reverse proxy (e.g. Caddy or
+# nginx) that talks to Django over plain HTTP and says in
+# X-Forwarded-Proto that the browser used HTTPS. Not needed on a laptop.
 CSRF_TRUSTED_ORIGINS = [
     origin for origin in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
     if origin

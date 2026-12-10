@@ -96,14 +96,23 @@ docker compose down                                  # stop (add -v to delete th
 | `TELEGRAM_CHANNEL_ID` | worker | channel the posts are published to |
 | `TELEGRAM_DISCUSSION_GROUP_ID` | worker | optional: linked discussion group |
 | `SCHEDULER_INTERVAL_SECONDS` | worker | how often due posts are checked (default 30) |
-| `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_HTTPS`, `SITE_DOMAIN` | web, caddy | set by `deploy/update.sh` on the server |
+| `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_HTTPS` | web | only when the site runs behind an HTTPS proxy |
+| `DATA_KEY` | worker | laptop + GitHub mode: key that encrypts the data saved to GitHub |
+| `PUBLISH_WITH_GITHUB` | worker | `1`: GitHub Actions publishes, the worker does not run here |
 
-## Running it online (free, on Google Cloud)
-The site and the bot can run around the clock on Google Cloud's free
-`e2-micro` server, with HTTPS from Caddy and a free `…sslip.io` address.
-Every push to `main` runs the tests in GitHub Actions and, if they pass,
-updates the server over SSH. Step-by-step guide:
-[deploy/GOOGLE_CLOUD.md](deploy/GOOGLE_CLOUD.md).
+## Running without a server (laptop + GitHub)
+The back office runs on a laptop only while someone works in it:
+double-click `office.cmd`, and it downloads the latest data from GitHub
+and opens the site. Pressing Enter saves the data back, encrypted with
+`DATA_KEY`, to the `data` branch. A GitHub Actions job
+(`.github/workflows/publish.yml`) publishes the due posts every 10 minutes
+and records the results on the `publish-log` branch, which the laptop
+reads back. The laptop can be off in between. Step-by-step guide:
+[LAPTOP_AND_GITHUB.md](LAPTOP_AND_GITHUB.md).
+
+Double publishing is still prevented: before a post is sent, the job
+pushes "publishing" for it to the publish log, and a published post stays
+published even if the laptop saved an older copy (`worker/ledger.py`).
 
 ## Using the platform
 1. **Enter prices** (menu → *Narx kiritish*): choose a store and a day,
@@ -284,9 +293,8 @@ cd web && python manage.py makemessages -l uz -l ru && python manage.py compilem
 ## Project structure
 ```
 docker-compose.yml   web + worker services and the shared "data" volume
-docker-compose.prod.yml  server additions: Caddy (HTTPS) in front of web
-.github/workflows/   deploy.yml: tests on every push, then deploy to the server
-deploy/              Google Cloud guide, setup-server.sh, update.sh, manage.sh
+office.cmd, office.ps1  laptop + GitHub mode: open the back office, save to GitHub
+.github/workflows/   tests.yml: tests on every push; publish.yml: publishes every 10 min
 .env.example         template for the local .env file
 web/
   config/            settings, URLs
@@ -302,6 +310,8 @@ worker/
   publisher.py       message building, limits, Telegram error handling
   comments.py        comments on/off through the discussion group
   db.py              SQL on the shared database
+  datasync.py        laptop + GitHub mode: encrypted data file, GitHub publish run
+  ledger.py          the publish log that keeps laptop and GitHub in step
   tests/             worker unit tests (unittest)
 ```
 
@@ -310,10 +320,12 @@ worker/
   constraints, permissions, every page and form, price history, basket
   ranking, hashtags, length limits, i18n (every page in both languages),
   staff-only photos, generators, admin, and the worker-schema check.
-- **worker:** 39 unittest tests (94% line coverage). They cover due-post
-  selection, the atomic claim with two connections, stale recovery,
-  publishing (photo or text, limits, escaping, every Telegram error),
-  comments, and the bot commands.
+- **worker:** 61 unittest tests. They cover due-post selection, the
+  atomic claim with two connections, stale recovery, publishing (photo or
+  text, limits, escaping, every Telegram error), comments, the bot
+  commands, and the laptop + GitHub mode: encryption, the publish log
+  (no double publish from a stale laptop copy, interrupted runs, failed
+  and rescheduled posts) and pushing the log with git.
 
 The final check was a fresh clone run with `cp .env.example .env` and
 `docker compose up --build`. In that run:
@@ -324,18 +336,24 @@ The final check was a fresh clone run with `cp .env.example .env` and
 
 The production-mode and translation changes were checked again in Docker:
 the images built, the web service became healthy, `seed_demo` ran and all
-tests passed inside the containers. The server setup was tried with
-`deploy/update.sh` and Caddy on `https://localhost`: login over HTTPS,
-secure cookies, HTTP-to-HTTPS redirect, and repeat deploys all worked.
+tests passed inside the containers.
+
+The laptop + GitHub mode was tried end to end against a local copy of the
+repository: `office.cmd start` and `save` in Docker, the workflow's steps
+decrypting the data, a publishing run with a stand-in for Telegram pushing
+the publish log, the laptop reading the result back, a fresh download, and
+the refusal to overwrite a newer save from another laptop.
 
 ## Limitations
 - **SQLite** suits one small team. Many editors writing at the same time
   would need PostgreSQL. The worker's claim would then also need
   `SELECT … FOR UPDATE SKIP LOCKED` or the same conditional `UPDATE`.
-- **Server size:** the free `e2-micro` VM has 1 GB of memory (plus 2 GB
-  swap from the setup script). That is enough for a small editor team.
-- **Backups:** the database lives on the server's disk only. Copy it now
-  and then (see *Everyday use* in `deploy/GOOGLE_CLOUD.md`).
+- **Laptop + GitHub mode:** posts go out at the next 10-minute check,
+  which GitHub can delay when it is busy; the bot answers commands at that
+  check too. One laptop at a time can edit. The back office is only
+  reachable while a laptop runs it.
+- **Backups:** the `data` branch holds the last two saves. Losing
+  `DATA_KEY` makes them unreadable, so keep the key safe.
 - **Django admin:** the admin pages use Django's own translations; model and
   field names there are still in English.
 - **Editing published posts:** a published post is not edited or deleted in

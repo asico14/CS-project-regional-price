@@ -96,7 +96,23 @@ async def start_scheduler(application: Application) -> None:
     )
 
 
+def add_handlers(application: Application, discussion_group_id=None) -> None:
+    """The bot's handlers; also used by the GitHub Actions publisher."""
+    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("ping", ping))
+    application.add_handler(CommandHandler("status", status))
+    if discussion_group_id:
+        application.add_handler(comments.make_handler(discussion_group_id))
+
+
 def main() -> None:
+    if os.environ.get("PUBLISH_WITH_GITHUB", "").strip() == "1":
+        # Laptop + GitHub mode: GitHub Actions publishes (datasync.py). A
+        # worker here would publish the same posts from another copy.
+        logger.info("PUBLISH_WITH_GITHUB=1: GitHub Actions publishes the posts, "
+                    "so the worker does not run here.")
+        sys.exit(0)
+
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         logger.error(
@@ -109,12 +125,8 @@ def main() -> None:
     logger.info("Starting worker, %s", database_status())
 
     application = Application.builder().token(token).post_init(start_scheduler).build()
-    application.add_handler(CommandHandler("start", start))
-    application.add_handler(CommandHandler("ping", ping))
-    application.add_handler(CommandHandler("status", status))
-    if DISCUSSION_GROUP_ID:
-        application.add_handler(comments.make_handler(int(DISCUSSION_GROUP_ID)))
-    else:
+    add_handlers(application, int(DISCUSSION_GROUP_ID) if DISCUSSION_GROUP_ID else None)
+    if not DISCUSSION_GROUP_ID:
         logger.info("TELEGRAM_DISCUSSION_GROUP_ID is not set: comments cannot be "
                     "switched off per post.")
     # bootstrap_retries=-1: if Telegram cannot be reached at start (no
