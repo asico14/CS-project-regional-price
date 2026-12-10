@@ -4,11 +4,11 @@
   "1": {
    "attempts": 1,
    "last_error": "",
-   "published_at": null,
+   "published_at": "2026-12-10 17:54:47.778875",
    "scheduled_at": "2026-12-10 10:07:10.545841",
-   "status": "publishing",
-   "telegram_message_id": null,
-   "updated_at": "2026-12-10 17:54:46.211170"
+   "status": "published",
+   "telegram_message_id": 4,
+   "updated_at": "2026-12-10 17:54:47.778875"
   }
  }
 }
