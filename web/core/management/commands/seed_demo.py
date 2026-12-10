@@ -16,6 +16,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from baskets.models import Basket, BasketItem
+from catalog.management.commands.add_product_photos import add_photos
 from catalog.models import Category, Price, Product
 from locations.models import City, District, Store
 
@@ -87,7 +88,7 @@ PRODUCTS = [
     ("Olma", "", "sabzavot", "kg", "1", 14000),
     ("Paxta yog'i", "Oltin", "yog", "l", "1", 24000),
     ("Shakar", "", "yog", "kg", "1", 13000),
-    ("Choy ko'k", "Shoh", "ichimlik", "pack", "0.1", 9000),
+    ("Choy ko'k", "Shoh", "ichimlik", "kg", "0.1", 9000),
     ("Coca-Cola", "Coca-Cola", "ichimlik", "l", "1.5", 12000),
     ("Suv", "Hydrolife", "ichimlik", "l", "1.5", 3500),
     ("Kir yuvish kukuni", "Ariel", "maishiy", "kg", "3", 89000),
@@ -124,6 +125,8 @@ class Command(BaseCommand):
             history, promos = self.seed_prices(products, options["days"], rng)
             self.stdout.write(f"Prices: {history} history rows, {promos} promotions.")
         self.seed_basket()
+        photos = add_photos()
+        self.stdout.write(f"Product photos: {photos} added.")
         self.stdout.write(
             self.style.SUCCESS(
                 f"Locations: {len(cities)} cities, {Store.objects.count()} stores. "

@@ -3,7 +3,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
-from django.utils import timezone
+from django.utils import formats, timezone
 from django.utils.translation import gettext_lazy as _
 
 
@@ -44,6 +44,10 @@ class Product(models.Model):
     # How much of the unit one item contains, e.g. 0.9 for a 0.9 l bottle.
     unit_size = models.DecimalField(max_digits=8, decimal_places=3, default=1)
     is_active = models.BooleanField(default=True)
+    # Shown in the back office and attached to price posts about the product.
+    image = models.ImageField(upload_to="products/", blank=True)
+    # Author and licence of a photo that is not your own (e.g. Wikimedia).
+    image_credit = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -63,8 +67,14 @@ class Product(models.Model):
         parts = [self.name]
         if self.brand:
             parts.append(self.brand)
-        parts.append(f"{self.unit_size.normalize():f} {self.get_unit_display()}")
+        parts.append(self.size_label)
         return ", ".join(parts)
+
+    @property
+    def size_label(self):
+        """E.g. "0,9 litr" in Uzbek: the language's decimal mark, no "1E+1"."""
+        size = Decimal(f"{Decimal(str(self.unit_size)).normalize():f}")
+        return f"{formats.number_format(size)} {self.get_unit_display()}"
 
 
 class PriceQuerySet(models.QuerySet):

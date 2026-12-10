@@ -91,3 +91,15 @@ tr.best td { background: var(--good-bg); }
   .container { padding: 1rem .75rem 2rem; }
   .card { padding: 1rem; }
 }
+
+/* Product photos */
+.thumb-col { width: 56px; padding-right: 0; }
+.thumb { display: block; width: 48px; height: 36px; object-fit: cover; border-radius: 6px; }
+.thumb-empty { background: var(--border); }
+.product-head { display: flex; gap: 1rem; align-items: flex-start; }
+.product-photo { margin: 0; flex: 0 0 auto; }
+.product-photo img { display: block; width: 160px; height: 120px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
+.product-photo figcaption { font-size: .7rem; max-width: 160px; margin-top: .25rem; }
+@media (max-width: 600px) {
+  .product-head { flex-direction: column; }
+}

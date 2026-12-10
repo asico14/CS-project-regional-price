@@ -75,6 +75,11 @@ class AuthTests(TestCase):
         self.assertRedirects(response, reverse("login"), fetch_redirect_response=False)
         self.assertNotIn("_auth_user_id", self.client.session)
 
+    def test_login_labels_are_translated(self):
+        html = self.client.get(reverse("login")).content.decode()
+        self.assertIn("Foydalanuvchi nomi", html)
+        self.assertNotIn("Username", html)
+
 
 class SeedDemoTests(TestCase):
     def test_seed_demo_is_idempotent(self):

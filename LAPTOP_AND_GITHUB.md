@@ -18,7 +18,15 @@ laptop (office.cmd)                      GitHub
 - A scheduled post goes out at the first check after its time. Checks run
   every 10 minutes; when GitHub is busy they can be late, sometimes by much
   more.
-- The bot answers `/ping` and `/status` at the next check, not at once.
+- The bot answers at the next check, not at once: `/narx sut` (where a
+  product is cheapest), `/narx kartoshka Andijon` (in one city), `/aksiya`
+  (running promotions), or just a product name in a private chat. It uses
+  the data from your last save, so it works while the laptop is off.
+- **Daily promotions post (optional):** the bot can post the running
+  promotions to the channel by itself, once a day after 09:00. Switch it on
+  under Settings → Secrets and variables → Actions → **Variables** → New
+  repository variable: name `DAILY_POST`, value `1`. Do this once your
+  prices are real, not demo data. It skips days when nothing changed.
 - Work on one laptop at a time. If another laptop saved in between,
   `office.cmd` refuses to overwrite it instead of losing data.
 - The data on GitHub is encrypted with your `DATA_KEY`, so it stays private

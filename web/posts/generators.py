@@ -17,6 +17,7 @@ from catalog.models import Price
 from core.templatetags.formatting import som
 
 from .models import Post
+from .telegram import CAPTION_LIMIT, compose_plain, telegram_length
 
 
 def render_text(template_name, context, language):
@@ -61,6 +62,15 @@ def _date(day):
     return day.strftime("%d.%m.%Y")
 
 
+def with_product_photo(post, product):
+    """Attach the product's photo if the text still fits a photo caption."""
+    if product.image:
+        text = compose_plain(post.title, post.body, " ".join(post.build_hashtags()))
+        if telegram_length(text) <= CAPTION_LIMIT:
+            post.image = product.image.name
+    return post
+
+
 @in_post_language
 def promotion_post(price, language="uz"):
     """A post about one running promotion (a Price with a regular_price)."""
@@ -77,13 +87,13 @@ def promotion_post(price, language="uz"):
         "promo_until": _date(price.promo_until) if price.promo_until else "",
         "address": store.address,
     }, language)
-    return Post(
+    return with_product_photo(Post(
         rubric=Post.Rubric.PROMOTION,
         language=language,
         city=store.city,
         title=f"{translate(PROMOTION_TITLE, language)}: {store.name}",
         body=body,
-    )
+    ), price.product)
 
 
 @in_post_language
@@ -117,13 +127,13 @@ def price_post(product, language="uz", city=None):
         "percent": round(100 * (dearest - cheapest) / cheapest),
         "date": _date(max(p.observed_on for p in prices)),
     }, language)
-    return Post(
+    return with_product_photo(Post(
         rubric=Post.Rubric.PRICE,
         language=language,
         city=city,
         title=f"{translate(PRICE_TITLE, language)}: {product.name}",
         body=body,
-    )
+    ), product)
 
 
 MAX_RANKING_ROWS = 5

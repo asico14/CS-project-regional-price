@@ -23,6 +23,11 @@ translation of the back office.
 - **Fast daily price entry:** pick a store and a day, then type the prices
   of all products on one page. Enter jumps to the next product and the last
   known price is shown.
+- **Product photos:** every product can have a photo, shown in the product
+  list and on its page and attached to generated price and promotion posts.
+  The demo products come with real photos from Wikimedia Commons under free
+  licences (`web/catalog/demo_photos/`, credits shown under each photo);
+  `python manage.py add_product_photos` adds them to an existing database.
 - **Product page:** the current price in every store, with the cheapest one
   highlighted, the price per kg/litre, and a Chart.js price history over 30,
   90 or 365 days.
@@ -37,6 +42,11 @@ translation of the back office.
   fresh prices.
 - **Worker:** publishes due posts, never sends a post twice, and can switch
   comments off for a single post.
+- **Bot on its own:** anyone can ask the bot for prices without the back
+  office: `/narx sut` (cheapest stores), `/narx kartoshka Andijon` (one
+  city), `/aksiya` (running promotions), or just the product name in a
+  private chat (`worker/prices.py`). Optionally it also posts the running
+  promotions to the channel once a day by itself (`DAILY_POST=1`).
 - **i18n:** every back-office page, form, message and channel post is in
   Uzbek by default, with Russian as the second language.
 
@@ -312,15 +322,16 @@ worker/
   db.py              SQL on the shared database
   datasync.py        laptop + GitHub mode: encrypted data file, GitHub publish run
   ledger.py          the publish log that keeps laptop and GitHub in step
+  prices.py          the bot's own price answers and daily promotions post
   tests/             worker unit tests (unittest)
 ```
 
 ## Tests
-- **web:** 115 Django tests (98% line coverage). They cover models and
+- **web:** 123 Django tests (98% line coverage). They cover models and
   constraints, permissions, every page and form, price history, basket
   ranking, hashtags, length limits, i18n (every page in both languages),
   staff-only photos, generators, admin, and the worker-schema check.
-- **worker:** 61 unittest tests. They cover due-post selection, the
+- **worker:** 71 unittest tests. They cover due-post selection, the
   atomic claim with two connections, stale recovery, publishing (photo or
   text, limits, escaping, every Telegram error), comments, the bot
   commands, and the laptop + GitHub mode: encryption, the publish log

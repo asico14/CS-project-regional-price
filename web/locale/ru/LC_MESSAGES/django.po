@@ -134,7 +134,8 @@ msgstr "сум"
 
 #, python-format
 msgid "💰 Shopping at %(best)s instead of %(worst)s saves %(savings)s so'm."
-msgstr "💰 Покупая в %(best)s, а не в %(worst)s, вы сэкономите %(savings)s сум."
+msgstr ""
+"💰 Покупая в %(best)s, а не в %(worst)s, вы сэкономите %(savings)s сум."
 
 msgid ""
 "* Not every product is sold there; the missing ones are counted at their "
@@ -172,8 +173,8 @@ msgid ""
 "💡 The difference between the cheapest and the most expensive store is "
 "%(difference)s so'm (%(percent)s%%)."
 msgstr ""
-"💡 Разница между самым дешёвым и самым дорогим магазином — %(difference)s сум "
-"(%(percent)s%%)."
+"💡 Разница между самым дешёвым и самым дорогим магазином — %(difference)s сум"
+" (%(percent)s%%)."
 
 #, python-format
 msgid "Prices as of %(date)s."
@@ -664,8 +665,8 @@ msgid "Store “%(object)s” saved."
 msgstr "Магазин «%(object)s» сохранён."
 
 msgid ""
-"Stores missing products are ranked after complete ones. Their “≈” total fills"
-" each missing product with its average price in the other stores."
+"Stores missing products are ranked after complete ones. Their “≈” total "
+"fills each missing product with its average price in the other stores."
 msgstr ""
 "Магазины, где не хватает товаров, идут после полных. В их сумме «≈» "
 "недостающий товар посчитан по средней цене в других магазинах."
@@ -724,8 +725,8 @@ msgid ""
 "Tip: type a price and press Enter to jump to the next product. Grey numbers "
 "are the last known prices."
 msgstr ""
-"Совет: введите цену и нажмите Enter, чтобы перейти к следующему товару. Серые"
-" числа — последние известные цены."
+"Совет: введите цену и нажмите Enter, чтобы перейти к следующему товару. "
+"Серые числа — последние известные цены."
 
 msgid "Title"
 msgstr "Заголовок"
@@ -792,3 +793,15 @@ msgstr "«%(post)s» запланирован на %(when)s."
 #, python-format
 msgid "“%(post)s” moved back to drafts."
 msgstr "«%(post)s» возвращён в черновики."
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Photo credit"
+msgstr "Автор фото"
+
+msgid "Author and licence, if the photo is not your own."
+msgstr "Автор и лицензия, если фото не ваше."

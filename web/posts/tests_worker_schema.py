@@ -38,3 +38,25 @@ class WorkerSchemaTests(SimpleTestCase):
     def test_status_values_match(self):
         for name in ("SCHEDULED", "PUBLISHING", "PUBLISHED", "FAILED"):
             self.assertIn(worker_constant(name), Post.Status.values)
+
+
+WORKER_PRICES = WORKER_DB.parent / "prices.py"
+
+
+@unittest.skipUnless(WORKER_PRICES.exists(), "worker code not available")
+class WorkerPriceSchemaTests(SimpleTestCase):
+    """The bot's price answers (worker/prices.py) read these tables."""
+
+    def test_tables_and_columns_exist(self):
+        from django.apps import apps
+
+        tree = ast.parse(WORKER_PRICES.read_text(encoding="utf-8"))
+        used = next(
+            ast.literal_eval(node.value) for node in tree.body
+            if isinstance(node, ast.Assign) and node.targets[0].id == "COLUMNS"
+        )
+        tables = {model._meta.db_table: model for model in apps.get_models()}
+        for table, columns in used.items():
+            self.assertIn(table, tables)
+            existing = {f.column for f in tables[table]._meta.concrete_fields}
+            self.assertFalse(set(columns) - existing, f"{table}: {set(columns) - existing}")

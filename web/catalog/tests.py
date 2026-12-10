@@ -27,9 +27,9 @@ class CatalogModelTests(TestCase):
         )
         milk.refresh_from_db()
         self.assertEqual(str(self.dairy), "Sut mahsulotlari")
-        self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0.9 litr")  # uz is the default
+        self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0,9 litr")  # uz is the default
         with translation.override("ru"):
-            self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0.9 литр")
+            self.assertEqual(str(milk), "Sut 3.2%, Nestle, 0,9 литр")
 
     def test_defaults(self):
         eggs = Product.objects.create(name="Tuxum", category=self.dairy)

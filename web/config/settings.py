@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import sys
+import tempfile
 import warnings
 from pathlib import Path
 
@@ -177,3 +179,7 @@ LOGOUT_REDIRECT_URL = "login"
 # volume so that the worker can read them when it publishes a post.
 MEDIA_URL = "media/"
 MEDIA_ROOT = os.environ.get("MEDIA_ROOT", str(BASE_DIR / "media"))
+# Tests (e.g. seed_demo adding product photos) must not write into the real
+# media folder.
+if sys.argv[1:2] == ["test"]:
+    MEDIA_ROOT = tempfile.mkdtemp(prefix="test-media-")

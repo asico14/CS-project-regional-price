@@ -29,7 +29,8 @@ class CommandTests(unittest.TestCase):
     def test_start_lists_cities_and_commands(self):
         (reply,) = call(bot.start)
         self.assertIn("Qo'qon", reply)
-        self.assertIn("/status", reply)
+        self.assertIn("/narx", reply)
+
 
     def test_ping(self):
         self.assertEqual(call(bot.ping), ["pong"])

@@ -38,12 +38,13 @@ import tarfile
 import tempfile
 import uuid
 from contextlib import closing
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from cryptography.fernet import Fernet, InvalidToken
 
 import db
 import ledger as ledger_mod
+import prices
 import scheduler
 
 logger = logging.getLogger("worker.datasync")
@@ -55,6 +56,17 @@ IDENTITY_NAME = "identity"
 # group, so comments can be switched off at once. Later copies are handled
 # by the next run.
 COMMENTS_WAIT_SECONDS = 15
+# The bot's own daily promotions post goes out at the first run after
+# this hour (Tashkent time). Only with DAILY_POST=1 (a repository variable).
+DIGEST_HOUR = 9
+# The bot's command menu in Telegram ("/" button). Bump the version after
+# a change, so the next run sends the new menu once.
+COMMANDS = [
+    ("narx", "Mahsulot qayerda arzon: /narx sut"),
+    ("aksiya", "Hozirgi aksiyalar"),
+    ("start", "Bot haqida"),
+]
+COMMANDS_VERSION = 1
 
 
 class SyncError(Exception):
@@ -216,6 +228,33 @@ async def publish_run(conn, ledger, save_ledger, publish, now=None):
     return summary
 
 
+async def post_daily_digest(bot, conn, ledger, save_ledger, channel, now=None):
+    """Once a day, post the running promotions to the channel by the bot
+    itself, without an editor. Skipped when they have not changed since
+    the last such post. Returns what happened, for the log."""
+    now = now or datetime.now(prices.TASHKENT)
+    if now.hour < DIGEST_HOUR:
+        return "not yet time"
+    state = ledger.setdefault("digest", {})
+    day = now.date().isoformat()
+    if state.get("date") == day:
+        return "already done today"
+    result = prices.daily_digest(conn, now.date())
+    # The day is saved before sending, so a run that stops half-way never
+    # leads to a second post that day.
+    state["date"] = day
+    save_ledger()
+    if result is None:
+        return "no promotions"
+    text, fingerprint = result
+    if fingerprint == state.get("fingerprint"):
+        return "promotions unchanged"
+    await bot.send_message(chat_id=channel, text=text)
+    state["fingerprint"] = fingerprint
+    save_ledger()
+    return "posted"
+
+
 async def answer_updates(application, conn, wait_seconds):
     """Handle what reached the bot since the last run: /start, /ping,
     /status and the channel-post copies in the discussion group."""
@@ -315,6 +354,19 @@ async def _publish_and_answer(conn, ledger, store, token, channel, group, media)
             publisher.make_publisher(application.bot, channel, media),
         )
         print(f"Publishing: {summary}")
+        if ledger.get("commands_version") != COMMANDS_VERSION:
+            await application.bot.set_my_commands(COMMANDS)
+            ledger["commands_version"] = COMMANDS_VERSION
+            store()
+            print("Bot command menu updated.")
+        if os.environ.get("DAILY_POST", "").strip() == "1":
+            try:
+                outcome = await post_daily_digest(
+                    application.bot, conn, ledger, store, channel)
+            except Exception as error:  # noqa: BLE001 - commands still get answers
+                outcome = f"failed: {error}"
+                logger.warning("Daily post failed: %s", error)
+            print(f"Daily post: {outcome}")
         wait = COMMENTS_WAIT_SECONDS if group and summary["published"] else 0
         handled = await answer_updates(application, conn, wait)
         print(f"Bot messages handled: {handled}")

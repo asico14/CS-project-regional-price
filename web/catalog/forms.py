@@ -10,7 +10,8 @@ from .models import Product
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ["name", "brand", "category", "unit", "unit_size", "is_active"]
+        fields = ["name", "brand", "category", "unit", "unit_size", "image",
+                  "image_credit", "is_active"]
         labels = {
             "name": _("Name"),
             "brand": _("Brand"),
@@ -18,9 +19,12 @@ class ProductForm(forms.ModelForm):
             "unit": _("Unit"),
             "unit_size": _("Size"),
             "is_active": _("Active"),
+            "image": _("Photo"),
+            "image_credit": _("Photo credit"),
         }
         help_texts = {
             "unit_size": _("How much one item contains, e.g. 0.9 for a 0.9 l bottle."),
+            "image_credit": _("Author and licence, if the photo is not your own."),
         }
 
     def clean_unit_size(self):

@@ -9,6 +9,9 @@
 #   TELEGRAM_BOT_TOKEN            - from @BotFather
 #   TELEGRAM_CHANNEL_ID           - e.g. @RegionalPrice
 #   TELEGRAM_DISCUSSION_GROUP_ID  - optional, -100... number of the group
+# Repository variable (Settings > Secrets and variables > Actions > Variables):
+#   DAILY_POST = 1                - the bot posts the running promotions to
+#                                   the channel once a day, after 09:00
 name: Publish scheduled posts
 
 on:
@@ -72,6 +75,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           TELEGRAM_DISCUSSION_GROUP_ID: ${{ secrets.TELEGRAM_DISCUSSION_GROUP_ID }}
+          DAILY_POST: ${{ vars.DAILY_POST }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]

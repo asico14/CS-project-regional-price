@@ -3,10 +3,18 @@
 {% block title %}{{ product }} · Regional Price & Deals{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div>
+  <div class="product-head">
+    {% if product.image %}
+    <figure class="product-photo">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% if product.image_credit %}<figcaption class="muted">{{ product.image_credit }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    <div>
     <h1>{{ product.name }}{% if product.brand %} <span class="muted">· {{ product.brand }}</span>{% endif %}</h1>
-    <span class="muted">{{ product.category }} · {{ product.unit_size.normalize }} {{ product.get_unit_display }}</span>
+    <span class="muted">{{ product.category }} · {{ product.size_label }}</span>
     {% if not product.is_active %}<span class="badge">{% translate "inactive" %}</span>{% endif %}
+    </div>
   </div>
   <div>
     <a class="btn" href="{% url 'posts:post_generate' %}?price-product={{ product.pk }}#price">{% translate "Make a price post" %}</a>

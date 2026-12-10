@@ -13,10 +13,17 @@ import sqlite3
 import sys
 
 from telegram import Update
-from telegram.ext import Application, CommandHandler, ContextTypes
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    ContextTypes,
+    MessageHandler,
+    filters,
+)
 
 import comments
 import db
+import prices
 import publisher
 import scheduler
 
@@ -57,10 +64,43 @@ def database_status() -> str:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "Assalomu alaykum! This is the Regional Price & Deals bot for the "
-        "Fergana Valley (" + ", ".join(CITIES) + ").\n"
-        "Commands: /ping, /status"
+        "Assalomu alaykum! Bu Farg'ona vodiysi (" + ", ".join(CITIES) + ") "
+        "narxlari boti.\n\n"
+        "/narx sut — mahsulot qayerda arzon\n"
+        "/narx kartoshka Andijon — bitta shaharda\n"
+        "/aksiya — hozirgi aksiyalar\n"
+        "Yoki shunchaki mahsulot nomini yozing.\n\n"
+        "/ping, /status — bot ishlayaptimi"
     )
+
+
+async def _reply_from_db(update, context, answer):
+    conn = context.application.bot_data.get("db")
+    if conn is None:
+        await update.message.reply_text("Ma'lumotlar bazasi hozir mavjud emas.")
+        return
+    try:
+        text = answer(conn)
+    except sqlite3.Error:
+        logger.exception("Price lookup failed")
+        text = "Narxlarni o'qib bo'lmadi, birozdan keyin urinib ko'ring."
+    await update.message.reply_text(text)
+
+
+async def narx(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """/narx sut [shahar]: where a product is cheapest."""
+    words = list(context.args or [])
+    await _reply_from_db(update, context, lambda conn: prices.price_answer(conn, words))
+
+
+async def narx_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """A plain message to the bot in a private chat is a price question."""
+    words = (update.message.text or "").split()[:6]
+    await _reply_from_db(update, context, lambda conn: prices.price_answer(conn, words))
+
+
+async def aksiya(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    await _reply_from_db(update, context, prices.promotions_answer)
 
 
 async def ping(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -101,6 +141,10 @@ def add_handlers(application: Application, discussion_group_id=None) -> None:
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("ping", ping))
     application.add_handler(CommandHandler("status", status))
+    application.add_handler(CommandHandler("narx", narx))
+    application.add_handler(CommandHandler("aksiya", aksiya))
+    application.add_handler(MessageHandler(
+        filters.ChatType.PRIVATE & filters.TEXT & ~filters.COMMAND, narx_text))
     if discussion_group_id:
         application.add_handler(comments.make_handler(discussion_group_id))
 
