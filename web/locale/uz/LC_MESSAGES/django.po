@@ -800,3 +800,82 @@ msgstr "Rasm muallifi"
 
 msgid "Author and licence, if the photo is not your own."
 msgstr "Rasm sizniki bo'lmasa: muallifi va litsenziyasi."
+
+msgid "Hide inactive"
+msgstr "Nofaollarni yashirish"
+
+msgid "No prices yet"
+msgstr "Hozircha narx yo'q"
+
+#, python-format
+msgid "from %(price)s so'm"
+msgstr "%(price)s so'mdan"
+
+#, python-format
+msgid "%(counter)s store"
+msgid_plural "%(counter)s stores"
+msgstr[0] "%(counter)s ta do'kon"
+
+msgid "Cheapest first"
+msgstr "Avval arzonlari"
+
+msgid "Biggest discount"
+msgstr "Eng katta chegirma"
+
+msgid "Most expensive first"
+msgstr "Avval qimmatlari"
+
+msgid "By name"
+msgstr "Nomi bo'yicha"
+
+msgid "Promotions"
+msgstr "Aksiyalar"
+
+msgid "All products"
+msgstr "Barcha mahsulotlar"
+
+#, python-format
+msgid "Prices in %(city)s"
+msgstr "%(city)s narxlari"
+
+msgid "Prices in all cities"
+msgstr "Barcha shaharlar narxlari"
+
+msgid "Sort"
+msgstr "Tartib"
+
+msgid "All brands"
+msgstr "Barcha brendlar"
+
+msgid "Promotions only"
+msgstr "Faqat aksiyalar"
+
+#, python-format
+msgid "until %(day)s"
+msgstr "%(day)s gacha"
+
+#, python-format
+msgid "%(price)s so'm / 1 %(unit)s"
+msgstr "%(price)s so'm / 1 %(unit)s"
+
+msgid "Add to basket"
+msgstr "Savatga"
+
+msgid "Breadcrumbs"
+msgstr "Bo'limlar"
+
+msgid "Barcode"
+msgstr "Shtrix-kod"
+
+msgid "Similar products"
+msgstr "O'xshash mahsulotlar"
+
+msgid "Search products"
+msgstr "Mahsulot qidirish"
+
+msgid "My basket"
+msgstr "Mening savatim"
+
+#, python-format
+msgid "“%(product)s” added to the basket “%(basket)s”."
+msgstr "“%(product)s” “%(basket)s” savatiga qo'shildi."

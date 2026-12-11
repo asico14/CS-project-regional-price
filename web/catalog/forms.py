@@ -10,7 +10,7 @@ from .models import Product
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ["name", "brand", "category", "unit", "unit_size", "image",
+        fields = ["name", "brand", "category", "unit", "unit_size", "barcode", "image",
                   "image_credit", "is_active"]
         labels = {
             "name": _("Name"),
@@ -20,6 +20,7 @@ class ProductForm(forms.ModelForm):
             "unit_size": _("Size"),
             "is_active": _("Active"),
             "image": _("Photo"),
+            "barcode": _("Barcode"),
             "image_credit": _("Photo credit"),
         }
         help_texts = {

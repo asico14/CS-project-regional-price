@@ -48,6 +48,8 @@ class Product(models.Model):
     image = models.ImageField(upload_to="products/", blank=True)
     # Author and licence of a photo that is not your own (e.g. Wikimedia).
     image_credit = models.CharField(max_length=300, blank=True)
+    # EAN/UPC from the pack, e.g. 4870001234567 (optional).
+    barcode = models.CharField(max_length=20, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

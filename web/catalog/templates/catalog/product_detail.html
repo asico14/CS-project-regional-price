@@ -2,45 +2,66 @@
 {% load humanize i18n static %}
 {% block title %}{{ product }} · Regional Price & Deals{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div class="product-head">
-    {% if product.image %}
-    <figure class="product-photo">
-      <img src="{{ product.image.url }}" alt="{{ product.name }}">
-      {% if product.image_credit %}<figcaption class="muted">{{ product.image_credit }}</figcaption>{% endif %}
-    </figure>
+<nav class="crumbs small" aria-label="{% translate 'Breadcrumbs' %}">
+  <a href="{% url 'catalog:product_list' %}">{% translate "Products" %}</a> ›
+  <a href="{% url 'catalog:product_list' %}?category={{ product.category.slug }}">{{ product.category }}</a>{% if product.brand %} ›
+  <a href="{% url 'catalog:product_list' %}?brand={{ product.brand|urlencode }}">{{ product.brand }}</a>{% endif %}
+</nav>
+<div class="product-top">
+  <figure class="product-gallery">
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<span class="no-photo">🛒</span>{% endif %}
+    {% if cheapest.is_promotion %}<span class="sale">−{{ cheapest.discount_percent }}%</span>{% endif %}
+    {% if product.image_credit %}<figcaption class="muted">{% translate "Photo" %}: {{ product.image_credit }}</figcaption>{% endif %}
+  </figure>
+  <div class="product-info">
+    {% if product.brand %}<a class="brand-link" href="{% url 'catalog:product_list' %}?brand={{ product.brand|urlencode }}">{{ product.brand }}</a>{% endif %}
+    <h1>{{ product.name }}</h1>
+    <div class="muted">{{ product.size_label }}{% if not product.is_active %} <span class="badge">{% translate "inactive" %}</span>{% endif %}</div>
+
+    {% if cheapest %}
+    <div class="buy-box">
+      <div class="muted small">{% translate "Cheapest" %}{% if selected_city %} · {% for c in cities %}{% if c.slug == selected_city %}{{ c.name }}{% endif %}{% endfor %}{% endif %}</div>
+      <div class="big-price">{{ cheapest.effective_price|intcomma }} {% translate "so'm" %}
+        {% if cheapest.is_promotion %}<s class="shop-old">{{ cheapest.regular_price|intcomma }}</s>{% endif %}</div>
+      {% if unit_price %}<div class="shop-unit">{% blocktranslate with unit=unit_price.unit price=unit_price.price|intcomma %}{{ price }} so'm / 1 {{ unit }}{% endblocktranslate %}</div>{% endif %}
+      <div>{{ cheapest.store.name }} <span class="muted">({{ cheapest.store.city }})</span>
+        {% if cheapest.is_promotion and cheapest.promo_until %}<span class="badge warn">{% blocktranslate with day=cheapest.promo_until|date:"d.m.Y" %}until {{ day }}{% endblocktranslate %}</span>{% endif %}</div>
+      <dl class="buy-facts">
+        <div><dt>{% translate "Most expensive" %}</dt><dd>{{ dearest.effective_price|intcomma }} {% translate "so'm" %}</dd></div>
+        <div><dt>{% translate "You save by choosing the cheapest" %}</dt><dd class="good">{{ savings|intcomma }} {% translate "so'm" %}</dd></div>
+      </dl>
+      <div class="muted small">{% blocktranslate count counter=rows|length %}{{ counter }} store compared{% plural %}{{ counter }} stores compared{% endblocktranslate %}</div>
+
+      <form class="add-form" method="post" action="{% url 'baskets:basket_add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="product" value="{{ product.pk }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <input class="qty" type="number" name="quantity" value="1" min="0.1" step="0.1" aria-label="{% translate 'Quantity' %}">
+        {% if baskets %}
+        <select name="basket" aria-label="{% translate 'Basket' %}">
+          {% for basket in baskets %}<option value="{{ basket.pk }}"{% if basket.pk == current_basket_id %} selected{% endif %}>{{ basket.name }}</option>{% endfor %}
+        </select>
+        {% endif %}
+        <button class="btn-cart" type="submit">{% translate "Add to basket" %}</button>
+      </form>
+    </div>
+    {% else %}
+    <div class="buy-box muted">{% translate "No prices yet" %}</div>
     {% endif %}
-    <div>
-    <h1>{{ product.name }}{% if product.brand %} <span class="muted">· {{ product.brand }}</span>{% endif %}</h1>
-    <span class="muted">{{ product.category }} · {{ product.size_label }}</span>
-    {% if not product.is_active %}<span class="badge">{% translate "inactive" %}</span>{% endif %}
+
+    <table class="specs">
+      <tr><th>{% translate "Brand" %}</th><td>{{ product.brand|default:"—" }}</td></tr>
+      <tr><th>{% translate "Category" %}</th><td>{{ product.category }}</td></tr>
+      <tr><th>{% translate "Size" %}</th><td>{{ product.size_label }}</td></tr>
+      {% if product.barcode %}<tr><th>{% translate "Barcode" %}</th><td>{{ product.barcode }}</td></tr>{% endif %}
+    </table>
+
+    <div class="head-actions">
+      <a class="btn" href="{% url 'posts:post_generate' %}?price-product={{ product.pk }}#price">{% translate "Make a price post" %}</a>
+      <a class="btn" href="{% url 'catalog:product_edit' product.pk %}">{% translate "Edit product" %}</a>
     </div>
   </div>
-  <div>
-    <a class="btn" href="{% url 'posts:post_generate' %}?price-product={{ product.pk }}#price">{% translate "Make a price post" %}</a>
-    <a class="btn" href="{% url 'catalog:product_edit' product.pk %}">{% translate "Edit product" %}</a>
-  </div>
 </div>
-
-{% if cheapest %}
-<div class="grid">
-  <div class="card">
-    <div class="muted">{% translate "Cheapest" %}</div>
-    <div class="stat">{{ cheapest.effective_price|intcomma }} {% translate "so'm" %}</div>
-    <div>{{ cheapest.store }}</div>
-  </div>
-  <div class="card">
-    <div class="muted">{% translate "Most expensive" %}</div>
-    <div class="stat">{{ dearest.effective_price|intcomma }} {% translate "so'm" %}</div>
-    <div>{{ dearest.store }}</div>
-  </div>
-  <div class="card">
-    <div class="muted">{% translate "You save by choosing the cheapest" %}</div>
-    <div class="stat">{{ savings|intcomma }} {% translate "so'm" %}</div>
-    <div class="muted">{% blocktranslate count counter=rows|length %}{{ counter }} store compared{% plural %}{{ counter }} stores compared{% endblocktranslate %}</div>
-  </div>
-</div>
-{% endif %}
 
 <section class="card">
   <div class="page-head">
@@ -92,6 +113,14 @@
     <p class="muted">{% translate "No price history for this period." %}</p>
   {% endif %}
 </section>
+{% if similar %}
+<section>
+  <h2>{% translate "Similar products" %}</h2>
+  <div class="shop-grid">
+    {% for card in similar %}{% include "catalog/_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}

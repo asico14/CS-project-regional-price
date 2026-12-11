@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _lazy
@@ -12,47 +13,89 @@ from django.utils.translation import ngettext
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from core.permissions import StaffRequiredMixin, staff_required
+from baskets.models import Basket
 from core.views_mixins import FormPageMixin
 from locations.models import City
 
+from . import shop
 from .forms import PriceEntryForm, PriceEntryStartForm, ProductForm
 from .models import Category, Price, Product
 from .services import price_history
 
 
 class ProductListView(StaffRequiredMixin, ListView):
-    """Products with a text search (name or brand) and a category filter."""
+    """The catalogue as shop cards: search, category, brand, promotions
+    only, and sorting by price, discount or name. Prices are for the city
+    chosen in the header."""
 
     model = Product
-    paginate_by = 25
+    paginate_by = 24
+    context_object_name = "product_list"
     template_name = "catalog/product_list.html"
+    promotions_only = False
+    page_title = _lazy("Products")
 
     def get_queryset(self):
         products = Product.objects.select_related("category")
-        self.query = self.request.GET.get("q", "").strip()
-        self.category = self.request.GET.get("category", "")
+        get = self.request.GET
+        self.query = get.get("q", "").strip()
+        self.category = get.get("category", "")
+        self.brand = get.get("brand", "")
+        self.promo = self.promotions_only or get.get("promo") == "1"
+        default_sort = "discount" if self.promotions_only else shop.DEFAULT_SORT
+        self.sort = get.get("sort", default_sort)
+        if self.sort not in shop.SORTS:
+            self.sort = default_sort
         if self.query:
             products = products.filter(
                 Q(name__icontains=self.query) | Q(brand__icontains=self.query)
             )
         if self.category:
             products = products.filter(category__slug=self.category)
-        if self.request.GET.get("inactive") != "1":
+        if self.brand:
+            products = products.filter(brand=self.brand)
+        if get.get("inactive") != "1":
             products = products.filter(is_active=True)
-        return products
+        self.city = shop.current_city(self.request)
+        cards = shop.product_cards(products, self.city)
+        if self.promo:
+            cards = [card for card in cards if card["promo"]]
+        cards = shop.sort_cards(cards, self.sort)
+        for card in cards:
+            card["product"].card = card
+        return [card["product"] for card in cards]
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         params = self.request.GET.copy()
         params.pop("page", None)
+        brands = (
+            Product.objects.filter(is_active=True).exclude(brand="")
+            .order_by("brand").values_list("brand", flat=True).distinct()
+        )
         context.update(
+            page_title=self.page_title,
+            promotions_only=self.promotions_only,
             categories=Category.objects.all(),
+            brands=brands,
             query=self.query,
             selected_category=self.category,
+            selected_brand=self.brand,
+            promo=self.promo,
+            sort=self.sort,
+            sorts=shop.SORTS,
+            city=self.city,
             show_inactive=self.request.GET.get("inactive") == "1",
             filter_params=params.urlencode(),
         )
         return context
+
+
+class PromotionListView(ProductListView):
+    """Only products on promotion, biggest discount first."""
+
+    promotions_only = True
+    page_title = _lazy("Promotions")
 
 
 class ProductFormMixin(StaffRequiredMixin, FormPageMixin):
@@ -146,7 +189,11 @@ class ProductDetailView(StaffRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        city = self.request.GET.get("city", "")
+        # The city picked in the header, unless the page's own filter says else.
+        city = self.request.GET.get("city")
+        if city is None:
+            chosen = shop.current_city(self.request)
+            city = chosen.slug if chosen else ""
         prices = (
             Price.objects.current()
             .filter(product=self.object, store__is_active=True)
@@ -189,5 +236,28 @@ class ProductDetailView(StaffRequiredMixin, DetailView):
             cities=City.objects.all(),
             selected_city=city,
             stale_days=STALE_AFTER_DAYS,
+            unit_price=shop.unit_price_label(prices[0]) if prices else None,
+            similar=shop.product_cards(
+                Product.objects.filter(category=self.object.category, is_active=True)
+                .exclude(pk=self.object.pk)[:5],
+                City.objects.filter(slug=city).first() if city else None,
+            ),
+            baskets=Basket.objects.filter(is_active=True).order_by("-updated_at"),
+            current_basket_id=self.request.session.get("basket_id"),
         )
         return context
+
+
+@staff_required
+def set_city(request):
+    """Header city picker: every price shown is then for that city."""
+    if request.method == "POST":
+        slug = request.POST.get("city", "")
+        if slug and City.objects.filter(slug=slug).exists():
+            request.session[shop.SESSION_CITY] = slug
+        else:
+            request.session.pop(shop.SESSION_CITY, None)
+    target = request.POST.get("next") or request.GET.get("next") or ""
+    if not url_has_allowed_host_and_scheme(target, {request.get_host()}):
+        target = reverse("catalog:product_list")
+    return redirect(target)

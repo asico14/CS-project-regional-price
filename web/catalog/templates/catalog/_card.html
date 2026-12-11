@@ -1,0 +1,33 @@
+{% load i18n humanize %}{% with product=card.product price=card.price promo=card.promo %}
+<article class="shop-card">
+  <a class="shop-link" href="{% url 'catalog:product_detail' product.pk %}">
+    <div class="shop-photo">
+      {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<span class="no-photo">🛒</span>{% endif %}
+      {% if promo %}
+        <span class="sale">−{{ promo.discount_percent }}%</span>
+        {% if promo.promo_until %}<span class="until">{% blocktranslate with day=promo.promo_until|date:"d.m" %}until {{ day }}{% endblocktranslate %}</span>{% endif %}
+      {% endif %}
+      {% if not product.is_active %}<span class="badge off">{% translate "inactive" %}</span>{% endif %}
+    </div>
+    <div class="shop-body">
+      {% if price %}
+        <div class="shop-price-row">
+          <span class="shop-price">{{ price.effective_price|intcomma }} <small>{% translate "so'm" %}</small></span>
+          {% if price.is_promotion %}<s class="shop-old">{{ price.regular_price|intcomma }}</s>{% endif %}
+        </div>
+        {% if card.unit_price %}<div class="shop-unit">{% blocktranslate with unit=card.unit_price.unit price=card.unit_price.price|intcomma %}{{ price }} so'm / 1 {{ unit }}{% endblocktranslate %}</div>{% endif %}
+      {% else %}
+        <div class="shop-price muted">{% translate "No prices yet" %}</div>
+      {% endif %}
+      <div class="shop-name">{% if product.brand %}<b>{{ product.brand }}</b> {% endif %}{{ product.name }}</div>
+      <div class="shop-meta">{{ product.size_label }}{% if card.stores %} · {% blocktranslate count counter=card.stores %}{{ counter }} store{% plural %}{{ counter }} stores{% endblocktranslate %}{% endif %}</div>
+    </div>
+  </a>
+  <form class="shop-cart" method="post" action="{% url 'baskets:basket_add' %}">
+    {% csrf_token %}
+    <input type="hidden" name="product" value="{{ product.pk }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn-cart" type="submit">{% translate "Add to basket" %}</button>
+  </form>
+</article>
+{% endwith %}

@@ -61,10 +61,25 @@ class ProductPhotoPageTests(StaffTestCase):
 
     def test_list_and_detail_show_the_photo_and_credit(self):
         html = self.client.get(reverse("catalog:product_list")).content.decode()
-        self.assertIn('class="thumb" src="/media/products/milk', html)
+        self.assertIn('<img src="/media/products/milk', html)
         html = self.client.get(reverse("catalog:product_detail", args=[self.milk.pk])).content.decode()
         self.assertIn("<figcaption", html)
         self.assertIn("Ali, CC BY 4.0", html)
+
+    def test_cards_show_the_lowest_price_and_promotion(self):
+        city = City.objects.create(name="Qo'qon", slug="qoqon")
+        a = Store.objects.create(name="Korzinka", city=city)
+        b = Store.objects.create(name="Makro", city=city)
+        Price.objects.create(product=self.milk, store=a, price=11000)
+        Price.objects.create(product=self.milk, store=b, price=9000, regular_price=12000)
+        response = self.client.get(reverse("catalog:product_list"))
+        (product,) = response.context["product_list"]
+        card = product.card
+        self.assertEqual((card["price"].price, card["stores"]), (9000, 2))
+        self.assertContains(response, '<span class="shop-price">9\xa0000 <small>')
+        self.assertContains(response, '<s class="shop-old">12\xa0000</s>')
+        self.assertContains(response, "−25%")
+        self.assertContains(response, "2 ta do'kon")
 
     def test_upload_a_photo_in_the_form(self):
         response = self.client.post(reverse("catalog:product_create"), {

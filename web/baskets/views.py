@@ -58,3 +58,52 @@ def basket_compare(request, pk):
         "selected_city": city_slug,
         "city": city,
     })
+
+
+@staff_required
+def add_to_basket(request):
+    """The "add to basket" button on product cards and pages (POST).
+
+    Adds the product to the chosen basket, or to the one used last, or to
+    a new "Mening savatim" basket. Adding a product that is already in the
+    basket raises its quantity.
+    """
+    from decimal import Decimal, InvalidOperation
+
+    from django.urls import reverse
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    from catalog.models import Product
+
+    from .models import BasketItem
+
+    target = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(target, {request.get_host()}):
+        target = reverse("catalog:product_list")
+    if request.method != "POST":
+        return redirect(target)
+    product = get_object_or_404(Product, pk=request.POST.get("product"))
+    try:
+        quantity = Decimal(request.POST.get("quantity") or "1")
+    except InvalidOperation:
+        quantity = Decimal("1")
+    if quantity <= 0:
+        quantity = Decimal("1")
+    basket_id = request.POST.get("basket") or request.session.get("basket_id")
+    basket = Basket.objects.filter(pk=basket_id, is_active=True).first() if basket_id else None
+    if basket is None:
+        basket = Basket.objects.filter(is_active=True).order_by("-updated_at").first()
+    if basket is None:
+        basket = Basket.objects.create(name=_("My basket"), created_by=request.user)
+    with transaction.atomic():
+        item, created = BasketItem.objects.get_or_create(
+            basket=basket, product=product, defaults={"quantity": quantity}
+        )
+        if not created:
+            item.quantity += quantity
+            item.save(update_fields=["quantity"])
+        basket.save(update_fields=["updated_at"])
+    request.session["basket_id"] = basket.pk
+    messages.success(request, _("“%(product)s” added to the basket “%(basket)s”.")
+                     % {"product": product.name, "basket": basket.name})
+    return redirect(target)

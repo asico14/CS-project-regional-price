@@ -805,3 +805,85 @@ msgstr "Автор фото"
 
 msgid "Author and licence, if the photo is not your own."
 msgstr "Автор и лицензия, если фото не ваше."
+
+msgid "Hide inactive"
+msgstr "Скрыть неактивные"
+
+msgid "No prices yet"
+msgstr "Цен пока нет"
+
+#, python-format
+msgid "from %(price)s so'm"
+msgstr "от %(price)s сум"
+
+#, python-format
+msgid "%(counter)s store"
+msgid_plural "%(counter)s stores"
+msgstr[0] "%(counter)s магазин"
+msgstr[1] "%(counter)s магазина"
+msgstr[2] "%(counter)s магазинов"
+msgstr[3] "%(counter)s магазина"
+
+msgid "Cheapest first"
+msgstr "Сначала дешёвые"
+
+msgid "Biggest discount"
+msgstr "Наибольшая скидка"
+
+msgid "Most expensive first"
+msgstr "Сначала дорогие"
+
+msgid "By name"
+msgstr "По названию"
+
+msgid "Promotions"
+msgstr "Акции"
+
+msgid "All products"
+msgstr "Все товары"
+
+#, python-format
+msgid "Prices in %(city)s"
+msgstr "Цены: %(city)s"
+
+msgid "Prices in all cities"
+msgstr "Цены во всех городах"
+
+msgid "Sort"
+msgstr "Сортировка"
+
+msgid "All brands"
+msgstr "Все бренды"
+
+msgid "Promotions only"
+msgstr "Только акции"
+
+#, python-format
+msgid "until %(day)s"
+msgstr "до %(day)s"
+
+#, python-format
+msgid "%(price)s so'm / 1 %(unit)s"
+msgstr "%(price)s сум / 1 %(unit)s"
+
+msgid "Add to basket"
+msgstr "В корзину"
+
+msgid "Breadcrumbs"
+msgstr "Разделы"
+
+msgid "Barcode"
+msgstr "Штрихкод"
+
+msgid "Similar products"
+msgstr "Похожие товары"
+
+msgid "Search products"
+msgstr "Поиск товаров"
+
+msgid "My basket"
+msgstr "Моя корзина"
+
+#, python-format
+msgid "“%(product)s” added to the basket “%(basket)s”."
+msgstr "«%(product)s» добавлен в корзину «%(basket)s»."

@@ -15,6 +15,7 @@
     <nav class="nav">
       <a href="{% url 'index' %}">{% translate "Home" %}</a>
       <a href="{% url 'catalog:product_list' %}">{% translate "Products" %}</a>
+      <a class="nav-promo" href="{% url 'catalog:promotion_list' %}">🔥 {% translate "Promotions" %}</a>
       <a href="{% url 'locations:store_list' %}">{% translate "Stores" %}</a>
       <a href="{% url 'catalog:price_entry' %}">{% translate "Enter prices" %}</a>
       <a href="{% url 'baskets:basket_list' %}">{% translate "Baskets" %}</a>
@@ -23,6 +24,20 @@
     </nav>
     {% endif %}
     <div class="user">
+      {% if user.is_authenticated and user.is_staff %}
+      <form class="top-search" method="get" action="{% url 'catalog:product_list' %}">
+        <input type="search" name="q" placeholder="{% translate 'Search products' %}" aria-label="{% translate 'Search products' %}">
+      </form>
+      <form method="post" action="{% url 'catalog:set_city' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="city" aria-label="{% translate 'City' %}" onchange="this.form.submit()" style="width:auto">
+          <option value="">📍 {% translate "All cities" %}</option>
+          {% for city in shop_cities %}<option value="{{ city.slug }}"{% if city.slug == shop_city %} selected{% endif %}>📍 {{ city.name }}</option>{% endfor %}
+        </select>
+        <noscript><button class="btn" type="submit">OK</button></noscript>
+      </form>
+      {% endif %}
       <form method="post" action="{% url 'set_language' %}">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
