@@ -1,0 +1,3682 @@
+{
+ "source": "Open Food Facts (openfoodfacts.org), products sold in Uzbekistan. Prices are generated demo data.",
+ "photo_credit": "Open Food Facts contributors, CC BY-SA 3.0",
+ "categories": {
+  "sut": [
+   "Sut mahsulotlari",
+   "🥛"
+  ],
+  "non": [
+   "Non, un va yorma",
+   "🍞"
+  ],
+  "gosht": [
+   "Go'sht va kolbasa",
+   "🥩"
+  ],
+  "konserva": [
+   "Konserva va souslar",
+   "🥫"
+  ],
+  "yog": [
+   "Yog', shakar va ziravorlar",
+   "🧂"
+  ],
+  "shirinlik": [
+   "Shirinliklar",
+   "🍫"
+  ],
+  "sneki": [
+   "Sneklar va yong'oqlar",
+   "🍿"
+  ],
+  "ichimlik": [
+   "Ichimliklar",
+   "🥤"
+  ],
+  "suv": [
+   "Suv",
+   "💧"
+  ],
+  "choy": [
+   "Choy va qahva",
+   "☕"
+  ],
+  "bolalar": [
+   "Bolalar uchun",
+   "🍼"
+  ],
+  "muzlatilgan": [
+   "Muzlatilgan mahsulotlar",
+   "❄️"
+  ],
+  "maishiy": [
+   "Maishiy kimyo va gigiyena",
+   "🧴"
+  ]
+ },
+ "basket": [
+  [
+   "4780042470028",
+   3
+  ],
+  [
+   "4601780014735",
+   1
+  ],
+  [
+   "4780059850103",
+   2
+  ],
+  [
+   "4780069000093",
+   4
+  ],
+  [
+   "4780139340333",
+   1
+  ]
+ ],
+ "products": [
+  {
+   "code": "46204813",
+   "name": "Nescafe gold",
+   "brand": "Nestlé",
+   "category": "choy",
+   "unit": "kg",
+   "size": 0.095,
+   "price": 12500,
+   "photo": false
+  },
+  {
+   "code": "7622210309358",
+   "name": "Печенье Oreo Original",
+   "brand": "Oreo",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.095,
+   "price": 9500,
+   "photo": true
+  },
+  {
+   "code": "46226686",
+   "name": "Nescafe",
+   "brand": "Nescafé",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 31100,
+   "photo": false
+  },
+  {
+   "code": "4770245045178",
+   "name": "82% saldžios grietinėlės sviestas",
+   "brand": "Rokiskio",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 2900,
+   "photo": true
+  },
+  {
+   "code": "4780069000147",
+   "name": "Coca Cola",
+   "brand": "Cola",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 13400,
+   "photo": false
+  },
+  {
+   "code": "4600068058058",
+   "name": "MOJITO FRESH",
+   "brand": "OCHAKOVO",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7500,
+   "photo": false
+  },
+  {
+   "code": "4780030391540",
+   "name": "Nestle",
+   "brand": "Krember",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.019,
+   "price": 2400,
+   "photo": false
+  },
+  {
+   "code": "4680021880490",
+   "name": "Jaskino",
+   "brand": "KDV",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 27600,
+   "photo": false
+  },
+  {
+   "code": "4820005193073",
+   "name": "MILLENNIUM Dark Chocolate with Whole Hazelnuts",
+   "brand": "LLC \"MALBI FOODS\"",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 10800,
+   "photo": true
+  },
+  {
+   "code": "4780069000130",
+   "name": "Mikhail",
+   "brand": "Coco cola",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9400,
+   "photo": false
+  },
+  {
+   "code": "4823077633171",
+   "name": "Lacmi Milk Filling & Crunchy Cookies",
+   "brand": "Roshen",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 10600,
+   "photo": true
+  },
+  {
+   "code": "4620001311231",
+   "name": "Laimon Fresh Lime Lemon Mint",
+   "brand": "Laimon Fresh",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.33,
+   "price": 3800,
+   "photo": false
+  },
+  {
+   "code": "8714599107515",
+   "name": "Choy",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 25200,
+   "photo": false
+  },
+  {
+   "code": "4680232930120",
+   "name": "Energy Drink",
+   "brand": "Lit Energy",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 8600,
+   "photo": false
+  },
+  {
+   "code": "4603290003681",
+   "name": "Shirinlik",
+   "brand": "Бегемотик Бонди",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15900,
+   "photo": false
+  },
+  {
+   "code": "4600680016771",
+   "name": "Shokolat",
+   "brand": "Nestlé",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.082,
+   "price": 8700,
+   "photo": false
+  },
+  {
+   "code": "4602606003711",
+   "name": "Fruit-tella",
+   "brand": "Медвежата",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12900,
+   "photo": false
+  },
+  {
+   "code": "4600680010632",
+   "name": "Nescafé® Classic. Натуральный растворимый порошкообразный кофе с добавлением натурального жареного молотого кофе.",
+   "brand": "Nestlé",
+   "category": "maishiy",
+   "unit": "kg",
+   "size": 0.095,
+   "price": 4600,
+   "photo": false
+  },
+  {
+   "code": "4600699512103",
+   "name": "Ketchup",
+   "brand": "Sloboda",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11700,
+   "photo": false
+  },
+  {
+   "code": "4780069000321",
+   "name": "Ali",
+   "brand": "Kokchoy",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 26900,
+   "photo": false
+  },
+  {
+   "code": "4780051070011",
+   "name": "Ichimlik suvi",
+   "brand": "Chortoq",
+   "category": "suv",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 3400,
+   "photo": false
+  },
+  {
+   "code": "4600680007946",
+   "name": "Маршмеллоу кислые в кубе",
+   "brand": "Бон Пари",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18200,
+   "photo": false
+  },
+  {
+   "code": "8711000682364",
+   "name": "Jakobs Milka",
+   "brand": "Jacobs",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13400,
+   "photo": false
+  },
+  {
+   "code": "0074603005212",
+   "name": "Ramen Noodle Soup",
+   "brand": "Samyang",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.12,
+   "price": 1900,
+   "photo": false
+  },
+  {
+   "code": "4600300086863",
+   "name": "Конфеты Мишка косолапый",
+   "brand": "Красный Октябрь",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 19400,
+   "photo": true
+  },
+  {
+   "code": "4780042470028",
+   "name": "Lactel 3.2 foiz 1 letr",
+   "brand": "Lactel",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 14400,
+   "photo": false
+  },
+  {
+   "code": "4602606012584",
+   "name": "Fruit-tella крутой микм",
+   "brand": "Fruit-tella",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 16400,
+   "photo": true
+  },
+  {
+   "code": "8000500313138",
+   "name": "Raffaello",
+   "brand": "Ferrero",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 17000,
+   "photo": true
+  },
+  {
+   "code": "4600605026885",
+   "name": "Коктейль Растишка клубника",
+   "brand": "Растишка",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.21,
+   "price": 3200,
+   "photo": false
+  },
+  {
+   "code": "46258175",
+   "name": "Разбуди молоко",
+   "brand": "Nesquik",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15000,
+   "photo": false
+  },
+  {
+   "code": "4780069000185",
+   "name": "Ichimlik",
+   "brand": "Fanta",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9900,
+   "photo": false
+  },
+  {
+   "code": "4810410122997",
+   "name": "Шоколад Тёмный Классический",
+   "brand": "Коммунарка",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18300,
+   "photo": true
+  },
+  {
+   "code": "4780069001021",
+   "name": "Coca Cola 2.5",
+   "brand": "Coca-Cola",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 2.5,
+   "price": 26400,
+   "photo": false
+  },
+  {
+   "code": "4607035653605",
+   "name": "Крекер Золотая Рыбка",
+   "brand": "Яшкино",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9600,
+   "photo": false
+  },
+  {
+   "code": "4780012960078",
+   "name": "Hydrolife gazlangan",
+   "brand": "Hydrolife",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.5,
+   "price": 6200,
+   "photo": false
+  },
+  {
+   "code": "4602606017671",
+   "name": "Фансы",
+   "brand": "Chupa Chups",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14400,
+   "photo": false
+  },
+  {
+   "code": "4780044573000",
+   "name": "Arktea o'rmon mevalari",
+   "brand": "Ark",
+   "category": "choy",
+   "unit": "l",
+   "size": 1.25,
+   "price": 140600,
+   "photo": false
+  },
+  {
+   "code": "4870208439201",
+   "name": "Umka bear",
+   "brand": "Рахат",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.04,
+   "price": 3300,
+   "photo": true
+  },
+  {
+   "code": "4780012960092",
+   "name": "Hydrolife gazlanmagan",
+   "brand": "Hydrolife",
+   "category": "suv",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 4700,
+   "photo": false
+  },
+  {
+   "code": "80177173",
+   "name": "Nutella",
+   "brand": "Ferrero",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.015,
+   "price": 1600,
+   "photo": false
+  },
+  {
+   "code": "8593893118362",
+   "name": "Бон пари смотка машины",
+   "brand": "Бон Пари",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "7622210364647",
+   "name": "Bonibon",
+   "brand": "Mondelez",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18300,
+   "photo": false
+  },
+  {
+   "code": "4780068020047",
+   "name": "Flesh",
+   "brand": "Flash",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11000,
+   "photo": false
+  },
+  {
+   "code": "4690329005266",
+   "name": "Кириешки",
+   "brand": "Kdv",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10900,
+   "photo": false
+  },
+  {
+   "code": "76000010",
+   "name": "Toblerone of switzerland",
+   "brand": "Toblerone",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12800,
+   "photo": false
+  },
+  {
+   "code": "8690515118301",
+   "name": "Tofita",
+   "brand": "KENT",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.047,
+   "price": 4300,
+   "photo": true
+  },
+  {
+   "code": "8935070802419",
+   "name": "Соус чили",
+   "brand": "Azifud",
+   "category": "konserva",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 3600,
+   "photo": false
+  },
+  {
+   "code": "4780029510044",
+   "name": "Hot lunch",
+   "brand": "N'mediv",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10700,
+   "photo": true
+  },
+  {
+   "code": "5900783007454",
+   "name": "Фасоль зерновая красная",
+   "brand": "Heinz",
+   "category": "konserva",
+   "unit": "kg",
+   "size": 0.4,
+   "price": 12000,
+   "photo": true
+  },
+  {
+   "code": "4780069000260",
+   "name": "Fuse tea qora choyli shaftoli tamli",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 9400,
+   "photo": false
+  },
+  {
+   "code": "4607084352504",
+   "name": "Choco_Pie",
+   "brand": "Orion",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11800,
+   "photo": false
+  },
+  {
+   "code": "4780101733781",
+   "name": "Montella bez gaz",
+   "brand": "Montella",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.0,
+   "price": 4200,
+   "photo": false
+  },
+  {
+   "code": "4607109844779",
+   "name": "Chio rio",
+   "brand": "KDV/Jaschkino",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12500,
+   "photo": false
+  },
+  {
+   "code": "8000500379837",
+   "name": "Рафаэлло",
+   "brand": "Ferrero",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.15,
+   "price": 18500,
+   "photo": true
+  },
+  {
+   "code": "4600605026878",
+   "name": "Молочный коктейль Растишка ванильное мороженое 210г",
+   "brand": "Растишка",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.21,
+   "price": 3000,
+   "photo": false
+  },
+  {
+   "code": "46202659",
+   "name": "Fruit-tella мини",
+   "brand": "Fruit-tella",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12600,
+   "photo": false
+  },
+  {
+   "code": "46204820",
+   "name": "Растворимый сублимированный кофе с добавлением жареного молотого кофе",
+   "brand": "Nescafé",
+   "category": "choy",
+   "unit": "kg",
+   "size": 0.002,
+   "price": 1000,
+   "photo": false
+  },
+  {
+   "code": "4606779767302",
+   "name": "Grand Cocktail",
+   "brand": "Ehrmann",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9200,
+   "photo": false
+  },
+  {
+   "code": "4600680023489",
+   "name": "Kasha",
+   "brand": "Nestlé",
+   "category": "bolalar",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 17100,
+   "photo": true
+  },
+  {
+   "code": "4607041137977",
+   "name": "Том ям",
+   "brand": "GauDo",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.065,
+   "price": 1200,
+   "photo": false
+  },
+  {
+   "code": "4605627008567",
+   "name": "Продукт йогуртный пастеризованный с соком персика «Легкий»",
+   "brand": "Ehrmann",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.095,
+   "price": 1200,
+   "photo": true
+  },
+  {
+   "code": "4607002753840",
+   "name": "Пряники с абрикосовой начинкой",
+   "brand": "Петродиет",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13800,
+   "photo": true
+  },
+  {
+   "code": "4780080130809",
+   "name": "Sour Cream",
+   "brand": "PureMilky",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.35,
+   "price": 4100,
+   "photo": false
+  },
+  {
+   "code": "4780099470187",
+   "name": "Peanut Butter",
+   "brand": "Ermak",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13400,
+   "photo": false
+  },
+  {
+   "code": "4780033020539",
+   "name": "Chococream",
+   "brand": "N.Medov",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13700,
+   "photo": false
+  },
+  {
+   "code": "4680017920643",
+   "name": "Молоко ультрапастеризованное 1.5%",
+   "brand": "Эконива",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14200,
+   "photo": false
+  },
+  {
+   "code": "4870206415603",
+   "name": "Danone живой йогурт банан",
+   "brand": "Danone",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9400,
+   "photo": false
+  },
+  {
+   "code": "9555050302815",
+   "name": "Bibigo cheese tteokbokki ramyun",
+   "brand": "Bibigo",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.127,
+   "price": 2100,
+   "photo": true
+  },
+  {
+   "code": "4780104701473",
+   "name": "Greek Yogurt",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.125,
+   "price": 1700,
+   "photo": false
+  },
+  {
+   "code": "4607052404877",
+   "name": "Ricotta",
+   "brand": "Unagrande",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12200,
+   "photo": false
+  },
+  {
+   "code": "4780080130694",
+   "name": "Cottage Cheese 5%",
+   "brand": "PureMilky",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14300,
+   "photo": false
+  },
+  {
+   "code": "4870022003794",
+   "name": "Energy Drink \"Ultimate\"",
+   "brand": "Gorilla",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10700,
+   "photo": false
+  },
+  {
+   "code": "4780080131356",
+   "name": "Puremilky moloko 3.2 %",
+   "brand": "PureMilky",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9700,
+   "photo": false
+  },
+  {
+   "code": "4690388121419",
+   "name": "Шевченко 9 Lay's Maxx Двойной Гамбургер",
+   "brand": "Lay's",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 11300,
+   "photo": true
+  },
+  {
+   "code": "4780047861494",
+   "name": "Dropz Сладкий Микс",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.09,
+   "price": 12900,
+   "photo": true
+  },
+  {
+   "code": "4870112008012",
+   "name": "Albeni Latte",
+   "brand": "Ülker",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.036,
+   "price": 3400,
+   "photo": true
+  },
+  {
+   "code": "4823077609732",
+   "name": "Bonbons Rosehen",
+   "brand": "Roshen",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 1.0,
+   "price": 117700,
+   "photo": false
+  },
+  {
+   "code": "4600080310400",
+   "name": "Грильяж смотка в пачках",
+   "brand": "РотФронт",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 16500,
+   "photo": true
+  },
+  {
+   "code": "4823077613036",
+   "name": "Карамель льодяникова Льодяник мікс",
+   "brand": "Roshen",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 24400,
+   "photo": true
+  },
+  {
+   "code": "7622210210913",
+   "name": "Alpen gold max fun",
+   "brand": "Mondelez",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.16,
+   "price": 15500,
+   "photo": false
+  },
+  {
+   "code": "4780059600869",
+   "name": "MILK CHOCOLATE",
+   "brand": "Crafers",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14100,
+   "photo": false
+  },
+  {
+   "code": "84103697",
+   "name": "Gallina-blanca",
+   "brand": "Gallina Blanca",
+   "category": "konserva",
+   "unit": "kg",
+   "size": 0.01,
+   "price": 1000,
+   "photo": true
+  },
+  {
+   "code": "4780065750190",
+   "name": "Маселко",
+   "brand": "Маселко.уз",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 1600,
+   "photo": false
+  },
+  {
+   "code": "4780102220440",
+   "name": "Mentolis",
+   "brand": "Kango",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 17200,
+   "photo": true
+  },
+  {
+   "code": "4660013945697",
+   "name": "100% CHARGED Extra dark chocolate",
+   "brand": "Pobeda",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 13400,
+   "photo": true
+  },
+  {
+   "code": "4600680007908",
+   "name": "Nestle. темный шоколад",
+   "brand": "Nestlé",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12400,
+   "photo": false
+  },
+  {
+   "code": "7622210095947",
+   "name": "Pechenye",
+   "brand": "Tuc",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14600,
+   "photo": false
+  },
+  {
+   "code": "4607065730277",
+   "name": "Shirinlik",
+   "brand": "Baunty",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15300,
+   "photo": false
+  },
+  {
+   "code": "4780023920825",
+   "name": "Деревенское",
+   "brand": "Maselko",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 2800,
+   "photo": false
+  },
+  {
+   "code": "4780033020065",
+   "name": "Chococream 400",
+   "brand": "N'medov",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.4,
+   "price": 5000,
+   "photo": false
+  },
+  {
+   "code": "4690388050542",
+   "name": "Lays",
+   "brand": "Lay's",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14000,
+   "photo": false
+  },
+  {
+   "code": "7622201427061",
+   "name": "Shirinlik",
+   "brand": "Alpen Gold",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12900,
+   "photo": false
+  },
+  {
+   "code": "4870206412985",
+   "name": "Rastishka",
+   "brand": "Danon berkut",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13200,
+   "photo": false
+  },
+  {
+   "code": "4600680010212",
+   "name": "БонПари cappuccino Hazelnut",
+   "brand": "Бонпари",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "8693029030800",
+   "name": "Jelaxy",
+   "brand": "Fruitmix",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 9000,
+   "photo": false
+  },
+  {
+   "code": "4870002237904",
+   "name": "Metro",
+   "brand": "Ülker",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.04,
+   "price": 3500,
+   "photo": false
+  },
+  {
+   "code": "4780014080460",
+   "name": "Suv",
+   "brand": "Nestlé",
+   "category": "suv",
+   "unit": "kg",
+   "size": 0.25,
+   "price": 1000,
+   "photo": false
+  },
+  {
+   "code": "7622201448608",
+   "name": "Snek",
+   "brand": "Trident",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10000,
+   "photo": false
+  },
+  {
+   "code": "4600680008554",
+   "name": "Nestogen 2 premium",
+   "brand": "Nestlé",
+   "category": "bolalar",
+   "unit": "kg",
+   "size": 1.05,
+   "price": 49800,
+   "photo": false
+  },
+  {
+   "code": "46214355",
+   "name": "Maggi",
+   "brand": "Nestlé",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12000,
+   "photo": false
+  },
+  {
+   "code": "4780041285869",
+   "name": "Maishiy vosita",
+   "brand": "Jesco",
+   "category": "maishiy",
+   "unit": "kg",
+   "size": 0.125,
+   "price": 5300,
+   "photo": false
+  },
+  {
+   "code": "4780053070286",
+   "name": "Био кефир",
+   "brand": "FAMILY \"S\"",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 12200,
+   "photo": false
+  },
+  {
+   "code": "4780049961260",
+   "name": "Лайм-лимон",
+   "brand": "Черноголовка",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.5,
+   "price": 14000,
+   "photo": false
+  },
+  {
+   "code": "4600680010564",
+   "name": "Choy",
+   "brand": "Nescafe",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 24900,
+   "photo": false
+  },
+  {
+   "code": "4604248013431",
+   "name": "Toffee cream",
+   "brand": "Essen",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12700,
+   "photo": false
+  },
+  {
+   "code": "4780014086240",
+   "name": "Biolife (Gazlangan)",
+   "brand": "Biolife",
+   "category": "suv",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 4600,
+   "photo": false
+  },
+  {
+   "code": "4600338006185",
+   "name": "Витаминный салатик с клюквой",
+   "brand": "Фруто Няня",
+   "category": "bolalar",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 16500,
+   "photo": false
+  },
+  {
+   "code": "46903290094424",
+   "name": "Жевательний мармелад",
+   "brand": "Крут фрут",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14800,
+   "photo": false
+  },
+  {
+   "code": "4690329009424",
+   "name": "Жевательная мармелад",
+   "brand": "Курт фрут",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.07,
+   "price": 7600,
+   "photo": true
+  },
+  {
+   "code": "4780047860503",
+   "name": "CHEERS KABOB",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9400,
+   "photo": false
+  },
+  {
+   "code": "8712566249824",
+   "name": "Ketchup",
+   "brand": "Calve",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14800,
+   "photo": false
+  },
+  {
+   "code": "5900238586718",
+   "name": "Chocolate with",
+   "brand": "DELICADORE CHerry",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 20500,
+   "photo": true
+  },
+  {
+   "code": "7622201427535",
+   "name": "Max Fun",
+   "brand": "Alpen Gold",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.15,
+   "price": 18200,
+   "photo": true
+  },
+  {
+   "code": "4600680005621",
+   "name": "Rice porridge",
+   "brand": "Nestlé",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.22,
+   "price": 3800,
+   "photo": false
+  },
+  {
+   "code": "4870209744533",
+   "name": "Snek",
+   "brand": "Flint",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "4780054590042",
+   "name": "Suxarik",
+   "brand": "Kars kurs",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.02,
+   "price": 2800,
+   "photo": false
+  },
+  {
+   "code": "4780036863355",
+   "name": "Соус сырный",
+   "brand": "Tanho",
+   "category": "konserva",
+   "unit": "kg",
+   "size": 0.31,
+   "price": 9400,
+   "photo": false
+  },
+  {
+   "code": "4601513014025",
+   "name": "Алёнка",
+   "brand": "Красный октябрь",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.035,
+   "price": 3900,
+   "photo": false
+  },
+  {
+   "code": "4607084352573",
+   "name": "Choco-pie",
+   "brand": "Orion",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14700,
+   "photo": true
+  },
+  {
+   "code": "4690388110277",
+   "name": "Чипсы (Сметана и зелень)",
+   "brand": "Lay's",
+   "category": "sneki",
+   "unit": "kg",
+   "size": 0.081,
+   "price": 9900,
+   "photo": true
+  },
+  {
+   "code": "4600680251110",
+   "name": "Shirinlik",
+   "brand": "KitKat",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12800,
+   "photo": false
+  },
+  {
+   "code": "4607144734370",
+   "name": "Коровка",
+   "brand": "Ротфронт",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.375,
+   "price": 39200,
+   "photo": true
+  },
+  {
+   "code": "4780042470202",
+   "name": "Молоко ультрапастеризованное Lactel sutim 1% (Узбекистан)",
+   "brand": "Lactel (Lactalis)",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 10800,
+   "photo": true
+  },
+  {
+   "code": "7622201769475",
+   "name": "Shirinlik",
+   "brand": "Milka",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15000,
+   "photo": false
+  },
+  {
+   "code": "4780023241852",
+   "name": "Real Kremik",
+   "brand": "Ideal cake",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11600,
+   "photo": false
+  },
+  {
+   "code": "4607085811802",
+   "name": "Затея",
+   "brand": "Масло",
+   "category": "yog",
+   "unit": "l",
+   "size": 5.0,
+   "price": 115500,
+   "photo": false
+  },
+  {
+   "code": "4780012960177",
+   "name": "Hydrolife bez gaz",
+   "brand": "Hydrolife",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.0,
+   "price": 4100,
+   "photo": false
+  },
+  {
+   "code": "4780022621044",
+   "name": "Lipton shaftoli",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 13100,
+   "photo": false
+  },
+  {
+   "code": "4605025030085",
+   "name": "Колбаса полукопчёная Варшавская Традиционная",
+   "brand": "Черкизово",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 49500,
+   "photo": false
+  },
+  {
+   "code": "4610007392082",
+   "name": "Лактолаиф",
+   "brand": "Mätti",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.04,
+   "price": 1000,
+   "photo": false
+  },
+  {
+   "code": "4780069000215",
+   "name": "Ichimlik",
+   "brand": "Sprite",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 8100,
+   "photo": false
+  },
+  {
+   "code": "4066447102178",
+   "name": "Vegane Snackwurst",
+   "brand": "DmBio",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12400,
+   "photo": false
+  },
+  {
+   "code": "4602837008165",
+   "name": "Пралинэль",
+   "brand": "Новосибирская",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13500,
+   "photo": false
+  },
+  {
+   "code": "4014400922929",
+   "name": "Shirinlik",
+   "brand": "Mamba",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.1,
+   "price": 11400,
+   "photo": false
+  },
+  {
+   "code": "4780069000666",
+   "name": "Coca cola shakarsiz",
+   "brand": "Montella",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.25,
+   "price": 2500,
+   "photo": false
+  },
+  {
+   "code": "4606779682506",
+   "name": "Эрмигурт",
+   "brand": "Ehrman",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.29,
+   "price": 3300,
+   "photo": false
+  },
+  {
+   "code": "40099057",
+   "name": "Orbit white sugarfree",
+   "brand": "Orbit",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12300,
+   "photo": false
+  },
+  {
+   "code": "4607042439162",
+   "name": "Ананасовый сок 100%",
+   "brand": "Rich",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 9600,
+   "photo": true
+  },
+  {
+   "code": "8714599518830",
+   "name": "Monarch",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 29400,
+   "photo": true
+  },
+  {
+   "code": "4650075420362",
+   "name": "Rich apelsin",
+   "brand": "Rich",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.2,
+   "price": 1900,
+   "photo": false
+  },
+  {
+   "code": "4780099360167",
+   "name": "Jesco Kids",
+   "brand": "Jesco",
+   "category": "maishiy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 23000,
+   "photo": false
+  },
+  {
+   "code": "4780011544002",
+   "name": "Кетчуп Монарх: сладкий итальянский",
+   "brand": "Монарх",
+   "category": "konserva",
+   "unit": "kg",
+   "size": 0.3,
+   "price": 8800,
+   "photo": true
+  },
+  {
+   "code": "4690228102424",
+   "name": "Агуша яблоко груша банан манго",
+   "brand": "Агуша",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11900,
+   "photo": true
+  },
+  {
+   "code": "4780030391724",
+   "name": "Печенье с маршмеллоу Ole",
+   "brand": "Krember",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11900,
+   "photo": true
+  },
+  {
+   "code": "7613032405700",
+   "name": "NAN optipro",
+   "brand": "Nestlé",
+   "category": "bolalar",
+   "unit": "kg",
+   "size": 0.8,
+   "price": 36000,
+   "photo": true
+  },
+  {
+   "code": "4780021900034",
+   "name": "Tomat",
+   "brand": "Ittfoq",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 16400,
+   "photo": false
+  },
+  {
+   "code": "4780036863393",
+   "name": "Tomato ketchup",
+   "brand": "Tanho",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 17700,
+   "photo": false
+  },
+  {
+   "code": "4870207315179",
+   "name": "Сметана",
+   "brand": "Président",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12500,
+   "photo": false
+  },
+  {
+   "code": "8711000701171",
+   "name": "Напиток кофейный растворимый \"Jacobs Милка капучино\" с добавлением какао-порошка",
+   "brand": "Jacob's",
+   "category": "maishiy",
+   "unit": "kg",
+   "size": 0.018,
+   "price": 1000,
+   "photo": true
+  },
+  {
+   "code": "4780101733798",
+   "name": "Montella Daily",
+   "brand": "Montella",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.5,
+   "price": 7400,
+   "photo": false
+  },
+  {
+   "code": "4601780009922",
+   "name": "Makaron Makfa",
+   "brand": "MAKFA",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.4,
+   "price": 7000,
+   "photo": false
+  },
+  {
+   "code": "8711000545621",
+   "name": "Jacobs orginal 3.1",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 26900,
+   "photo": false
+  },
+  {
+   "code": "4780022500509",
+   "name": "Хлеб ломтиками, вечер=утро, маленький пакет, ещё больше углеводов",
+   "brand": "BREAD",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7600,
+   "photo": true
+  },
+  {
+   "code": "4780080130748",
+   "name": "PureMilky",
+   "brand": "Sahovat",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14800,
+   "photo": true
+  },
+  {
+   "code": "4780042470097",
+   "name": "Nesquik shokolad 1 letr",
+   "brand": "Nesquik",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14600,
+   "photo": true
+  },
+  {
+   "code": "4601576007231",
+   "name": "Кетчуп",
+   "brand": "ЕЖК",
+   "category": "konserva",
+   "unit": "kg",
+   "size": 0.35,
+   "price": 14100,
+   "photo": true
+  },
+  {
+   "code": "4600680013268",
+   "name": "Бонпари бравокадо",
+   "brand": "Бонпари",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13900,
+   "photo": false
+  },
+  {
+   "code": "4780012960252",
+   "name": "Hydrolife",
+   "brand": "Hydro",
+   "category": "suv",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 3100,
+   "photo": false
+  },
+  {
+   "code": "4780029511393",
+   "name": "Hot Lunch",
+   "brand": "N'MEDOV",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10600,
+   "photo": false
+  },
+  {
+   "code": "7622202204166",
+   "name": "Shirinlik",
+   "brand": "Oreo",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13600,
+   "photo": false
+  },
+  {
+   "code": "4780022621624",
+   "name": "Ichimlik suvi",
+   "brand": "Mountain Dew",
+   "category": "suv",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 4000,
+   "photo": false
+  },
+  {
+   "code": "4780066040160",
+   "name": "Конина",
+   "brand": "Osiyo",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 38200,
+   "photo": false
+  },
+  {
+   "code": "4780069000314",
+   "name": "Ice Tea",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 8000,
+   "photo": false
+  },
+  {
+   "code": "4780042470363",
+   "name": "Nesquik banan 200 ml",
+   "brand": "Nesquik",
+   "category": "bolalar",
+   "unit": "l",
+   "size": 0.2,
+   "price": 10600,
+   "photo": false
+  },
+  {
+   "code": "4780042470011",
+   "name": "Lactel 2 foiz 1 letr",
+   "brand": "Lactel",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 12000,
+   "photo": true
+  },
+  {
+   "code": "8718951556249",
+   "name": "Palmolive zaytun yogʻi",
+   "brand": "Palmolive",
+   "category": "maishiy",
+   "unit": "l",
+   "size": 0.45,
+   "price": 25100,
+   "photo": false
+  },
+  {
+   "code": "4780104701176",
+   "name": "Yunon yogurti (4.5%, donli)",
+   "brand": "Dovroe",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12100,
+   "photo": false
+  },
+  {
+   "code": "4780030392127",
+   "name": "Печенье затяжное с маршмелоу глазированное OLE",
+   "brand": "Krember",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12200,
+   "photo": true
+  },
+  {
+   "code": "4780069000017",
+   "name": "Coca cola 0.25 l",
+   "brand": "Coca Cola",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.25,
+   "price": 2500,
+   "photo": false
+  },
+  {
+   "code": "4780032050346",
+   "name": "Apple Cherry Nectar",
+   "brand": "Сочная Долина",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10900,
+   "photo": false
+  },
+  {
+   "code": "4605922024156",
+   "name": "Ice cream",
+   "brand": "Экzо",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9700,
+   "photo": false
+  },
+  {
+   "code": "0030545430024",
+   "name": "Cornetto",
+   "brand": "Massimo",
+   "category": "muzlatilgan",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14800,
+   "photo": false
+  },
+  {
+   "code": "4780042630118",
+   "name": "Cottage Cheese",
+   "brand": "SADAF SUT SMONS",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11200,
+   "photo": false
+  },
+  {
+   "code": "4607002754212",
+   "name": "Батончик Овсяный + Яблоко",
+   "brand": "Петродиет",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "4780047222318",
+   "name": "Qulupnayli Yogurt",
+   "brand": "MUSAFFO",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11200,
+   "photo": false
+  },
+  {
+   "code": "4770265214783",
+   "name": "Greek Yogurt",
+   "brand": "Сваля",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "4780080131417",
+   "name": "Qatiq Tabiy",
+   "brand": "PureMilky",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.9,
+   "price": 11600,
+   "photo": false
+  },
+  {
+   "code": "4780104701497",
+   "name": "Greek Yogurt 330GR",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.33,
+   "price": 5600,
+   "photo": false
+  },
+  {
+   "code": "4780139340333",
+   "name": "Tvorog 0.5%",
+   "brand": "Rash Milk",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "4780032051091",
+   "name": "Juice",
+   "brand": "Сочная Долина",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10400,
+   "photo": false
+  },
+  {
+   "code": "4780104701480",
+   "name": "Greek YOGURT BLUEBERRY",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12600,
+   "photo": true
+  },
+  {
+   "code": "4605922001256",
+   "name": "Ice Cream",
+   "brand": "Магнат",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9700,
+   "photo": false
+  },
+  {
+   "code": "4780104701152",
+   "name": "Yugrd",
+   "brand": "Доброе",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.18,
+   "price": 1900,
+   "photo": true
+  },
+  {
+   "code": "4780104700292",
+   "name": "Айран 0.5 1%",
+   "brand": "Доброе",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14000,
+   "photo": false
+  },
+  {
+   "code": "4600338001623",
+   "name": "Фруто няня вода",
+   "brand": "Фруто Няня",
+   "category": "bolalar",
+   "unit": "l",
+   "size": 0.33,
+   "price": 19400,
+   "photo": false
+  },
+  {
+   "code": "4780139340449",
+   "name": "Ayran",
+   "brand": "Rash Milk",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14900,
+   "photo": false
+  },
+  {
+   "code": "0478003391540",
+   "name": "Bruni Krember",
+   "brand": "Krember",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 17200,
+   "photo": false
+  },
+  {
+   "code": "4780080130892",
+   "name": "Cottage cheese",
+   "brand": "Puremilky",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 3300,
+   "photo": false
+  },
+  {
+   "code": "4780127690464",
+   "name": "Ryajenka",
+   "brand": "Rash Milk",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10700,
+   "photo": false
+  },
+  {
+   "code": "4660217640497",
+   "name": "Garlic sauce",
+   "brand": "RUCHEF",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18300,
+   "photo": false
+  },
+  {
+   "code": "4601780021443",
+   "name": "Penne Rigate",
+   "brand": "Grand Di Pasta",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10600,
+   "photo": false
+  },
+  {
+   "code": "4780108490090",
+   "name": "MITTY Pop Cake",
+   "brand": "Isko",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 17200,
+   "photo": false
+  },
+  {
+   "code": "4600338004273",
+   "name": "Kasha sutli Фруто няня guruchli",
+   "brand": "Фруто Няня",
+   "category": "bolalar",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 11800,
+   "photo": false
+  },
+  {
+   "code": "4780031520154",
+   "name": "Тортилла шт",
+   "brand": "Gold Lavash",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11800,
+   "photo": false
+  },
+  {
+   "code": "4780108260075",
+   "name": "Тунец в собственном соку",
+   "brand": "Balton",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9000,
+   "photo": true
+  },
+  {
+   "code": "4780048130247",
+   "name": "Творог (нежирный)",
+   "brand": "Essi",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14600,
+   "photo": false
+  },
+  {
+   "code": "4780115820316",
+   "name": "Чёрный Хлеб С Арахисом",
+   "brand": "Corni",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 8200,
+   "photo": false
+  },
+  {
+   "code": "4780069000093",
+   "name": "Bon aqua bez gaz",
+   "brand": "Bon Aqua",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.5,
+   "price": 7100,
+   "photo": false
+  },
+  {
+   "code": "4600068058010",
+   "name": "Мохито Fresh",
+   "brand": "Очаково",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7600,
+   "photo": true
+  },
+  {
+   "code": "8961003658778",
+   "name": "Mini oreo",
+   "brand": "Oreo",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15400,
+   "photo": false
+  },
+  {
+   "code": "4780101735600",
+   "name": "Montella refresh",
+   "brand": "Montella",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.45,
+   "price": 3700,
+   "photo": false
+  },
+  {
+   "code": "4780048130230",
+   "name": "Tvorog 0.5%",
+   "brand": "Essi",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12600,
+   "photo": false
+  },
+  {
+   "code": "9000101584219",
+   "name": "Persil parashok",
+   "brand": "Persil",
+   "category": "maishiy",
+   "unit": "kg",
+   "size": 3.0,
+   "price": 126900,
+   "photo": false
+  },
+  {
+   "code": "4601916007037",
+   "name": "Hlebsi Multi",
+   "brand": "Fitstart",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13400,
+   "photo": false
+  },
+  {
+   "code": "4607075851375",
+   "name": "Скумбрия в томатном соусе",
+   "brand": "5 Морей",
+   "category": "konserva",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15000,
+   "photo": false
+  },
+  {
+   "code": "4780104700414",
+   "name": "Qatiq 1%",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10700,
+   "photo": true
+  },
+  {
+   "code": "2226764002243",
+   "name": "Cheese «Samarkand”",
+   "brand": "PureMilky",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14200,
+   "photo": false
+  },
+  {
+   "code": "2243048004403",
+   "name": "Turkey",
+   "brand": "Salom",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 35100,
+   "photo": false
+  },
+  {
+   "code": "4780044040038",
+   "name": "Cheeze “Царский»",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13600,
+   "photo": false
+  },
+  {
+   "code": "4780014110563",
+   "name": "Hlebsi Diet",
+   "brand": "TSAMAR",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10600,
+   "photo": true
+  },
+  {
+   "code": "4780094933700",
+   "name": "Tvorog",
+   "brand": "365 Kun",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9000,
+   "photo": false
+  },
+  {
+   "code": "4780047221717",
+   "name": "Musaffo 3.2 foiz 1 letr",
+   "brand": "MUSAFFO",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 12900,
+   "photo": true
+  },
+  {
+   "code": "4810898000770",
+   "name": "Сыр мягкий Рикотта 40%",
+   "brand": "Bonfesto",
+   "category": "sut",
+   "unit": "kg",
+   "size": 0.5,
+   "price": 6600,
+   "photo": true
+  },
+  {
+   "code": "1717034382581",
+   "name": "Shirinlik",
+   "brand": "Marsianka",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15900,
+   "photo": false
+  },
+  {
+   "code": "4780016112596",
+   "name": "Докторская колбаса",
+   "brand": "Andalus",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 54400,
+   "photo": false
+  },
+  {
+   "code": "6260161563873",
+   "name": "Cream Cheese",
+   "brand": "Sorima",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11800,
+   "photo": false
+  },
+  {
+   "code": "7622210632050",
+   "name": "Barni karta",
+   "brand": "Mondelez",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.03,
+   "price": 2500,
+   "photo": false
+  },
+  {
+   "code": "4780022622362",
+   "name": "Pepsi 2.25",
+   "brand": "Pepsi",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7800,
+   "photo": false
+  },
+  {
+   "code": "4780104701732",
+   "name": "Grek yogurti (qishki)",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12800,
+   "photo": true
+  },
+  {
+   "code": "7622201751623",
+   "name": "Snek",
+   "brand": "Tuc",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11800,
+   "photo": false
+  },
+  {
+   "code": "4780047221700",
+   "name": "Musaffo 2 foiz 1 letr",
+   "brand": "MUSAFFO",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 10500,
+   "photo": true
+  },
+  {
+   "code": "8690133006578",
+   "name": "Olive Oil",
+   "brand": "Soyyiğit Group",
+   "category": "yog",
+   "unit": "l",
+   "size": 0.5,
+   "price": 15400,
+   "photo": false
+  },
+  {
+   "code": "4780042470059",
+   "name": "Lactel 2 foiz 200 ml",
+   "brand": "Lactel",
+   "category": "sut",
+   "unit": "l",
+   "size": 0.2,
+   "price": 2400,
+   "photo": false
+  },
+  {
+   "code": "4780042470677",
+   "name": "Lactel loko moko kokteyl",
+   "brand": "Lactel",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12200,
+   "photo": false
+  },
+  {
+   "code": "4780042470684",
+   "name": "Lactel loko moko 200 ml",
+   "brand": "Lactel",
+   "category": "sut",
+   "unit": "l",
+   "size": 0.2,
+   "price": 3100,
+   "photo": false
+  },
+  {
+   "code": "4780047221694",
+   "name": "Musaffo 1% 1 letr",
+   "brand": "MUSAFFO",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 16700,
+   "photo": true
+  },
+  {
+   "code": "4780047221724",
+   "name": "Musaffo 4 foiz 1 letr",
+   "brand": "MUSAFFO",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 13900,
+   "photo": true
+  },
+  {
+   "code": "4607022092950",
+   "name": "Царь. Масло",
+   "brand": "Масло",
+   "category": "yog",
+   "unit": "l",
+   "size": 1.0,
+   "price": 22500,
+   "photo": false
+  },
+  {
+   "code": "4780030110011",
+   "name": "Ichimlik",
+   "brand": "Bliss",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7700,
+   "photo": false
+  },
+  {
+   "code": "4601916010761",
+   "name": "Boʻtqa Мистраль qizil maymunjon va asal",
+   "brand": "Мистраль",
+   "category": "yog",
+   "unit": "kg",
+   "size": 0.04,
+   "price": 1000,
+   "photo": true
+  },
+  {
+   "code": "4601780010140",
+   "name": "Makfa ekstra Yachmen yormasi 400 gr",
+   "brand": "MAKFA",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.4,
+   "price": 8300,
+   "photo": true
+  },
+  {
+   "code": "4601780006211",
+   "name": "Manna yormasi Makfa 700 gr",
+   "brand": "MAKFA",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.7,
+   "price": 10800,
+   "photo": true
+  },
+  {
+   "code": "4780059850103",
+   "name": "Guruch Uz Rice Lazer",
+   "brand": "Uz Rice",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.95,
+   "price": 13300,
+   "photo": true
+  },
+  {
+   "code": "4780059850325",
+   "name": "Guruch Uz Rice Alanga",
+   "brand": "Uz Rice",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9000,
+   "photo": true
+  },
+  {
+   "code": "4780059850455",
+   "name": "Guruch Basmati Uz Rice 900 gr",
+   "brand": "Uz Rice",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.9,
+   "price": 13000,
+   "photo": true
+  },
+  {
+   "code": "4600338012513",
+   "name": "Фруто няня Мультиьзлаковая каша",
+   "brand": "Фруто Няня",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 3200,
+   "photo": false
+  },
+  {
+   "code": "4600338012803",
+   "name": "Фруто няня Мультиьзлаковая каша с кусочками",
+   "brand": "Фруто Няня",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 2800,
+   "photo": true
+  },
+  {
+   "code": "4600338012841",
+   "name": "Фруто няня молочная",
+   "brand": "Фруто Няня",
+   "category": "bolalar",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 13900,
+   "photo": false
+  },
+  {
+   "code": "4600338013374",
+   "name": "Фруто няня banan joʻxori qulupnay",
+   "brand": "Фруто Няня",
+   "category": "bolalar",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 11900,
+   "photo": true
+  },
+  {
+   "code": "4600680023786",
+   "name": "Nestle kasha рисовая яблоко",
+   "brand": "Nestle",
+   "category": "bolalar",
+   "unit": "kg",
+   "size": 0.2,
+   "price": 13300,
+   "photo": true
+  },
+  {
+   "code": "4780047860800",
+   "name": "Cheers сметана и лук",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9000,
+   "photo": false
+  },
+  {
+   "code": "4780047860831",
+   "name": "Cheers сыр",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12700,
+   "photo": false
+  },
+  {
+   "code": "4780047860862",
+   "name": "Cheers шашлык",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10400,
+   "photo": false
+  },
+  {
+   "code": "4780047861272",
+   "name": "Snek",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11600,
+   "photo": false
+  },
+  {
+   "code": "4780047861364",
+   "name": "Cheers nachos",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10700,
+   "photo": false
+  },
+  {
+   "code": "4780047861371",
+   "name": "Cheers nachos сыр",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11500,
+   "photo": false
+  },
+  {
+   "code": "4780047861661",
+   "name": "Cheers краб",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10300,
+   "photo": false
+  },
+  {
+   "code": "4780137640022",
+   "name": "Snek",
+   "brand": "Flint",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11600,
+   "photo": false
+  },
+  {
+   "code": "4870254130510",
+   "name": "Grenki",
+   "brand": "Flint",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10200,
+   "photo": false
+  },
+  {
+   "code": "4607134385919",
+   "name": "3 shokalad",
+   "brand": "Marsianka",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14100,
+   "photo": false
+  },
+  {
+   "code": "4690388121433",
+   "name": "Maxx лейс",
+   "brand": "Пицца 4 Сыра",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": true
+  },
+  {
+   "code": "4690388121457",
+   "name": "Maxx лейс",
+   "brand": "Lay’s Maxx",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9800,
+   "photo": false
+  },
+  {
+   "code": "4780047860442",
+   "name": "Cheers шашлик",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14000,
+   "photo": false
+  },
+  {
+   "code": "4780047860510",
+   "name": "Cheers сметана и зелен",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10200,
+   "photo": false
+  },
+  {
+   "code": "4780047860534",
+   "name": "Cheers сметана илук",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13100,
+   "photo": false
+  },
+  {
+   "code": "7622202035463",
+   "name": "Alpen Gold strawberry yogurt milk chocolate",
+   "brand": "Alpen Gold",
+   "category": "shirinlik",
+   "unit": "kg",
+   "size": 0.08,
+   "price": 7700,
+   "photo": true
+  },
+  {
+   "code": "7622202047961",
+   "name": "Alpen gold клубника",
+   "brand": "Alpen Gold",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12900,
+   "photo": true
+  },
+  {
+   "code": "7622202397479",
+   "name": "Alpen gold max fun yashil",
+   "brand": "Alpen Gold",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15600,
+   "photo": false
+  },
+  {
+   "code": "4770190067935",
+   "name": "Картопля фрі швидкозаморожена різана обсмажена пряма 10х10мм",
+   "brand": "Vici",
+   "category": "muzlatilgan",
+   "unit": "kg",
+   "size": 0.75,
+   "price": 49500,
+   "photo": false
+  },
+  {
+   "code": "4600338006628",
+   "name": "Bolalar ozuqasi",
+   "brand": "Фруто Няня",
+   "category": "bolalar",
+   "unit": "l",
+   "size": 0.2,
+   "price": 12400,
+   "photo": false
+  },
+  {
+   "code": "7622202327780",
+   "name": "Milka praniles",
+   "brand": "Milka",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15800,
+   "photo": true
+  },
+  {
+   "code": "4780153790350",
+   "name": "Pie cake Сендвич с маршмеллоу",
+   "brand": "Из Корзинки",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11200,
+   "photo": true
+  },
+  {
+   "code": "4600068059833",
+   "name": "Мохито Fresh, гранат",
+   "brand": "Очаково",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9700,
+   "photo": true
+  },
+  {
+   "code": "4780104700605",
+   "name": "Sut mahsuloti",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9600,
+   "photo": false
+  },
+  {
+   "code": "4780104700582",
+   "name": "Dobroe yogurt",
+   "brand": "Dobroe",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12800,
+   "photo": false
+  },
+  {
+   "code": "4780015532579",
+   "name": "Ichimlik",
+   "brand": "Micco",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9400,
+   "photo": true
+  },
+  {
+   "code": "5900020042880",
+   "name": "Шоколадные хлопья",
+   "brand": "Nesquik",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15800,
+   "photo": true
+  },
+  {
+   "code": "4780014593243",
+   "name": "Утка. Сырокопчёное мясо",
+   "brand": "Toxtaniyoz Ota",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 53100,
+   "photo": true
+  },
+  {
+   "code": "7622202049415",
+   "name": "Карамель леденцовая с мёдом и вкусом лимона",
+   "brand": "Halls",
+   "category": "yog",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18000,
+   "photo": true
+  },
+  {
+   "code": "4610082650411",
+   "name": "Квас хлебный",
+   "brand": "Вятский квас",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7700,
+   "photo": true
+  },
+  {
+   "code": "4780014590518",
+   "name": "Докторская вареная колбаса",
+   "brand": "Toxtaniyoz Ota",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 41800,
+   "photo": true
+  },
+  {
+   "code": "4870206415931",
+   "name": "Sut mahsuloti",
+   "brand": "Danone",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12700,
+   "photo": false
+  },
+  {
+   "code": "4640168920497",
+   "name": "Печенье с яблоком и корицей",
+   "brand": "Коломенский",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18300,
+   "photo": true
+  },
+  {
+   "code": "4610082650503",
+   "name": "Квас домашний",
+   "brand": "Вятский",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7000,
+   "photo": true
+  },
+  {
+   "code": "4780031413173",
+   "name": "Jerky Куриные",
+   "brand": "Delmark",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 44100,
+   "photo": true
+  },
+  {
+   "code": "4780105143098",
+   "name": "Жареный рис по-азиатски",
+   "brand": "Mazzali",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11100,
+   "photo": true
+  },
+  {
+   "code": "04780022",
+   "name": "Curdled Milk",
+   "brand": "ERMÁK",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11600,
+   "photo": false
+  },
+  {
+   "code": "90456039",
+   "name": "Red Bull Sugarfree",
+   "brand": "Red Bull",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10300,
+   "photo": false
+  },
+  {
+   "code": "4780088641291",
+   "name": "Смесь орехов",
+   "brand": "Assalom nuts",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13900,
+   "photo": true
+  },
+  {
+   "code": "4780112520516",
+   "name": "Torino Roll",
+   "brand": "Лаваш",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 8200,
+   "photo": false
+  },
+  {
+   "code": "4780014591256",
+   "name": "Колбаса сырокопчёная \"Милано\"",
+   "brand": "Toxtaniyoz",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 36400,
+   "photo": true
+  },
+  {
+   "code": "4780105142510",
+   "name": "Курица Терияки с рисом",
+   "brand": "Mazzali",
+   "category": "non",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7600,
+   "photo": true
+  },
+  {
+   "code": "4780014190107",
+   "name": "Диетические хлебцы (ржаные)",
+   "brand": "Sahovat Non",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9800,
+   "photo": true
+  },
+  {
+   "code": "4780088752140",
+   "name": "Творог",
+   "brand": "Lattico",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13800,
+   "photo": false
+  },
+  {
+   "code": "4780022622508",
+   "name": "7 Up Mojito",
+   "brand": "7UP",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7500,
+   "photo": false
+  },
+  {
+   "code": "8711000545614",
+   "name": "Jacobs caramel latte 3.1",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 24900,
+   "photo": true
+  },
+  {
+   "code": "8711000545638",
+   "name": "Jacobs 3.1 latte",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 31600,
+   "photo": false
+  },
+  {
+   "code": "00405522",
+   "name": "Jacobs 3.1 monarch classic",
+   "brand": "Monarch",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 27200,
+   "photo": false
+  },
+  {
+   "code": "8711000545522",
+   "name": "Jacobs 3.1 monarch orginal",
+   "brand": "Monarch",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 27200,
+   "photo": false
+  },
+  {
+   "code": "8714599108505",
+   "name": "Jacobs caramel",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 22400,
+   "photo": true
+  },
+  {
+   "code": "8714599412473",
+   "name": "Jacobs salted caramel latte",
+   "brand": "Jacobs",
+   "category": "choy",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 27400,
+   "photo": false
+  },
+  {
+   "code": "4780049170471",
+   "name": "Azizon salyami",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11500,
+   "photo": false
+  },
+  {
+   "code": "4870206411599",
+   "name": "Bioyogurt Activia with Plum",
+   "brand": "Activia",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14900,
+   "photo": false
+  },
+  {
+   "code": "4780048130278",
+   "name": "Tvorog 5%",
+   "brand": "Essi",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12400,
+   "photo": true
+  },
+  {
+   "code": "4780069000055",
+   "name": "Ichimlik suvi",
+   "brand": "Bonaqua",
+   "category": "suv",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 3200,
+   "photo": false
+  },
+  {
+   "code": "0720018170150",
+   "name": "Azizon Servilat",
+   "brand": "Azizon",
+   "category": "gosht",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 33800,
+   "photo": false
+  },
+  {
+   "code": "4780047222738",
+   "name": "Musaffo immun+",
+   "brand": "MUSAFFO",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13600,
+   "photo": false
+  },
+  {
+   "code": "4654993993397",
+   "name": "Shirinlik",
+   "brand": "Fruit-tella",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18300,
+   "photo": true
+  },
+  {
+   "code": "4780069000024",
+   "name": "Fanta s/b",
+   "brand": "Cola",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 8900,
+   "photo": false
+  },
+  {
+   "code": "4780069001182",
+   "name": "Sprite moxito",
+   "brand": "Sprite",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9600,
+   "photo": false
+  },
+  {
+   "code": "4780069001199",
+   "name": "Sprite moxito 1.0",
+   "brand": "Sprite",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11200,
+   "photo": false
+  },
+  {
+   "code": "0801052656401",
+   "name": "Shirinlik",
+   "brand": "Roshen",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11400,
+   "photo": false
+  },
+  {
+   "code": "4780167340145",
+   "name": "Flint suxariki KABOB",
+   "brand": "Flint",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 14400,
+   "photo": false
+  },
+  {
+   "code": "5784006860435",
+   "name": "Cheers pishloq",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13200,
+   "photo": false
+  },
+  {
+   "code": "4780058868000",
+   "name": "Cheers shashlik",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 9000,
+   "photo": false
+  },
+  {
+   "code": "4780137640183",
+   "name": "Flint qazi",
+   "brand": "Flint",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13000,
+   "photo": false
+  },
+  {
+   "code": "4780137640084",
+   "name": "Flint kichkina koʻk qaymoq",
+   "brand": "Flint",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13100,
+   "photo": false
+  },
+  {
+   "code": "4780047862064",
+   "name": "Cheers стейк бургер",
+   "brand": "Cheers",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10700,
+   "photo": false
+  },
+  {
+   "code": "4780039970036",
+   "name": "Abdulboriy",
+   "brand": "Lay's",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13300,
+   "photo": false
+  },
+  {
+   "code": "4810151021948",
+   "name": "Lovely moments",
+   "brand": "Belita",
+   "category": "maishiy",
+   "unit": "l",
+   "size": 0.05,
+   "price": 2800,
+   "photo": true
+  },
+  {
+   "code": "4780111550194",
+   "name": "Черноголовка лимонад",
+   "brand": "Черноголовка",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.5,
+   "price": 19600,
+   "photo": false
+  },
+  {
+   "code": "4600697101934",
+   "name": "Дегтярное",
+   "brand": "Невская Косметика",
+   "category": "maishiy",
+   "unit": "kg",
+   "size": 0.14,
+   "price": 6900,
+   "photo": false
+  },
+  {
+   "code": "4870227270144",
+   "name": "Rollton вермишель",
+   "brand": "Rollton",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.4,
+   "price": 8600,
+   "photo": true
+  },
+  {
+   "code": "8780669000321",
+   "name": "Fuse tea ramashka",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 10600,
+   "photo": false
+  },
+  {
+   "code": "4780069000284",
+   "name": "Fuse tea qora choyli limon tamli",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 12000,
+   "photo": false
+  },
+  {
+   "code": "4780069000307",
+   "name": "Fuse tea qora choyli mango va ananas ta'mli",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 9000,
+   "photo": false
+  },
+  {
+   "code": "4780022620542",
+   "name": "Lipton персик",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 12900,
+   "photo": false
+  },
+  {
+   "code": "4780022620504",
+   "name": "Lipton Limon",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 8700,
+   "photo": false
+  },
+  {
+   "code": "4780022620566",
+   "name": "Lipton Malina",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 10000,
+   "photo": false
+  },
+  {
+   "code": "4780022622324",
+   "name": "Lipton Mango ekzotik",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 10900,
+   "photo": true
+  },
+  {
+   "code": "4780022621303",
+   "name": "Ichimlik",
+   "brand": "Pepsi",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.45,
+   "price": 3900,
+   "photo": false
+  },
+  {
+   "code": "4780022620948",
+   "name": "Pepsi banishni",
+   "brand": "Pepsi",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.25,
+   "price": 3400,
+   "photo": false
+  },
+  {
+   "code": "4780022621945",
+   "name": "Ichimlik",
+   "brand": "Pepsi",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.25,
+   "price": 3300,
+   "photo": false
+  },
+  {
+   "code": "4780069000987",
+   "name": "Coca cola clasic",
+   "brand": "Coca-Cola",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.45,
+   "price": 5500,
+   "photo": false
+  },
+  {
+   "code": "4780069000482",
+   "name": "Coca cola clasic",
+   "brand": "Coca Cola",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.25,
+   "price": 2900,
+   "photo": false
+  },
+  {
+   "code": "4650075420409",
+   "name": "Rich uzum",
+   "brand": "Rich",
+   "category": "ichimlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 7600,
+   "photo": false
+  },
+  {
+   "code": "4630042837973",
+   "name": "Tushonka За родину mol goʻshti",
+   "brand": "За Родину",
+   "category": "gosht",
+   "unit": "kg",
+   "size": 0.325,
+   "price": 30300,
+   "photo": true
+  },
+  {
+   "code": "4780069001120",
+   "name": "Bon aqua gazlangan",
+   "brand": "Bon Aqua",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.0,
+   "price": 3800,
+   "photo": true
+  },
+  {
+   "code": "4780069001137",
+   "name": "Bon aqua bez gaz",
+   "brand": "Bon Aqua",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.0,
+   "price": 4500,
+   "photo": true
+  },
+  {
+   "code": "4780069000062",
+   "name": "Ichimlik suvi",
+   "brand": "Bon Aqua",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.5,
+   "price": 5200,
+   "photo": false
+  },
+  {
+   "code": "4780049170440",
+   "name": "Azizon mol goʻshti",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13800,
+   "photo": true
+  },
+  {
+   "code": "4780051070424",
+   "name": "Chortoq bez gaz suv",
+   "brand": "Chortoq",
+   "category": "suv",
+   "unit": "l",
+   "size": 1.5,
+   "price": 5900,
+   "photo": true
+  },
+  {
+   "code": "4780069000871",
+   "name": "Fuse tea ko'k choyli ananas va yalpiz",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 10600,
+   "photo": true
+  },
+  {
+   "code": "4780069001144",
+   "name": "Fuse tea ramashka",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.5,
+   "price": 19600,
+   "photo": true
+  },
+  {
+   "code": "4780069001151",
+   "name": "Fuse tea qora choyli mango va anananas ta'mli",
+   "brand": "Fuse tea",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.5,
+   "price": 12500,
+   "photo": true
+  },
+  {
+   "code": "4780022620856",
+   "name": "Lipton limon",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.5,
+   "price": 13400,
+   "photo": true
+  },
+  {
+   "code": "4780022620849",
+   "name": "Lipton malina",
+   "brand": "Lipton",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.5,
+   "price": 20500,
+   "photo": true
+  },
+  {
+   "code": "4780044572461",
+   "name": "Flavis mojito",
+   "brand": "FLAVIS",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.5,
+   "price": 4700,
+   "photo": true
+  },
+  {
+   "code": "4780049170112",
+   "name": "Azizon Ramazon",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10400,
+   "photo": false
+  },
+  {
+   "code": "2600000003339",
+   "name": "Azizon Ukrainskaya Afsona",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 13700,
+   "photo": false
+  },
+  {
+   "code": "4780049170129",
+   "name": "Azizon Sherdor",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12500,
+   "photo": false
+  },
+  {
+   "code": "4780049170174",
+   "name": "Azizon Armavir",
+   "brand": "Azizon",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 11900,
+   "photo": false
+  },
+  {
+   "code": "4780146340111",
+   "name": "Musayev",
+   "brand": "Dairy dreams",
+   "category": "sut",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10300,
+   "photo": false
+  },
+  {
+   "code": "4780101735570",
+   "name": "Montella refresh груша банишни",
+   "brand": "Montella",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.45,
+   "price": 4700,
+   "photo": false
+  },
+  {
+   "code": "4780022622096",
+   "name": "Pepsi zero",
+   "brand": "Pepsi",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.5,
+   "price": 6700,
+   "photo": false
+  },
+  {
+   "code": "4780069000680",
+   "name": "Coca-Cola 0,5L",
+   "brand": "Coca-Cola",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.5,
+   "price": 5800,
+   "photo": false
+  },
+  {
+   "code": "4780022622355",
+   "name": "Напиток Sting",
+   "brand": "Sting",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 0.3,
+   "price": 2600,
+   "photo": false
+  },
+  {
+   "code": "8718951556324",
+   "name": "Palmolive anor",
+   "brand": "Palmolive",
+   "category": "maishiy",
+   "unit": "l",
+   "size": 0.45,
+   "price": 20000,
+   "photo": false
+  },
+  {
+   "code": "4780069001052",
+   "name": "Fanta dyushes 1,0 L",
+   "brand": "Fanta",
+   "category": "ichimlik",
+   "unit": "l",
+   "size": 1.0,
+   "price": 8500,
+   "photo": false
+  },
+  {
+   "code": "4780080131363",
+   "name": "Puremilky 2.5 foiz",
+   "brand": "PureMilky",
+   "category": "sut",
+   "unit": "l",
+   "size": 1.0,
+   "price": 12300,
+   "photo": true
+  },
+  {
+   "code": "9000101585797",
+   "name": "Persil parashok",
+   "brand": "Persil",
+   "category": "maishiy",
+   "unit": "kg",
+   "size": 1.5,
+   "price": 82400,
+   "photo": true
+  },
+  {
+   "code": "9000101582215",
+   "name": "Persil gil",
+   "brand": "Persil",
+   "category": "maishiy",
+   "unit": "l",
+   "size": 1.04,
+   "price": 42100,
+   "photo": true
+  },
+  {
+   "code": "8961003625978",
+   "name": "Tuc",
+   "brand": "LU",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12400,
+   "photo": false
+  },
+  {
+   "code": "4780030392097",
+   "name": "Krember крит",
+   "brand": "Krember",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 18300,
+   "photo": false
+  },
+  {
+   "code": "4780030390758",
+   "name": "Krember топлони",
+   "brand": "Krember",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 12400,
+   "photo": false
+  },
+  {
+   "code": "4690329016712",
+   "name": "Snek",
+   "brand": "Yashkino",
+   "category": "sneki",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 10400,
+   "photo": false
+  },
+  {
+   "code": "4014400936926",
+   "name": "Shirinlik",
+   "brand": "Mamba",
+   "category": "shirinlik",
+   "unit": "pc",
+   "size": 1.0,
+   "price": 15200,
+   "photo": false
+  },
+  {
+   "code": "4601780014735",
+   "name": "Makfa un",
+   "brand": "MAKFA",
+   "category": "non",
+   "unit": "kg",
+   "size": 1.0,
+   "price": 19800,
+   "photo": true
+  },
+  {
+   "code": "0720281270144",
+   "name": "Makaron rollton",
+   "brand": "Rollton",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.4,
+   "price": 8600,
+   "photo": true
+  },
+  {
+   "code": "4780036864840",
+   "name": "Makaron Tanho",
+   "brand": "Tanho",
+   "category": "non",
+   "unit": "kg",
+   "size": 0.3,
+   "price": 6200,
+   "photo": true
+  }
+ ]
+}

@@ -18,12 +18,13 @@ from .models import Price
 SESSION_CITY = "city"
 
 SORTS = {
+    "recommended": _("Recommended"),
     "cheap": _("Cheapest first"),
     "discount": _("Biggest discount"),
     "dear": _("Most expensive first"),
     "name": _("By name"),
 }
-DEFAULT_SORT = "cheap"
+DEFAULT_SORT = "recommended"
 
 
 def current_city(request):
@@ -85,6 +86,11 @@ def sort_cards(cards, sort):
             [c for c in cards if not c["price"]]
     if sort == "discount":
         return sorted(cards, key=lambda c: (-c["discount"], price_key(c)))
+    if sort == "recommended":
+        # Like a shop's front page: products with a photo and a price first,
+        # promotions before regular prices, then by name.
+        return sorted(cards, key=lambda c: (not c["product"].image, c["price"] is None,
+                                            -c["discount"], c["product"].name))
     if sort == "name":
         return sorted(cards, key=lambda c: (c["product"].name, c["product"].brand))
     return sorted(cards, key=price_key)

@@ -887,3 +887,9 @@ msgstr "Моя корзина"
 #, python-format
 msgid "“%(product)s” added to the basket “%(basket)s”."
 msgstr "«%(product)s» добавлен в корзину «%(basket)s»."
+
+msgid "Light or dark theme"
+msgstr "Светлая или тёмная тема"
+
+msgid "Recommended"
+msgstr "Рекомендуемые"

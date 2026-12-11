@@ -25,9 +25,19 @@ translation of the back office.
   known price is shown.
 - **Product photos:** every product can have a photo, shown in the product
   list and on its page and attached to generated price and promotion posts.
-  The demo products come with real photos from Wikimedia Commons under free
-  licences (`web/catalog/demo_photos/`, credits shown under each photo);
-  `python manage.py add_product_photos` adds them to an existing database.
+  Products without a good photo show a designed tile (category icon,
+  brand, size) instead of a poor snapshot.
+- **Demo catalogue:** 360 real branded products sold in Uzbekistan (Lactel,
+  PureMilky, Dobroe, Makfa, UzRice, Hydrolife, Coca-Cola, Roshen, Persil
+  and more) in 13 categories, from the Open Food Facts database
+  (`web/catalog/demo_catalog/catalog.json`, with real barcodes). 110 of
+  them have a hand-picked pack photo (CC BY-SA 3.0, credited on the page).
+  Their prices are generated demo data. `seed_demo --replace-catalog`
+  swaps the catalogue into an existing database.
+- **Two themes:** light in the colours of the flag of Uzbekistan, and a
+  dark "premium" theme in emerald, champagne gold and ivory; the 🌓 button
+  switches, otherwise the device setting decides. Text contrast meets WCAG
+  AA in both.
 - **Product page:** the current price in every store, with the cheapest one
   highlighted, the price per kg/litre, and a Chart.js price history over 30,
   90 or 365 days.
@@ -75,7 +85,7 @@ where the bot is an administrator.
    docker compose up --build
    ```
 3. Create an admin user, then load the demo data (5 cities, 14 stores,
-   24 products, 60 days of prices with promotions and a weekly basket):
+   360 products, 60 days of prices with promotions and a weekly basket):
    ```bash
    docker compose exec web python manage.py createsuperuser
    docker compose exec web python manage.py seed_demo

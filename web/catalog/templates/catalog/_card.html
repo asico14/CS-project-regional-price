@@ -2,7 +2,7 @@
 <article class="shop-card">
   <a class="shop-link" href="{% url 'catalog:product_detail' product.pk %}">
     <div class="shop-photo">
-      {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<span class="no-photo">🛒</span>{% endif %}
+      {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<div class="tile"><span class="tile-icon">{{ product.category.icon|default:"🛒" }}</span>{% if product.brand %}<span class="tile-brand">{{ product.brand }}</span>{% endif %}<span class="tile-size">{{ product.size_label }}</span></div>{% endif %}
       {% if promo %}
         <span class="sale">−{{ promo.discount_percent }}%</span>
         {% if promo.promo_until %}<span class="until">{% blocktranslate with day=promo.promo_until|date:"d.m" %}until {{ day }}{% endblocktranslate %}</span>{% endif %}

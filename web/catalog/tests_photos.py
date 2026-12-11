@@ -12,7 +12,7 @@ from core.testing import StaffTestCase
 from locations.models import City, Store
 from posts import generators
 
-from .management.commands.add_product_photos import add_photos
+from .management.commands.add_product_photos import add_photos, load_catalog
 from .models import Category, Price, Product
 
 
@@ -34,21 +34,29 @@ class SizeLabelTests(TestCase):
 class AddProductPhotosTests(TestCase):
     def setUp(self):
         category = Category.objects.create(name="Sut", slug="sut")
-        self.milk = Product.objects.create(name="Sut 3.2%", brand="Nestle", category=category)
-        self.other = Product.objects.create(name="Banan", category=category)
+        item = next(i for i in load_catalog()["products"] if i.get("photo"))
+        self.code = item["code"]
+        self.with_photo = Product.objects.create(
+            name=item["name"], brand=item["brand"], category=category, barcode=item["code"])
+        self.other = Product.objects.create(name="Banan", category=category, barcode="1")
 
     def test_photos_and_credits_are_added_once(self):
         self.assertEqual(add_photos(), 1)
-        self.milk.refresh_from_db()
-        self.assertTrue(self.milk.image.name.startswith("products/sut-3-2"))
-        self.assertIn("Wikimedia Commons", self.milk.image_credit)
-        self.assertIn("CC BY", self.milk.image_credit)
+        product = Product.objects.get(pk=self.with_photo.pk)
+        self.assertTrue(product.image.name.startswith(f"products/{self.code}"))
+        self.assertIn("Open Food Facts", product.image_credit)
+        self.assertIn("CC BY-SA", product.image_credit)
         self.assertFalse(Product.objects.get(pk=self.other.pk).image)
-        first = self.milk.image.name
         call_command("add_product_photos", stdout=io.StringIO())
-        self.milk.refresh_from_db()
-        self.assertEqual(self.milk.image.name, first)  # kept
+        self.assertEqual(Product.objects.get(pk=product.pk).image.name, product.image.name)
         self.assertEqual(add_photos(replace=True), 1)
+
+    def test_catalogue_is_big_branded_and_uzbek(self):
+        catalog = load_catalog()
+        self.assertGreaterEqual(len(catalog["products"]), 300)
+        self.assertTrue(all(item["brand"] for item in catalog["products"]))
+        for item in catalog["products"]:
+            self.assertIn(item["category"], catalog["categories"])
 
 
 class ProductPhotoPageTests(StaffTestCase):

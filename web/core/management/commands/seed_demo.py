@@ -1,6 +1,11 @@
 """Fill the database with demo data for the Fergana Valley.
 
     python manage.py seed_demo
+    python manage.py seed_demo --replace-catalog   # swap in the current catalogue
+
+The products are real branded products sold in Uzbekistan, from the Open
+Food Facts database (catalog/demo_catalog/catalog.json, photos under CC
+BY-SA). Their prices are generated: demo data, not real prices.
 
 The command is idempotent: running it again does not create duplicates.
 Price history is only generated when the database has no prices yet
@@ -16,7 +21,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from baskets.models import Basket, BasketItem
-from catalog.management.commands.add_product_photos import add_photos
+from catalog.management.commands.add_product_photos import add_photos, load_catalog
 from catalog.models import Category, Price, Product
 from locations.models import City, District, Store
 
@@ -47,55 +52,6 @@ STORES = [
     ("Marg'ilon dehqon bozori", "margilon", "Toshloq yo'li", "Toshloq yo'li 11"),
 ]
 
-# slug: name
-CATEGORIES = {
-    "sut": "Sut mahsulotlari",
-    "non": "Non va un mahsulotlari",
-    "gosht": "Go'sht",
-    "sabzavot": "Sabzavot va mevalar",
-    "yog": "Yog' va shakar",
-    "ichimlik": "Ichimliklar",
-    "maishiy": "Maishiy kimyo",
-}
-
-# (name, brand, category slug, unit, unit size, base price in so'm)
-# Demo basket: (product name, brand) -> quantity.
-DEMO_BASKET = {
-    ("Non (patir)", ""): 7,
-    ("Sut 2.5%", "Musaffo"): 3,
-    ("Shakar", ""): 1,
-    ("Kartoshka", ""): 2,
-    ("Piyoz", ""): 1,
-}
-
-PRODUCTS = [
-    ("Sut 3.2%", "Nestle", "sut", "l", "0.9", 13500),
-    ("Sut 2.5%", "Musaffo", "sut", "l", "1", 11000),
-    ("Qatiq", "Musaffo", "sut", "l", "0.5", 7000),
-    ("Tuxum", "", "sut", "pc", "10", 16000),
-    ("Smetana 20%", "Lactel", "sut", "kg", "0.4", 15000),
-    ("Non (patir)", "", "non", "pc", "1", 4000),
-    ("Un oliy nav", "Kamolon", "non", "kg", "2", 18000),
-    ("Guruch lazer", "", "non", "kg", "1", 22000),
-    ("Makaron", "Makfa", "non", "kg", "0.45", 9500),
-    ("Mol go'shti", "", "gosht", "kg", "1", 105000),
-    ("Qo'y go'shti", "", "gosht", "kg", "1", 115000),
-    ("Tovuq go'shti", "", "gosht", "kg", "1", 38000),
-    ("Kartoshka", "", "sabzavot", "kg", "1", 5000),
-    ("Piyoz", "", "sabzavot", "kg", "1", 4000),
-    ("Sabzi", "", "sabzavot", "kg", "1", 4500),
-    ("Pomidor", "", "sabzavot", "kg", "1", 12000),
-    ("Olma", "", "sabzavot", "kg", "1", 14000),
-    ("Paxta yog'i", "Oltin", "yog", "l", "1", 24000),
-    ("Shakar", "", "yog", "kg", "1", 13000),
-    ("Choy ko'k", "Shoh", "ichimlik", "kg", "0.1", 9000),
-    ("Coca-Cola", "Coca-Cola", "ichimlik", "l", "1.5", 12000),
-    ("Suv", "Hydrolife", "ichimlik", "l", "1.5", 3500),
-    ("Kir yuvish kukuni", "Ariel", "maishiy", "kg", "3", 89000),
-    ("Idish yuvish vositasi", "Fairy", "maishiy", "l", "0.45", 16000),
-]
-
-
 class Command(BaseCommand):
     help = "Create demo cities, stores, products, price history and promotions."
 
@@ -107,6 +63,12 @@ class Command(BaseCommand):
             "--seed", type=int, default=42, help="Random seed, for repeatable data."
         )
         parser.add_argument(
+            "--replace-catalog",
+            action="store_true",
+            help="Delete products, prices and basket items that are not in the "
+                 "current demo catalogue, then load it (stores are kept).",
+        )
+        parser.add_argument(
             "--reset-prices",
             action="store_true",
             help="Delete all prices before generating the history.",
@@ -116,7 +78,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         rng = random.Random(options["seed"])
         cities = self.seed_locations()
-        products = self.seed_catalog()
+        catalog = load_catalog()
+        if options["replace_catalog"]:
+            self.clear_old_catalog(catalog)
+        products = self.seed_catalog(catalog)
         if options["reset_prices"]:
             Price.objects.all().delete()
         if Price.objects.exists():
@@ -124,7 +89,7 @@ class Command(BaseCommand):
         else:
             history, promos = self.seed_prices(products, options["days"], rng)
             self.stdout.write(f"Prices: {history} history rows, {promos} promotions.")
-        self.seed_basket()
+        self.seed_basket(catalog)
         photos = add_photos()
         self.stdout.write(f"Product photos: {photos} added.")
         self.stdout.write(
@@ -152,21 +117,41 @@ class Command(BaseCommand):
             )
         return cities
 
-    def seed_catalog(self):
-        categories = {
-            slug: Category.objects.get_or_create(slug=slug, defaults={"name": name})[0]
-            for slug, name in CATEGORIES.items()
-        }
+    def clear_old_catalog(self, catalog):
+        codes = [item["code"] for item in catalog["products"]]
+        BasketItem.objects.all().delete()
+        Price.objects.all().delete()
+        Product.objects.exclude(barcode__in=codes).delete()
+        Category.objects.exclude(slug__in=catalog["categories"]).filter(products=None).delete()
+        self.stdout.write("Old demo catalogue, prices and basket items removed.")
+
+    def seed_catalog(self, catalog):
+        categories = {}
+        for slug, (name, icon) in catalog["categories"].items():
+            category, _ = Category.objects.get_or_create(slug=slug, defaults={"name": name})
+            if category.icon != icon:
+                category.icon = icon
+                category.save(update_fields=["icon"])
+            categories[slug] = category
         products = {}
-        for name, brand, category, unit, size, base_price in PRODUCTS:
-            product, _ = Product.objects.get_or_create(
-                name=name,
-                brand=brand,
-                unit=unit,
-                unit_size=Decimal(size),
-                defaults={"category": categories[category]},
-            )
-            products[product] = base_price
+        for item in catalog["products"]:
+            product = Product.objects.filter(barcode=item["code"]).first()
+            if product is not None:
+                # Keep demo products in step with the catalogue file.
+                product.name, product.brand = item["name"], item["brand"]
+                product.unit, product.unit_size = item["unit"], Decimal(str(item["size"]))
+                product.category = categories[item["category"]]
+                product.save()
+            else:
+                product, _ = Product.objects.get_or_create(
+                    name=item["name"],
+                    brand=item["brand"],
+                    unit=item["unit"],
+                    unit_size=Decimal(str(item["size"])),
+                    defaults={"category": categories[item["category"]],
+                              "barcode": item["code"]},
+                )
+            products[product] = item["price"]
         return products
 
     def seed_prices(self, products, days, rng):
@@ -215,17 +200,17 @@ class Command(BaseCommand):
         Price.objects.bulk_create(promos)
         return len(rows), len(promos)
 
-    def seed_basket(self):
+    def seed_basket(self, catalog):
         """A weekly shopping basket, so the comparison page has data."""
-        basket, created = Basket.objects.get_or_create(
+        basket, _ = Basket.objects.get_or_create(
             name="Haftalik savat",
             defaults={"description": "Bir haftalik asosiy mahsulotlar"},
         )
-        if created:
-            for (name, brand), quantity in DEMO_BASKET.items():
-                product = Product.objects.get(name=name, brand=brand)
-                BasketItem.objects.create(basket=basket, product=product, quantity=quantity)
-
+        if not basket.items.exists():
+            for code, quantity in catalog["basket"]:
+                product = Product.objects.filter(barcode=code).first()
+                if product is not None:
+                    BasketItem.objects.create(basket=basket, product=product, quantity=quantity)
 
 def _round(price):
     """Shops price in whole hundreds of so'm."""

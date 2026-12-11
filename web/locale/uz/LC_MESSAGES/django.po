@@ -879,3 +879,9 @@ msgstr "Mening savatim"
 #, python-format
 msgid "“%(product)s” added to the basket “%(basket)s”."
 msgstr "“%(product)s” “%(basket)s” savatiga qo'shildi."
+
+msgid "Light or dark theme"
+msgstr "Yorug' yoki qorong'i mavzu"
+
+msgid "Recommended"
+msgstr "Tavsiya etilgan"

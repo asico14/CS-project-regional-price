@@ -12,6 +12,8 @@ class Category(models.Model):
 
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=100, unique=True)
+    # Shown on the tile of a product that has no photo, e.g. "🥛".
+    icon = models.CharField(max_length=8, blank=True, default="🛒")
 
     class Meta:
         ordering = ["name"]

@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Regional Price & Deals{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  <script>
+    // Light or dark theme: the visitor's choice, else the device setting.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   {% block head %}{% endblock %}
 </head>
 <body>
@@ -49,6 +58,7 @@
         </select>
         <noscript><button class="btn" type="submit">OK</button></noscript>
       </form>
+      <button class="theme-toggle" type="button" id="theme-toggle" title="{% translate 'Light or dark theme' %}" aria-label="{% translate 'Light or dark theme' %}">🌓</button>
       {% if user.is_authenticated %}
         <span>{{ user.get_username }}</span>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% translate "Log out" %}</button></form>
@@ -63,6 +73,15 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("themechange"));
+    });
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

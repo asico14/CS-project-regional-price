@@ -9,7 +9,7 @@
 </nav>
 <div class="product-top">
   <figure class="product-gallery">
-    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<span class="no-photo">🛒</span>{% endif %}
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="tile"><span class="tile-icon">{{ product.category.icon|default:"🛒" }}</span>{% if product.brand %}<span class="tile-brand">{{ product.brand }}</span>{% endif %}<span class="tile-size">{{ product.size_label }}</span></div>{% endif %}
     {% if cheapest.is_promotion %}<span class="sale">−{{ cheapest.discount_percent }}%</span>{% endif %}
     {% if product.image_credit %}<figcaption class="muted">{% translate "Photo" %}: {{ product.image_credit }}</figcaption>{% endif %}
   </figure>
@@ -130,17 +130,35 @@
 <script>
   (function () {
     const history = JSON.parse(document.getElementById("history-data").textContent);
-    const palette = ["#1f6feb", "#d1495b", "#2a9d8f", "#e9a23b", "#7b4fd6", "#3a7d44",
-                     "#c2185b", "#00838f", "#8d6e63", "#5c6bc0", "#ef6c00", "#455a64"];
-    const datasets = history.datasets.map(function (set, i) {
-      const color = palette[i % palette.length];
-      return {
-        label: set.label, data: set.data, borderColor: color, backgroundColor: color,
-        stepped: true, pointRadius: 0, borderWidth: 2, spanGaps: false,
-      };
-    });
+    // Line colours that read well on the light and on the dark theme.
+    const palettes = {
+      light: ["#0b7590", "#1d8a3e", "#c8102e", "#b45309", "#6b46c1", "#0f766e",
+              "#be185d", "#4d7c0f", "#1d4ed8", "#9a3412", "#475569", "#a16207"],
+      dark: ["#d9b872", "#a9d4a6", "#8fb8de", "#e6a5a0", "#c8b6e2", "#7fcfc4",
+             "#f0d9a0", "#b5c99a", "#e3b38a", "#9fb3c8", "#d4a5c4", "#c9c3a6"],
+    };
+    function theme() {
+      return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+    function datasetsFor(name) {
+      const palette = palettes[name];
+      return history.datasets.map(function (set, i) {
+        const color = palette[i % palette.length];
+        return {
+          label: set.label, data: set.data, borderColor: color, backgroundColor: color,
+          stepped: true, pointRadius: 0, borderWidth: 2, spanGaps: false,
+        };
+      });
+    }
+    const datasets = datasetsFor(theme());
     const format = new Intl.NumberFormat("ru-RU");
-    new Chart(document.getElementById("history-chart"), {
+    function applyThemeColors() {
+      const css = getComputedStyle(document.documentElement);
+      Chart.defaults.color = css.getPropertyValue("--muted").trim();
+      Chart.defaults.borderColor = css.getPropertyValue("--border").trim();
+    }
+    applyThemeColors();
+    const chart = new Chart(document.getElementById("history-chart"), {
       type: "line",
       data: { labels: history.labels, datasets: datasets },
       options: {
@@ -162,6 +180,16 @@
           },
         },
       },
+    });
+    document.addEventListener("themechange", function () {
+      applyThemeColors();
+      chart.data.datasets = datasetsFor(theme());
+      ["x", "y"].forEach(function (axis) {
+        chart.options.scales[axis].grid = { color: Chart.defaults.borderColor };
+        chart.options.scales[axis].ticks.color = Chart.defaults.color;
+      });
+      chart.options.plugins.legend.labels = { color: Chart.defaults.color };
+      chart.update();
     });
   })();
 </script>
