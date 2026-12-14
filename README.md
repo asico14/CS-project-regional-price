@@ -10,6 +10,7 @@ A **worker** with a Telegram bot publishes the posts on time and controls commen
 | Services | `web` (Django + admin), `worker` (Telegram publisher) |
 | UI language | Uzbek (Latin), ready for Russian |
 | Tests | `python manage.py test` (61 tests) |
+| Telegram | channel [@RegionalPrice](https://t.me/RegionalPrice), bot [@narxlarimbot](https://t.me/narxlarimbot), linked discussion group `-1005928683220` |
 
 ---
 
@@ -17,7 +18,7 @@ A **worker** with a Telegram bot publishes the posts on time and controls commen
 
 ```bash
 git clone <this repo> && cd regional-price
-cp .env.example .env          # then fill in the Telegram values (section 2)
+cp .env.example .env          # then paste the bot token into TELEGRAM_BOT_TOKEN (channel and group ids are prefilled)
 docker compose up --build
 ```
 
