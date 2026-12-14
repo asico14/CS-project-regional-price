@@ -4,6 +4,7 @@ Django settings for the Regional Price & Deals platform.
 All secrets come from environment variables (see .env.example).
 """
 import os
+import sys
 from pathlib import Path
 
 from django.utils.translation import gettext_lazy as _
@@ -138,10 +139,12 @@ WORKER_POLL_INTERVAL = int(os.environ.get("WORKER_POLL_INTERVAL", "15"))
 # Products whose price moved more than this many percent vs. last week are shown on the dashboard.
 PRICE_ALERT_THRESHOLD_PERCENT = int(os.environ.get("PRICE_ALERT_THRESHOLD_PERCENT", "10"))
 
+LOG_LEVEL = "CRITICAL" if "test" in sys.argv else os.environ.get("LOG_LEVEL", "INFO")
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {"simple": {"format": "%(asctime)s %(levelname)s %(name)s: %(message)s"}},
     "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "simple"}},
-    "root": {"handlers": ["console"], "level": "INFO"},
+    "root": {"handlers": ["console"], "level": LOG_LEVEL},
+    "loggers": {"django.request": {"level": "CRITICAL" if LOG_LEVEL == "CRITICAL" else "ERROR"}},
 }

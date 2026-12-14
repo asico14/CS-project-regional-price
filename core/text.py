@@ -2,6 +2,8 @@
 import re
 
 _NOT_HASHTAG_CHARS = re.compile(r"[^\w]+", re.UNICODE)
+# Uzbek Latin uses several apostrophe-like characters (o', oʻ, o‘, o’, g`...): all are dropped.
+_APOSTROPHES = re.compile(r"['`ʻʼ‘’]")
 
 
 def normalize_hashtag(raw: str) -> str:
@@ -13,7 +15,7 @@ def normalize_hashtag(raw: str) -> str:
     Returns "" if nothing usable is left.
     """
     text = (raw or "").strip().lower().lstrip("#")
-    text = text.replace("'", "").replace("ʻ", "").replace("ʼ", "").replace("`", "").replace("’", "")
+    text = _APOSTROPHES.sub("", text)
     text = _NOT_HASHTAG_CHARS.sub("_", text).strip("_")
     return f"#{text}" if text else ""
 
