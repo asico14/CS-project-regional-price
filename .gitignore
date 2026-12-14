@@ -1,0 +1,14 @@
+# Secrets: only .env.example is committed
+.env
+# Local data
+db.sqlite3
+/data/
+/media/
+/staticfiles/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+htmlcov/
