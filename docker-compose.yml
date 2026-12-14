@@ -1,0 +1,40 @@
+# docker compose up --build   -> http://localhost:8000
+#
+# web    : Django (custom pages + admin), runs migrations on start
+# worker : Telegram publisher (scheduled posts, comments on/off)
+# Both use the same image and share the SQLite database + uploaded media via the `app_data` volume.
+
+x-app: &app
+  build: .
+  image: regional-price:latest
+  env_file:
+    - path: .env
+      required: false   # a fresh clone still starts (worker waits for a bot token)
+  environment:
+    DATA_DIR: /data
+  volumes:
+    - app_data:/data
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *app
+    command: /app/docker/entrypoint-web.sh
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/login/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  worker:
+    <<: *app
+    command: python manage.py run_worker
+    depends_on:
+      web:
+        condition: service_healthy   # migrations are done before the worker touches the database
+
+volumes:
+  app_data:

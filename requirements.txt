@@ -3,3 +3,5 @@ aiogram==3.34.0
 Pillow==13.0.0
 matplotlib==3.11.2
 python-dotenv==1.2.4
+gunicorn==27.0.1
+whitenoise==6.12.0

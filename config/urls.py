@@ -1,7 +1,7 @@
 from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -12,5 +12,8 @@ urlpatterns = [
     path("posts/", include("posts.urls")),
 ]
 
-# Uploaded photos. Served by Django: fine for one operator on a small server.
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Uploaded photos and generated charts. Served by Django itself (also with DEBUG=0):
+# good enough for one operator; a bigger setup would put nginx in front.
+urlpatterns += [
+    re_path(r"^%s(?P<path>.*)$" % settings.MEDIA_URL.lstrip("/"), serve, {"document_root": settings.MEDIA_ROOT}),
+]
