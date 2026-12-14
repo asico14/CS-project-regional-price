@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Kirish" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <h1 class="h3 mb-4 text-center">🛒 Farg'ona narxlari</h1>
+    <div class="card shadow-sm"><div class="card-body">
+      <form method="post">{% csrf_token %}
+        {% if form.errors %}<div class="alert alert-danger">{% trans "Login yoki parol noto'g'ri." %}</div>{% endif %}
+        <div class="mb-3"><label class="form-label" for="id_username">{% trans "Login" %}</label>
+          <input class="form-control" id="id_username" name="username" autofocus required></div>
+        <div class="mb-3"><label class="form-label" for="id_password">{% trans "Parol" %}</label>
+          <input class="form-control" id="id_password" name="password" type="password" required></div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-100">{% trans "Kirish" %}</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

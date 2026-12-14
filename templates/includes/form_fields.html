@@ -1,0 +1,15 @@
+{% comment %}Renders a form with Bootstrap classes. Usage: {% include "includes/form_fields.html" with form=form %}{% endcomment %}
+{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+  <div class="mb-3 {% if field.field.widget.input_type == 'checkbox' %}form-check{% endif %}">
+    {% if field.field.widget.input_type == 'checkbox' %}
+      {{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {% else %}
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      {{ field }}
+    {% endif %}
+    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+    {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+  </div>
+{% endfor %}

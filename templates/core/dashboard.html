@@ -1,0 +1,62 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% trans "Bosh sahifa" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">{% trans "Bosh sahifa" %}</h1>
+  <div>
+    <a class="btn btn-success" href="{% url 'catalog:price_entry' %}">⚡ {% trans "Narx kiritish" %}</a>
+    <a class="btn btn-primary" href="{% url 'posts:create' %}">+ {% trans "Yangi post" %}</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body">
+    <div class="text-muted">{% trans "Mahsulotlar" %}</div><div class="display-6">{{ product_count }}</div></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body">
+    <div class="text-muted">{% trans "Faol do'konlar" %}</div><div class="display-6">{{ store_count }}</div></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body">
+    <div class="text-muted">{% blocktrans with date=week_start|date:"d.m" %}Shu hafta kiritilgan narxlar ({{ date }} dan){% endblocktrans %}</div>
+    <div class="display-6">{{ prices_this_week }}</div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h5">🗓 {% trans "Rejalashtirilgan postlar" %}</h2>
+    <table class="table table-sm">
+      <tbody>
+      {% for post in upcoming_posts %}
+        <tr><td>{{ post.scheduled_at|date:"d.m.Y H:i" }}</td><td><a href="{{ post.get_absolute_url }}">{{ post }}</a></td>
+          <td>{% if post.comments_enabled %}💬{% else %}🔇{% endif %}</td></tr>
+      {% empty %}<tr><td class="text-muted">{% trans "Rejalashtirilgan post yo'q." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+
+    <h2 class="h5 mt-4">⚠️ {% trans "Xato bilan tugagan postlar" %}</h2>
+    <table class="table table-sm">
+      <tbody>
+      {% for post in failed_posts %}
+        <tr class="table-danger"><td><a href="{{ post.get_absolute_url }}">{{ post }}</a></td><td class="small">{{ post.error_message|truncatechars:80 }}</td></tr>
+      {% empty %}<tr><td class="text-muted">{% trans "Xatolar yo'q." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col-lg-6">
+    <h2 class="h5">📈 {% blocktrans %}Narxi bir haftada {{ alert_threshold }}% dan ko'p o'zgargan mahsulotlar{% endblocktrans %}</h2>
+    <table class="table table-sm">
+      <thead><tr><th>{% trans "Mahsulot" %}</th><th>{% trans "Do'kon" %}</th><th class="text-end">{% trans "Avval" %}</th><th class="text-end">{% trans "Hozir" %}</th><th class="text-end">%</th></tr></thead>
+      <tbody>
+      {% for alert in price_alerts %}
+        <tr>
+          <td><a href="{{ alert.product.get_absolute_url }}">{{ alert.product }}</a></td>
+          <td>{{ alert.store }}</td>
+          <td class="text-end">{{ alert.change.old_price|som }}</td>
+          <td class="text-end">{{ alert.change.new_price|som }}</td>
+          <td class="text-end fw-bold {% if alert.change.percent > 0 %}text-danger{% else %}text-success{% endif %}">{% if alert.change.percent > 0 %}+{% endif %}{{ alert.change.percent }}%</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="text-muted">{% trans "Katta o'zgarishlar yo'q." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
