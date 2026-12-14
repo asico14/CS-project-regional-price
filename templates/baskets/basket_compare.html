@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{{ basket.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+  <div><h1 class="h3 mb-0">🧺 {{ basket.name }}</h1>
+    <div class="text-muted small">{% for item in items %}{{ item }}{% if not forloop.last %} · {% endif %}{% endfor %}</div></div>
+  <div class="d-flex gap-2">
+    <form method="get" class="d-flex">{{ city_form.city }}</form>
+    <form method="post" action="{% url 'posts:generate_basket' %}">{% csrf_token %}
+      <input type="hidden" name="basket" value="{{ basket.pk }}"><input type="hidden" name="city" value="{{ city.pk|default:'' }}">
+      <button class="btn btn-outline-primary text-nowrap">✨ {% trans "Solishtirish posti" %}</button></form>
+    <a class="btn btn-outline-secondary" href="{% url 'baskets:edit' basket.pk %}">{% trans "Tahrirlash" %}</a>
+  </div>
+</div>
+<p class="small text-muted">{% trans "Har bir do'konda eng oxirgi narxlar olinadi. Narxi yo'q mahsulotlar 0 deb hisoblanmaydi — bunday do'konlar to'liq savatli do'konlardan keyin ko'rsatiladi." %}</p>
+<table class="table">
+  <thead><tr><th>#</th><th>{% trans "Do'kon" %}</th><th class="text-end">{% trans "Savat narxi" %}</th><th>{% trans "Tafsilot" %}</th></tr></thead>
+  <tbody>
+  {% for r in results %}
+    <tr class="{% if forloop.first and r.is_complete %}cheapest{% endif %}">
+      <td class="fw-bold">{{ r.rank }}{% if forloop.first and r.is_complete %} 🏆{% endif %}</td>
+      <td>{{ r.store }}</td>
+      <td class="text-end fw-bold">{% if r.is_complete %}{{ r.total|som }} so'm{% else %}<span class="missing">{% blocktrans count n=r.missing|length %}{{ n }} ta mahsulot yo'q{% plural %}{{ n }} ta mahsulot yo'q{% endblocktrans %}</span>
+        <div class="small text-muted fw-normal">{% trans "mavjudlari" %}: {{ r.total|som }} so'm</div>{% endif %}</td>
+      <td><details><summary class="small">{% trans "ko'rish" %}</summary>
+        <table class="table table-sm small mb-0">{% for line in r.lines %}
+          <tr><td>{{ line.product_name }} × {{ line.quantity|floatformat:"-2" }}</td>
+            <td class="text-end">{% if line.is_missing %}<span class="missing">{% trans "yo'q" %}</span>{% else %}{{ line.unit_price|som }} → {{ line.cost|som }}{% if line.is_promotion %} 🔥{% endif %}{% endif %}</td></tr>
+        {% endfor %}</table></details></td>
+    </tr>
+  {% empty %}<tr><td colspan="4" class="text-muted">{% trans "Bu shaharda faol do'konlar yo'q." %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+{% block scripts %}<script>document.querySelector("[name=city]").addEventListener("change", e => e.target.form.submit());</script>{% endblock %}

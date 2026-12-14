@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if basket.pk %}{{ basket.name }}{% else %}{% trans "Yangi savat" %}{% endif %}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{% if basket.pk %}{% trans "Savatni tahrirlash" %}{% else %}{% trans "Yangi savat" %}{% endif %}</h1>
+<form method="post" class="card card-body" style="max-width: 760px">{% csrf_token %}
+  {% include "includes/form_fields.html" with form=form %}
+  <h2 class="h6">{% trans "Mahsulotlar" %}</h2>
+  {{ formset.management_form }}
+  {% if formset.non_form_errors %}<div class="alert alert-danger">{{ formset.non_form_errors }}</div>{% endif %}
+  <table class="table table-sm">
+    <thead><tr><th>{% trans "Mahsulot" %}</th><th style="width:140px">{% trans "Miqdori" %}</th><th>{% trans "O'chirish" %}</th></tr></thead>
+    <tbody>{% for f in formset %}
+      <tr>{% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+        <td>{{ f.product }}{{ f.product.errors }}{{ f.non_field_errors }}</td>
+        <td>{{ f.quantity }}{{ f.quantity.errors }}</td>
+        <td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <p class="form-text">{% trans "Ko'proq qator kerak bo'lsa, saqlang va qayta tahrirlang — har safar 3 ta bo'sh qator qo'shiladi." %}</p>
+  <div><button class="btn btn-primary">{% trans "Saqlash" %}</button></div>
+</form>
+{% endblock %}

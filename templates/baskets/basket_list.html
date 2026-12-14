@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Savatlar" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">{% trans "Savatlar" %}</h1>
+  <a class="btn btn-primary" href="{% url 'baskets:create' %}">+ {% trans "Yangi savat" %}</a>
+</div>
+<div class="row g-3">
+{% for basket in object_list %}
+  <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5"><a href="{% url 'baskets:compare' basket.pk %}">{{ basket.name }}</a></h2>
+    {% if basket.description %}<p class="text-muted small">{{ basket.description }}</p>{% endif %}
+    <ul class="small mb-2">{% for item in basket.items.all %}<li>{{ item }}</li>{% endfor %}</ul>
+    <a class="btn btn-sm btn-success" href="{% url 'baskets:compare' basket.pk %}">{% trans "Solishtirish" %}</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'baskets:edit' basket.pk %}">{% trans "Tahrirlash" %}</a>
+  </div></div></div>
+{% empty %}<p class="text-muted">{% trans "Savatlar yo'q." %}</p>{% endfor %}
+</div>
+{% endblock %}
