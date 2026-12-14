@@ -9,7 +9,7 @@
   <div>
     <a class="btn btn-success" href="{% url 'catalog:price_entry' %}?product={{ product.pk }}">+ {% trans "Narx kiritish" %}</a>
     <form class="d-inline" method="post" action="{% url 'posts:generate_price' %}">{% csrf_token %}
-      <input type="hidden" name="product" value="{{ product.pk }}"><button class="btn btn-outline-primary">✨ {% trans "Narx posti yaratish" %}</button></form>
+      <input type="hidden" name="product" value="{{ product.pk }}"><input type="hidden" name="with_chart" value="on"><button class="btn btn-outline-primary">✨ {% trans "Narx posti yaratish" %}</button></form>
     <a class="btn btn-outline-secondary" href="{% url 'catalog:product_edit' product.pk %}">{% trans "Tahrirlash" %}</a>
   </div>
 </div>

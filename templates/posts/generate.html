@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Post generatorlari" %}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">✨ {% trans "Post generatorlari" %}</h1>
+<p class="text-muted">{% trans "Generator ma'lumotlardan qoralama yaratadi. Keyin matnni tahrirlab, rejalashtirasiz. Sharh, maslahat va yangilik postlarini qo'lda yozing:" %}
+  <a href="{% url 'posts:create' %}">{% trans "yangi post" %}</a>.</p>
+<div class="row g-4">
+  <div class="col-md-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">🔥 {% trans "Aksiyalar posti" %}</h2>
+    <form method="post" action="{% url 'posts:generate_promotion' %}">{% csrf_token %}{% include "includes/form_fields.html" with form=promotion_form %}
+      <button class="btn btn-primary">{% trans "Yaratish" %}</button></form></div></div></div>
+  <div class="col-md-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">💰 {% trans "Mahsulot narxlari posti" %}</h2>
+    <form method="post" action="{% url 'posts:generate_price' %}">{% csrf_token %}{% include "includes/form_fields.html" with form=price_form %}
+      <button class="btn btn-primary">{% trans "Yaratish" %}</button></form></div></div></div>
+  <div class="col-md-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">🧺 {% trans "Savat solishtirish posti" %}</h2>
+    <form method="post" action="{% url 'posts:generate_basket' %}">{% csrf_token %}{% include "includes/form_fields.html" with form=basket_form %}
+      <button class="btn btn-primary">{% trans "Yaratish" %}</button></form></div></div></div>
+  <div class="col-md-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">🎉 {% trans "Yangi do'kon posti" %}</h2>
+    <form method="post" action="{% url 'posts:generate_new_store' %}">{% csrf_token %}{% include "includes/form_fields.html" with form=new_store_form %}
+      <button class="btn btn-primary">{% trans "Yaratish" %}</button></form></div></div></div>
+</div>
+{% endblock %}

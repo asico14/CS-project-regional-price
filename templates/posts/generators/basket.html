@@ -1,0 +1,19 @@
+{% load i18n ui %}
+<b>🧺 {% if city %}{% blocktrans with basket=basket.name city=city.name %}{{ city }}da "{{ basket }}" qayerda arzon?{% endblocktrans %}{% else %}{% blocktrans with basket=basket.name %}"{{ basket }}" qayerda arzon?{% endblocktrans %}{% endif %}</b>
+
+{% trans "Savatda:" %} {% for item in items %}{{ item.quantity|floatformat:"-2" }} {{ item.product.get_unit_display }} {{ item.product_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+
+{% for r in complete %}
+{% if forloop.first %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}.{% endif %} {{ r.store.name }} ({{ r.store.city.name }}) — <b>{{ r.total|som }} so'm</b>
+{% empty %}
+{% trans "Hech bir do'konda savatdagi barcha mahsulotlar topilmadi." %}
+{% endfor %}
+{% if savings %}
+💡 {% trans "Eng arzon va eng qimmat do'kon farqi:" %} <b>{{ savings|som }} so'm</b>
+{% endif %}
+{% if incomplete %}
+
+<i>{% trans "Ba'zi mahsulotlar topilmagan do'konlar:" %} {% for r in incomplete %}{{ r.store.name }} ({% for line in r.missing %}{{ line.product_name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% if not forloop.last %}; {% endif %}{% endfor %}</i>
+{% endif %}
+
+{% blocktrans with date=today|date:"d.m.Y" %}Narxlar {{ date }} holatiga ko'ra.{% endblocktrans %}

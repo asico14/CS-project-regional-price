@@ -1,0 +1,9 @@
+{% load i18n ui %}
+<b>🔥 {% if store %}{% blocktrans with name=store.name %}{{ name }} do'konida aksiyalar!{% endblocktrans %}{% elif city %}{% blocktrans with name=city.name %}{{ name }}da aksiyalar!{% endblocktrans %}{% else %}{% trans "Farg'ona vodiysi bo'ylab aksiyalar!" %}{% endif %}</b>
+
+{% for p in promotions %}
+▪️ <b>{{ p.product_name }}</b> — {{ p.price|som }} so'm <s>{{ p.old_price|som }}</s> (-{{ p.discount_percent }}%)
+{% if not store %}📍 {{ p.store.name }}, {{ p.store.city.name }}{% endif %}{% if p.promo_end %} · {% blocktrans with date=p.promo_end|date:"d.m" %}{{ date }} gacha{% endblocktrans %}{% endif %}
+
+{% endfor %}
+{% trans "Ulgurib qoling! 🛒" %}

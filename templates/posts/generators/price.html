@@ -1,0 +1,9 @@
+{% load i18n ui %}
+<b>💰 {% blocktrans with name=product_name %}{{ name }} — qayerda arzon?{% endblocktrans %}</b>
+{% if city %}{% blocktrans with name=city.name %}{{ name }} do'konlarida{% endblocktrans %}, {% endif %}{% blocktrans with unit=product.get_unit_display %}1 {{ unit }} narxi:{% endblocktrans %}
+
+{% for p in prices %}
+{% if forloop.first %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}▫️{% endif %} {{ p.store.name }} ({{ p.store.city.name }}) — <b>{{ p.price|som }} so'm</b>{% if p.is_promotion %} 🔥{% endif %}
+{% endfor %}
+
+{% blocktrans with date=today|date:"d.m.Y" %}Narxlar {{ date }} holatiga ko'ra.{% endblocktrans %}
