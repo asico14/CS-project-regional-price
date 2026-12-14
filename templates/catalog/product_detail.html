@@ -56,7 +56,12 @@
   if (canvas && window.Chart) {
     new Chart(canvas, {
       type: "line",
-      data: {labels: data.labels, datasets: data.datasets.map(d => ({...d, spanGaps: true, tension: 0.2}))},
+      // 10 distinct colours: Chart.js repeats its default 7 when there are more stores.
+      data: {labels: data.labels, datasets: data.datasets.map((d, i) => {
+        const palette = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"];
+        const color = palette[i % palette.length];
+        return {...d, spanGaps: true, tension: 0.2, borderColor: color, backgroundColor: color};
+      })},
       options: {plugins: {legend: {position: "bottom"}},
                 scales: {y: {ticks: {callback: v => v.toLocaleString("ru-RU") + " so'm"}}}}
     });
