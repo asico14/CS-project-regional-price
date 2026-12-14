@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% trans "Narxlar varag'i" %} — {{ store }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">{% trans "Narxlar varag'i" %}: {{ store }}</h1>
+  <form method="get" action="{% url 'catalog:price_sheet_pick' %}" class="d-flex gap-2">
+    <select class="form-select form-select-sm" name="store" onchange="this.form.submit()">
+      {% for s in stores %}<option value="{{ s.pk }}" {% if s.pk == store.pk %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+<p class="text-muted">{% trans "Faqat o'zgargan narxlarni yozing — bo'sh qatorlar saqlanmaydi. Tab tugmasi bilan keyingi qatorga o'ting." %}</p>
+<form method="post" class="price-sheet">{% csrf_token %}
+  <table class="table table-sm table-striped">
+    <thead><tr><th>{% trans "Kategoriya" %}</th><th>{% trans "Mahsulot" %}</th><th class="text-end">{% trans "Hozirgi narx" %}</th><th>{% trans "Yangi narx" %}</th></tr></thead>
+    <tbody>{% for row in rows %}
+      <tr>
+        <td class="small text-muted">{{ row.product.category }}</td>
+        <td>{{ row.product }} <span class="text-muted small">/ {{ row.product.get_unit_display }}</span></td>
+        <td class="text-end">{% if row.current %}{{ row.current.price|som }} <span class="small text-muted">({{ row.current.recorded_at|date:"d.m" }})</span>{% else %}<span class="missing">—</span>{% endif %}</td>
+        <td><input class="form-control form-control-sm" type="number" min="1" step="1" inputmode="numeric" name="price_{{ row.product.pk }}" value="{{ row.posted }}"></td>
+      </tr>
+    {% endfor %}</tbody>
+  </table>
+  <button class="btn btn-success btn-lg">{% trans "O'zgarganlarni saqlash" %}</button>
+</form>
+{% endblock %}

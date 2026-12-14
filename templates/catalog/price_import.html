@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Narxlarni CSV dan import qilish" %}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{% trans "Narxlarni CSV dan import qilish" %}</h1>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <form method="post" enctype="multipart/form-data" class="card card-body">{% csrf_token %}
+      {% include "includes/form_fields.html" with form=form %}
+      <div><button class="btn btn-primary">{% trans "Tekshirish va import qilish" %}</button>
+        <a class="btn btn-link" href="?template=1">{% trans "Namuna CSV yuklab olish" %}</a></div>
+    </form>
+    {% if result and result.errors %}
+      <div class="alert alert-danger mt-3">
+        <strong>{% trans "Hech narsa saqlanmadi. Xatolarni tuzatib, faylni qayta yuklang:" %}</strong>
+        <ul class="mb-0">{% for e in result.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+    <p class="small text-muted mt-3">{% trans "Aksiya: old_price to'ldirilsa, qator aksiya sifatida saqlanadi (old_price > price bo'lishi kerak)." %}</p>
+  </div>
+  <div class="col-lg-6">
+    <div class="row">
+      <div class="col-6"><h2 class="h6">product_id</h2>
+        <div style="max-height:400px;overflow:auto"><table class="table table-sm small">{% for p in products %}<tr><td>{{ p.pk }}</td><td>{{ p }}</td></tr>{% endfor %}</table></div></div>
+      <div class="col-6"><h2 class="h6">store_id</h2>
+        <div style="max-height:400px;overflow:auto"><table class="table table-sm small">{% for s in stores %}<tr><td>{{ s.pk }}</td><td>{{ s }}</td></tr>{% endfor %}</table></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
