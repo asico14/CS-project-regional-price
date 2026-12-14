@@ -16,6 +16,11 @@ A **worker** with a Telegram bot publishes the posts on time and controls commen
 
 ## 1. Quick start
 
+**One click:** put the `.env` file (with the bot token) next to `start.cmd`, then double-click **`start.cmd`** on Windows, or run `./start.sh` on macOS/Linux.
+The script uses Docker if Docker Desktop is running. Otherwise it creates a Python virtualenv, installs the requirements, migrates, loads demo data, creates the admin from `.env`, and starts the web app and the worker.
+
+**Manually with Docker:**
+
 ```bash
 git clone <this repo> && cd regional-price
 cp .env.example .env          # then paste the bot token into TELEGRAM_BOT_TOKEN (channel and group ids are prefilled)
