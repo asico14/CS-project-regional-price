@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Do'konlar" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">{% trans "Do'konlar" %}</h1>
+  <a class="btn btn-primary" href="{% url 'catalog:store_create' %}">+ {% trans "Yangi do'kon" %}</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-4"><select class="form-select" name="city" onchange="this.form.submit()"><option value="">{% trans "Barcha shaharlar" %}</option>
+    {% for value, label in filter_form.fields.city.choices %}{% if value %}<option value="{{ value }}" {% if filter_form.city.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}
+  </select></div>
+</form>
+<table class="table table-hover table-sm">
+  <thead><tr><th>{% trans "Nomi" %}</th><th>{% trans "Shahar" %}</th><th>{% trans "Manzil" %}</th><th>{% trans "Holat" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for store in object_list %}
+    <tr class="{% if not store.is_active %}text-muted{% endif %}">
+      <td>{{ store.name }} {% if store.is_new %}<span class="badge bg-success">{% trans "yangi" %}</span>{% endif %}</td>
+      <td>{{ store.city }} <span class="text-muted small">{{ store.city.hashtag }}</span></td>
+      <td>{{ store.address }}{% if store.map_link %} · <a href="{{ store.map_link }}" target="_blank" rel="noopener">🗺</a>{% endif %}</td>
+      <td>{% if store.is_active %}{% trans "faol" %}{% else %}{% trans "yopilgan" %}{% endif %}</td>
+      <td class="text-end">
+        {% if store.is_active %}<a class="btn btn-sm btn-outline-success" href="{% url 'catalog:price_sheet' store.pk %}">{% trans "Narxlar varag'i" %}</a>{% endif %}
+        {% if store.is_new %}<form class="d-inline" method="post" action="{% url 'posts:generate_new_store' %}">{% csrf_token %}<input type="hidden" name="store" value="{{ store.pk }}"><button class="btn btn-sm btn-outline-primary">✨ {% trans "Post" %}</button></form>{% endif %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'catalog:store_edit' store.pk %}">{% trans "Tahrirlash" %}</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">{% trans "Do'konlar yo'q." %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

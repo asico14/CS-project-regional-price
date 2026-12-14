@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{{ product }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h3 mb-0">{{ product }}</h1>
+    <div class="text-muted">ID {{ product.pk }} · {{ product.category }} · {{ product.get_unit_display }}{% if product.name_ru %} · RU: {{ product.name_ru }}{% endif %}</div>
+  </div>
+  <div>
+    <a class="btn btn-success" href="{% url 'catalog:price_entry' %}?product={{ product.pk }}">+ {% trans "Narx kiritish" %}</a>
+    <form class="d-inline" method="post" action="{% url 'posts:generate_price' %}">{% csrf_token %}
+      <input type="hidden" name="product" value="{{ product.pk }}"><button class="btn btn-outline-primary">✨ {% trans "Narx posti yaratish" %}</button></form>
+    <a class="btn btn-outline-secondary" href="{% url 'catalog:product_edit' product.pk %}">{% trans "Tahrirlash" %}</a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-5">
+    {% if product.photo %}<img src="{{ product.photo.url }}" class="img-fluid rounded mb-3" alt="">{% endif %}
+    {% if product.description %}<p>{{ product.description|linebreaksbr }}</p>{% endif %}
+    <h2 class="h5">{% trans "Hozirgi narxlar" %}</h2>
+    <table class="table table-sm">
+      <thead><tr><th>{% trans "Do'kon" %}</th><th class="text-end">{% trans "Narx" %}</th><th>{% trans "Sana" %}</th></tr></thead>
+      <tbody>
+      {% for p in prices %}
+        <tr class="{% if p.price == cheapest %}cheapest fw-bold{% endif %}">
+          <td>{% if p.price == cheapest %}🏆 {% endif %}{{ p.store }}</td>
+          <td class="text-end">{{ p.price|som }} so'm
+            {% if p.is_promotion %}<div class="small"><s class="text-muted">{{ p.old_price|som }}</s> <span class="badge bg-danger">-{{ p.discount_percent }}%</span></div>{% endif %}</td>
+          <td class="small text-muted">{{ p.recorded_at|date:"d.m.Y" }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="3" class="text-muted">{% trans "Narxlar hali kiritilmagan." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="col-lg-7">
+    <h2 class="h5">{% trans "Narxlar tarixi" %}</h2>
+    {% if chart_data.labels %}<canvas id="priceChart" height="220"></canvas>{% else %}<p class="text-muted">{% trans "Grafik uchun ma'lumot yo'q." %}</p>{% endif %}
+    <h3 class="h6 mt-4">{% trans "Barcha yozuvlar" %}</h3>
+    <div style="max-height: 320px; overflow-y: auto">
+    <table class="table table-sm small">
+      <thead><tr><th>{% trans "Sana" %}</th><th>{% trans "Do'kon" %}</th><th class="text-end">{% trans "Narx" %}</th><th>{% trans "Aksiya" %}</th></tr></thead>
+      <tbody>{% for p in history %}
+        <tr><td>{{ p.recorded_at|date:"d.m.Y H:i" }}</td><td>{{ p.store }}</td><td class="text-end">{{ p.price|som }}</td>
+          <td>{% if p.is_promotion %}{{ p.old_price|som }} → {{ p.price|som }}{% if p.promo_end %} ({{ p.promo_end|date:"d.m" }} {% trans "gacha" %}){% endif %}{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </div>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  const canvas = document.getElementById("priceChart");
+  if (canvas && window.Chart) {
+    new Chart(canvas, {
+      type: "line",
+      data: {labels: data.labels, datasets: data.datasets.map(d => ({...d, spanGaps: true, tension: 0.2}))},
+      options: {plugins: {legend: {position: "bottom"}},
+                scales: {y: {ticks: {callback: v => v.toLocaleString("ru-RU") + " so'm"}}}}
+    });
+  }
+</script>
+{% endblock %}

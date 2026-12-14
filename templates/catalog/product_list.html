@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n ui %}
+{% block title %}{% trans "Mahsulotlar" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">{% trans "Mahsulotlar" %} <span class="text-muted fs-6">({{ paginator.count }})</span></h1>
+  <a class="btn btn-primary" href="{% url 'catalog:product_create' %}">+ {% trans "Yangi mahsulot" %}</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ filter_form.q.value|default:'' }}" placeholder="{% trans 'Nomi yoki brend bo‘yicha qidirish' %}"></div>
+  <div class="col-md-4"><select class="form-select" name="category"><option value="">{% trans "Barcha kategoriyalar" %}</option>
+    {% for value, label in filter_form.fields.category.choices %}{% if value %}<option value="{{ value }}" {% if filter_form.category.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}
+  </select></div>
+  <div class="col-md-3"><button class="btn btn-outline-secondary">{% trans "Filtrlash" %}</button>
+    <a class="btn btn-link" href="{% url 'catalog:product_list' %}">{% trans "Tozalash" %}</a></div>
+</form>
+<table class="table table-hover table-sm">
+  <thead><tr><th>ID</th><th>{% trans "Nomi" %}</th><th>{% trans "Kategoriya" %}</th><th>{% trans "Birlik" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for product in object_list %}
+    <tr>
+      <td class="text-muted">{{ product.pk }}</td>
+      <td><a href="{{ product.get_absolute_url }}">{{ product }}</a>{% if product.name_ru %}<div class="small text-muted">{{ product.name_ru }}</div>{% endif %}</td>
+      <td>{{ product.category }}</td><td>{{ product.get_unit_display }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-success" href="{% url 'catalog:price_entry' %}?product={{ product.pk }}">+ {% trans "narx" %}</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'catalog:product_edit' product.pk %}">{% trans "Tahrirlash" %}</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">{% trans "Hech narsa topilmadi." %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% include "includes/pagination.html" %}
+{% endblock %}
