@@ -30,5 +30,6 @@ jobs:
           cp .env.example .env
           docker compose up --build -d --wait --wait-timeout 180
           curl --fail --silent http://localhost:8000/login/ > /dev/null
+          sleep 5
           docker compose logs worker | grep "Worker idle"
           docker compose down -v
