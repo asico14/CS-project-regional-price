@@ -1,0 +1,83 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if post.pk %}{% trans "Postni tahrirlash" %} #{{ post.pk }}{% else %}{% trans "Yangi post" %}{% endif %}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{% if post.pk %}{% trans "Postni tahrirlash" %} #{{ post.pk }} {% include "posts/status_badge.html" %}{% else %}{% trans "Yangi post" %}{% endif %}</h1>
+{% if post.status == "failed" %}<div class="alert alert-danger"><b>{% trans "Oldingi urinish xatosi:" %}</b> {{ post.error_message }}<br>{% trans "Tuzating va qayta rejalashtiring." %}</div>{% endif %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form method="post" enctype="multipart/form-data" id="post-form" class="card card-body">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="row">
+        <div class="col-md-8 mb-3"><label class="form-label">{{ form.rubric.label }} *</label>{{ form.rubric }}{{ form.rubric.errors }}</div>
+        <div class="col-md-4 mb-3"><label class="form-label">{{ form.language.label }}</label>{{ form.language }}</div>
+      </div>
+      <div class="mb-3"><label class="form-label">{{ form.text.label }} *</label>{{ form.text }}
+        <div class="form-text">{{ form.text.help_text }}</div>
+        {% for e in form.text.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</div>
+      <div class="mb-3"><label class="form-label">{{ form.photo.label }}</label>{{ form.photo }}
+        <div class="form-text">{% trans "Rasm bo'lsa, matn chegarasi 1024 belgi (rasmsiz — 4096)." %}</div>{{ form.photo.errors }}</div>
+      <div class="row">
+        <div class="col-md-4 mb-3"><label class="form-label">{{ form.cities.label }}</label>{{ form.cities }}</div>
+        <div class="col-md-4 mb-3"><label class="form-label">{{ form.stores.label }}</label>{{ form.stores }}</div>
+        <div class="col-md-4 mb-3"><label class="form-label">{{ form.products.label }}</label>{{ form.products }}</div>
+      </div>
+      <div class="mb-3"><label class="form-label">{{ form.extra_hashtags.label }}</label>{{ form.extra_hashtags }}
+        <div class="form-text">{% trans "Rubrika va shahar heshteglari avtomatik qo'shiladi. Masalan: #yog #shakar" %}</div></div>
+      <div class="row align-items-end">
+        <div class="col-md-6 mb-3"><label class="form-label">{{ form.scheduled_at.label }}</label>{{ form.scheduled_at }}
+          {% for e in form.scheduled_at.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</div>
+        <div class="col-md-6 mb-3 form-check ps-5">{{ form.comments_enabled }} <label class="form-check-label" for="id_comments_enabled">{{ form.comments_enabled.label }}</label></div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-secondary" name="draft">{% trans "Qoralama sifatida saqlash" %}</button>
+        <button class="btn btn-primary" name="schedule">🗓 {% trans "Rejalashtirish" %}</button>
+      </div>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <h2 class="h6 text-muted">{% trans "Telegramda shunday ko'rinadi:" %}</h2>
+    <div class="tg-preview"><img id="preview-photo" {% if post.photo %}src="{{ post.photo.url }}"{% else %}hidden{% endif %} alt=""><div id="preview-text"></div></div>
+    <div class="small mt-2"><span id="preview-length"></span></div>
+    <div id="preview-errors" class="small text-danger mt-1"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const form = document.getElementById("post-form");
+  const photoInput = form.querySelector("[name=photo]");
+  const clearPhoto = form.querySelector("[name=photo-clear]");
+  const img = document.getElementById("preview-photo");
+  let timer = null;
+
+  function hasPhoto() {
+    if (clearPhoto && clearPhoto.checked) return false;
+    return (photoInput.files && photoInput.files.length > 0) || {{ post.photo|yesno:"true,false" }};
+  }
+  function refresh() {
+    const data = new FormData(form);
+    data.delete("photo");                       // the server does not need the file for the preview
+    data.set("has_photo", hasPhoto() ? "1" : "0");
+    data.set("post_id", "{{ post.pk|default:'' }}");
+    fetch("{% url 'posts:preview' %}", {method: "POST", body: data})
+      .then(r => r.json()).then(d => {
+        // d.html is sanitized Telegram HTML (only b/i/u/s/code/pre/a tags) produced by the server.
+        document.getElementById("preview-text").innerHTML = d.html;
+        const len = document.getElementById("preview-length");
+        len.textContent = d.length + " / " + d.limit + " {% trans 'belgi' %}";
+        len.className = d.length > d.limit ? "text-danger fw-bold" : "text-muted";
+        document.getElementById("preview-errors").textContent = d.errors.join(" ");
+      });
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(refresh, 300); }
+  form.addEventListener("input", schedule);
+  form.addEventListener("change", schedule);
+  photoInput.addEventListener("change", () => {
+    if (photoInput.files.length) { img.src = URL.createObjectURL(photoInput.files[0]); img.hidden = false; }
+  });
+  if (clearPhoto) clearPhoto.addEventListener("change", () => { img.hidden = clearPhoto.checked; });
+  refresh();
+})();
+</script>
+{% endblock %}

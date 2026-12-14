@@ -1,0 +1,1 @@
+{% load i18n %}<span class="badge {% if post.status == 'published' %}bg-success{% elif post.status == 'scheduled' %}bg-primary{% elif post.status == 'failed' %}bg-danger{% elif post.status == 'publishing' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ post.get_status_display }}</span>

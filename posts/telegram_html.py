@@ -24,7 +24,7 @@ SIMPLE_TAGS = ("b", "strong", "i", "em", "u", "ins", "s", "strike", "del", "code
 _TAG_RE = re.compile(
     r"""
     </?(?:%s)>                         # <b>, </b>, <tg-spoiler> ...
-    | <a\s+href="[^"<>]*">              # <a href="https://...">
+    | <a\s+href="(?:https?|tg)://[^"<>]*">  # <a href="https://..."> (no javascript: links)
     | </a>
     """ % "|".join(re.escape(t) for t in SIMPLE_TAGS),
     re.IGNORECASE | re.VERBOSE,

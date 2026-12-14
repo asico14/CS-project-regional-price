@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Post" %} #{{ post.pk }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+  <h1 class="h3">{% trans "Post" %} #{{ post.pk }} · {{ post.rubric.name }} {% include "posts/status_badge.html" %}</h1>
+  <div class="d-flex gap-2">
+    {% if post.is_editable %}<a class="btn btn-primary" href="{% url 'posts:edit' post.pk %}">{% trans "Tahrirlash / rejalashtirish" %}</a>{% endif %}
+    <form method="post" action="{% url 'posts:send_test' post.pk %}">{% csrf_token %}<button class="btn btn-outline-info">📨 {% trans "Menga test yuborish" %}</button></form>
+    {% if post.status == "draft" or post.status == "failed" %}
+      <form method="post" action="{% url 'posts:delete' post.pk %}" onsubmit="return confirm('{% trans "O‘chirilsinmi?" %}')">{% csrf_token %}<button class="btn btn-outline-danger">{% trans "O'chirish" %}</button></form>{% endif %}
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="tg-preview">{% if post.photo %}<img src="{{ post.photo.url }}" alt="">{% endif %}<div>{{ post.message_html|safe }}</div></div>
+  </div>
+  <div class="col-lg-6">
+    <table class="table table-sm">
+      <tr><th>{% trans "Holat" %}</th><td>{% include "posts/status_badge.html" %}</td></tr>
+      <tr><th>{% trans "Til" %}</th><td>{{ post.get_language_display }}</td></tr>
+      <tr><th>{% trans "Rejalashtirilgan" %}</th><td>{{ post.scheduled_at|date:"d.m.Y H:i"|default:"—" }}</td></tr>
+      <tr><th>{% trans "Chop etilgan" %}</th><td>{{ post.published_at|date:"d.m.Y H:i"|default:"—" }}
+        {% if post.telegram_message_id %} · ID {{ post.telegram_message_id }}{% endif %}
+        {% if post.channel_link %} · <a href="{{ post.channel_link }}" target="_blank" rel="noopener">{% trans "kanalda ochish" %}</a>{% endif %}</td></tr>
+      <tr><th>{% trans "Izohlar" %}</th><td>
+        {% if post.comments_enabled %}💬 {% trans "yoqilgan" %}
+          {% if post.status == "published" %}
+            <form class="d-inline" method="post" action="{% url 'posts:disable_comments' post.pk %}" onsubmit="return confirm('{% trans "Izohlarni o‘chirish qaytarib bo‘lmaydi. Davom etilsinmi?" %}')">{% csrf_token %}
+              <button class="btn btn-sm btn-outline-warning ms-2">{% trans "Izohlarni o'chirish" %}</button></form>
+          {% endif %}
+        {% else %}🔇 {% trans "o'chirilgan" %}{% endif %}</td></tr>
+      {% if post.error_message %}<tr class="table-danger"><th>{% trans "Xato" %}</th><td class="small">{{ post.error_message }}</td></tr>{% endif %}
+      <tr><th>{% trans "Bog'langan" %}</th><td class="small">{% for p in post.products.all %}<a href="{{ p.get_absolute_url }}">{{ p }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% if post.stores.exists %}<br>{% for s in post.stores.all %}{{ s }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</td></tr>
+    </table>
+
+    <h2 class="h5 mt-4">💬 {% trans "Obunachilar fikrlari" %} ({{ post.comments.all|length }})</h2>
+    {% for c in post.comments.all %}
+      <div class="border rounded p-2 mb-2"><div class="small text-muted">{{ c.author_name }} · {{ c.created_at|date:"d.m.Y H:i" }}</div>{{ c.text|linebreaksbr }}</div>
+    {% empty %}<p class="text-muted small">{% trans "Hozircha izohlar yo'q." %}</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

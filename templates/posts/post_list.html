@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Postlar" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">{% trans "Postlar" %}</h1>
+  <div><a class="btn btn-outline-primary" href="{% url 'posts:generate' %}">✨ {% trans "Generator" %}</a>
+    <a class="btn btn-primary" href="{% url 'posts:create' %}">+ {% trans "Yangi post" %}</a></div>
+</div>
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if not current_status %}active{% endif %}" href="?rubric={{ current_rubric }}">{% trans "Hammasi" %}</a></li>
+  {% for value, label in statuses %}
+    <li class="nav-item"><a class="nav-link {% if current_status == value %}active{% endif %}" href="?status={{ value }}&rubric={{ current_rubric }}">{{ label }}</a></li>
+  {% endfor %}
+  <li class="ms-auto"><form method="get"><input type="hidden" name="status" value="{{ current_status }}">
+    <select class="form-select form-select-sm" name="rubric" onchange="this.form.submit()"><option value="">{% trans "Barcha rubrikalar" %}</option>
+      {% for r in rubrics %}<option value="{{ r.pk }}" {% if current_rubric == r.pk|stringformat:"s" %}selected{% endif %}>{{ r.name }}</option>{% endfor %}</select></form></li>
+</ul>
+<table class="table table-hover table-sm">
+  <thead><tr><th>#</th><th>{% trans "Rubrika" %}</th><th>{% trans "Matn" %}</th><th>{% trans "Vaqt" %}</th><th>{% trans "Izohlar" %}</th><th>{% trans "Holat" %}</th></tr></thead>
+  <tbody>
+  {% for post in object_list %}
+    <tr>
+      <td>{{ post.pk }}</td><td>{{ post.rubric.name }}</td>
+      <td><a href="{{ post.get_absolute_url }}">{{ post.text|striptags|truncatechars:70 }}</a>{% if post.photo %} 🖼{% endif %}</td>
+      <td class="small">{% if post.published_at %}{{ post.published_at|date:"d.m.Y H:i" }}{% else %}{{ post.scheduled_at|date:"d.m.Y H:i"|default:"—" }}{% endif %}</td>
+      <td>{% if post.comments_enabled %}💬{% else %}🔇{% endif %}</td>
+      <td>{% include "posts/status_badge.html" %}</td>
+    </tr>
+  {% empty %}<tr><td colspan="6" class="text-muted">{% trans "Postlar yo'q." %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% include "includes/pagination.html" %}
+{% endblock %}
