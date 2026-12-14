@@ -13,6 +13,13 @@ def som(value):
     return format_som(value)
 
 
+@register.filter
+def qty(value):
+    """Basket quantity without useless zeros: Decimal("1.50") -> "1,5", Decimal("2.00") -> "2"."""
+    text = format(value.normalize(), "f") if hasattr(value, "normalize") else str(value)
+    return text.replace(".", ",")
+
+
 @register.simple_tag(takes_context=True)
 def query_with(context, **kwargs):
     """Current GET parameters with some replaced — keeps filters when paginating."""

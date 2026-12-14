@@ -1,7 +1,7 @@
 {% load i18n ui %}
 <b>🧺 {% if city %}{% blocktrans with basket=basket.name city=city.name %}{{ city }}da "{{ basket }}" qayerda arzon?{% endblocktrans %}{% else %}{% blocktrans with basket=basket.name %}"{{ basket }}" qayerda arzon?{% endblocktrans %}{% endif %}</b>
 
-{% trans "Savatda:" %} {% for item in items %}{{ item.quantity|floatformat:"-2" }} {{ item.product.get_unit_display }} {{ item.product_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+{% trans "Savatda:" %} {% for item in items %}{{ item.quantity|qty }} {{ item.product.get_unit_display }} {{ item.product_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
 
 {% for r in complete %}
 {% if forloop.first %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}.{% endif %} {{ r.store.name }} ({{ r.store.city.name }}) — <b>{{ r.total|som }} so'm</b>

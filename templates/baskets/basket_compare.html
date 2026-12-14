@@ -24,7 +24,7 @@
         <div class="small text-muted fw-normal">{% trans "mavjudlari" %}: {{ r.total|som }} so'm</div>{% endif %}</td>
       <td><details><summary class="small">{% trans "ko'rish" %}</summary>
         <table class="table table-sm small mb-0">{% for line in r.lines %}
-          <tr><td>{{ line.product_name }} × {{ line.quantity|floatformat:"-2" }}</td>
+          <tr><td>{{ line.product_name }} × {{ line.quantity|qty }}</td>
             <td class="text-end">{% if line.is_missing %}<span class="missing">{% trans "yo'q" %}</span>{% else %}{{ line.unit_price|som }} → {{ line.cost|som }}{% if line.is_promotion %} 🔥{% endif %}{% endif %}</td></tr>
         {% endfor %}</table></details></td>
     </tr>

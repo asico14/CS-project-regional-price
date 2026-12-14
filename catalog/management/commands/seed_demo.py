@@ -164,11 +164,15 @@ class Command(BaseCommand):
     @staticmethod
     def build_price_history(rng, stores, products, today, user):
         tz = timezone.get_current_timezone()
+        basket_products = {name for _basket, _desc, items in BASKETS for name, _qty in items}
         prices = []
         for store, factor in stores:
             for name, (product, base) in products.items():
-                # ~12% of products are not sold in a given store (never at the new stores' first week).
-                if rng.random() < 0.12:
+                # Established stores sell every basket product (so baskets have a clear winner) and
+                # miss ~12% of the rest. New stores have not stocked everything yet: ~25% missing,
+                # which shows how the comparison reports missing products.
+                missing_chance = 0.25 if store.is_new else (0 if name in basket_products else 0.12)
+                if rng.random() < missing_chance:
                     continue
                 level = base * factor * rng.uniform(0.97, 1.03)
                 weeks = 1 if store.is_new else WEEKS

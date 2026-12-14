@@ -51,4 +51,4 @@ class BasketItem(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.quantity} {self.product.get_unit_display()} {self.product}"
+        return f"{self.quantity.normalize():f} {self.product.get_unit_display()} {self.product}"
