@@ -14,11 +14,11 @@
   "2": {
    "attempts": 1,
    "last_error": "",
-   "published_at": null,
+   "published_at": "2026-12-17 13:58:38.779442",
    "scheduled_at": "2026-12-17 13:58:36.899772",
-   "status": "publishing",
-   "telegram_message_id": null,
-   "updated_at": "2026-12-17 13:58:37.113900"
+   "status": "published",
+   "telegram_message_id": 7,
+   "updated_at": "2026-12-17 13:58:38.779442"
   }
  }
 }
