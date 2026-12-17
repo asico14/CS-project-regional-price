@@ -1,4 +1,6 @@
 from django import forms
+
+from core.forms import FriendlyChoicesMixin
 from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext as _g
@@ -14,7 +16,7 @@ from .models import Post
 from .telegram import compose_plain, length_limit, telegram_length
 
 
-class PostForm(forms.ModelForm):
+class PostForm(FriendlyChoicesMixin, forms.ModelForm):
     """Create/edit a post. The submit button decides draft vs scheduled."""
 
     ACTION_DRAFT = "draft"
@@ -115,7 +117,7 @@ class PostForm(forms.ModelForm):
         return post
 
 
-class GeneratorForm(forms.Form):
+class GeneratorForm(FriendlyChoicesMixin, forms.Form):
     """Base for the "generate a post" forms: every generator needs a language."""
 
     kind = None  # set by subclasses; also the form prefix

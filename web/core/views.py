@@ -10,6 +10,7 @@ from django.views.static import serve
 
 from catalog.models import Price, Product
 from locations.models import Store
+from posts import publish_log
 from posts.models import Post
 
 from .permissions import staff_required
@@ -20,6 +21,7 @@ STALE_STORE_DAYS = 14
 @staff_required
 def index(request):
     """Dashboard: what is in the database and what the channel will post."""
+    publish_log.refresh()  # show what GitHub published meanwhile
     today = timezone.localdate()
     now = timezone.now()
     week_ago = now - timedelta(days=7)

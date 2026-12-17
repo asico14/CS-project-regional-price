@@ -1,10 +1,12 @@
 from django import forms
+
+from core.forms import FriendlyChoicesMixin
 from django.utils.translation import gettext_lazy as _
 
 from .models import Store
 
 
-class StoreForm(forms.ModelForm):
+class StoreForm(FriendlyChoicesMixin, forms.ModelForm):
     class Meta:
         model = Store
         fields = ["name", "city", "district", "address", "is_active"]

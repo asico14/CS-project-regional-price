@@ -1,4 +1,6 @@
 from django import forms
+
+from core.forms import FriendlyChoicesMixin
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -7,7 +9,7 @@ from locations.models import Store
 from .models import Product
 
 
-class ProductForm(forms.ModelForm):
+class ProductForm(FriendlyChoicesMixin, forms.ModelForm):
     class Meta:
         model = Product
         fields = ["name", "brand", "category", "unit", "unit_size", "barcode", "image",
@@ -41,7 +43,7 @@ class ProductForm(forms.ModelForm):
         return " ".join(self.cleaned_data["brand"].split())
 
 
-class PriceEntryStartForm(forms.Form):
+class PriceEntryStartForm(FriendlyChoicesMixin, forms.Form):
     """Step 1 of the daily price entry: which store and which day."""
 
     store = forms.ModelChoiceField(
@@ -51,7 +53,8 @@ class PriceEntryStartForm(forms.Form):
     observed_on = forms.DateField(
         label=_("Date"),
         initial=timezone.localdate,
-        widget=forms.DateInput(attrs={"type": "date"}),
+        # type="date" needs ISO dates whatever the language's date format.
+        widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
     )
 
     def clean_observed_on(self):
@@ -88,7 +91,7 @@ class PriceEntryForm(forms.Form):
             )
             self.fields[f"until_{pid}"] = forms.DateField(
                 required=False, label=_("Promo until"),
-                widget=forms.DateInput(attrs={"type": "date"}),
+                widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             )
             self.rows.append({
                 "product": product,

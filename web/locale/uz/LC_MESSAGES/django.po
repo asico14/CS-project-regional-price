@@ -885,3 +885,47 @@ msgstr "Yorug' yoki qorong'i mavzu"
 
 msgid "Recommended"
 msgstr "Tavsiya etilgan"
+
+msgid "— choose —"
+msgstr "— tanlang —"
+
+msgid "Main menu"
+msgstr "Asosiy menyu"
+
+msgid "Fergana Valley prices"
+msgstr "Farg'ona vodiysi narxlari"
+
+msgid ""
+"Product data and photos: <a href=\"https://world.openfoodfacts.org\" "
+"target=\"_blank\" rel=\"noopener\">Open Food Facts</a> contributors (ODbL, "
+"CC BY-SA). Demo prices are generated."
+msgstr ""
+"Mahsulot ma'lumotlari va rasmlari: <a "
+"href=\"https://world.openfoodfacts.org\" target=\"_blank\" "
+"rel=\"noopener\">Open Food Facts</a> hissadorlari (ODbL, CC BY-SA). Namuna "
+"narxlar sun'iy yaratilgan."
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "Welcome back"
+msgstr "Xush kelibsiz"
+
+msgid "Compare stores"
+msgstr "Do'konlarni solishtirish"
+
+msgid "Tip: press “Add to basket” on any product."
+msgstr "Maslahat: istalgan mahsulotda “Savatga” tugmasini bosing."
+
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+msgid ""
+"This page does not exist or was removed. Products from the old demo "
+"catalogue have new addresses."
+msgstr ""
+"Bunday sahifa yo'q yoki o'chirilgan. Eski namuna katalogdagi mahsulotlarning"
+" manzili o'zgargan."
+
+msgid "Go to products"
+msgstr "Mahsulotlarga o'tish"

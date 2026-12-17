@@ -19,60 +19,71 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{% url 'index' %}">Regional Price &amp; Deals</a>
+    <div class="topbar-row">
+      <a class="brand" href="{% url 'index' %}" aria-label="Regional Price &amp; Deals">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--primary)"/><path d="M9 10h8l7 7-7 7-8-8z" fill="none" stroke="var(--primary-text)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="1.8" fill="var(--primary-text)"/></svg>
+        <span class="brand-name">Regional Price &amp; Deals</span>
+      </a>
+      {% if user.is_authenticated and user.is_staff and request.resolver_match.url_name != "product_list" and request.resolver_match.url_name != "promotion_list" %}
+      <form class="top-search" method="get" action="{% url 'catalog:product_list' %}" role="search">
+        <input type="search" name="q" placeholder="🔍 {% translate 'Search products' %}" aria-label="{% translate 'Search products' %}">
+      </form>
+      {% endif %}
+      <div class="user">
+        {% if user.is_authenticated and user.is_staff %}
+        <form method="post" action="{% url 'catalog:set_city' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="city" aria-label="{% translate 'City' %}" onchange="this.form.submit()" class="compact">
+            <option value="">📍 {% translate "All cities" %}</option>
+            {% for city in shop_cities %}<option value="{{ city.slug }}"{% if city.slug == shop_city %} selected{% endif %}>📍 {{ city.name }}</option>{% endfor %}
+          </select>
+          <noscript><button class="btn" type="submit">OK</button></noscript>
+        </form>
+        {% endif %}
+        <form method="post" action="{% url 'set_language' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% get_available_languages as LANGUAGES %}
+          <select name="language" aria-label="{% translate 'Language' %}" onchange="this.form.submit()" class="compact">
+            {% for code, name in LANGUAGES %}
+              <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{% if code == "uz" %}UZ{% else %}RU{% endif %} · {{ name }}</option>
+            {% endfor %}
+          </select>
+          <noscript><button class="btn" type="submit">OK</button></noscript>
+        </form>
+        <button class="theme-toggle" type="button" id="theme-toggle" title="{% translate 'Light or dark theme' %}" aria-label="{% translate 'Light or dark theme' %}">🌓</button>
+        {% if user.is_authenticated %}
+          <span class="user-name" title="{{ user.get_username }}">👤 {{ user.get_username }}</span>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% translate "Log out" %}</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+        {% endif %}
+      </div>
+    </div>
     {% if user.is_authenticated and user.is_staff %}
-    <nav class="nav">
-      <a href="{% url 'index' %}">{% translate "Home" %}</a>
-      <a href="{% url 'catalog:product_list' %}">{% translate "Products" %}</a>
-      <a class="nav-promo" href="{% url 'catalog:promotion_list' %}">🔥 {% translate "Promotions" %}</a>
-      <a href="{% url 'locations:store_list' %}">{% translate "Stores" %}</a>
-      <a href="{% url 'catalog:price_entry' %}">{% translate "Enter prices" %}</a>
-      <a href="{% url 'baskets:basket_list' %}">{% translate "Baskets" %}</a>
-      <a href="{% url 'posts:post_list' %}">{% translate "Posts" %}</a>
-      <a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>
+    <nav class="tabs" aria-label="{% translate 'Main menu' %}">
+      <a href="{% url 'index' %}"{% if nav_active == "home" %} class="active" aria-current="page"{% endif %}>🏠 {% translate "Home" %}</a>
+      <a href="{% url 'catalog:product_list' %}"{% if nav_active == "products" %} class="active" aria-current="page"{% endif %}>🛍️ {% translate "Products" %}</a>
+      <a href="{% url 'catalog:promotion_list' %}"{% if nav_active == "promotions" %} class="active" aria-current="page"{% endif %}>🔥 {% translate "Promotions" %}</a>
+      <a href="{% url 'catalog:price_entry' %}"{% if nav_active == "prices" %} class="active" aria-current="page"{% endif %}>✍️ {% translate "Enter prices" %}</a>
+      <a href="{% url 'baskets:basket_list' %}"{% if nav_active == "baskets" %} class="active" aria-current="page"{% endif %}>🧺 {% translate "Baskets" %}</a>
+      <a href="{% url 'posts:post_list' %}"{% if nav_active == "posts" %} class="active" aria-current="page"{% endif %}>📣 {% translate "Posts" %}</a>
+      <a href="{% url 'locations:store_list' %}"{% if nav_active == "stores" %} class="active" aria-current="page"{% endif %}>🏬 {% translate "Stores" %}</a>
+      <a class="tab-admin" href="{% url 'admin:index' %}">⚙️ {% translate "Admin" %}</a>
     </nav>
     {% endif %}
-    <div class="user">
-      {% if user.is_authenticated and user.is_staff %}
-      <form class="top-search" method="get" action="{% url 'catalog:product_list' %}">
-        <input type="search" name="q" placeholder="{% translate 'Search products' %}" aria-label="{% translate 'Search products' %}">
-      </form>
-      <form method="post" action="{% url 'catalog:set_city' %}">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <select name="city" aria-label="{% translate 'City' %}" onchange="this.form.submit()" style="width:auto">
-          <option value="">📍 {% translate "All cities" %}</option>
-          {% for city in shop_cities %}<option value="{{ city.slug }}"{% if city.slug == shop_city %} selected{% endif %}>📍 {{ city.name }}</option>{% endfor %}
-        </select>
-        <noscript><button class="btn" type="submit">OK</button></noscript>
-      </form>
-      {% endif %}
-      <form method="post" action="{% url 'set_language' %}">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.get_full_path }}">
-        {% get_available_languages as LANGUAGES %}
-        <select name="language" aria-label="{% translate 'Language' %}" onchange="this.form.submit()" style="width:auto">
-          {% for code, name in LANGUAGES %}
-            <option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>
-          {% endfor %}
-        </select>
-        <noscript><button class="btn" type="submit">OK</button></noscript>
-      </form>
-      <button class="theme-toggle" type="button" id="theme-toggle" title="{% translate 'Light or dark theme' %}" aria-label="{% translate 'Light or dark theme' %}">🌓</button>
-      {% if user.is_authenticated %}
-        <span>{{ user.get_username }}</span>
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">{% translate "Log out" %}</button></form>
-      {% else %}
-        <a href="{% url 'login' %}">{% translate "Log in" %}</a>
-      {% endif %}
-    </div>
   </header>
   <main class="container">
     {% if messages %}
-      <ul class="messages">{% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}</ul>
+      <ul class="messages">{% for message in messages %}<li class="{{ message.tags }}" role="status">{% if message.tags == "error" %}⚠️{% elif message.tags == "warning" %}ℹ️{% else %}✅{% endif %} <span>{{ message }}</span><button type="button" class="msg-close" aria-label="{% translate 'Close' %}" onclick="this.parentNode.remove()">×</button></li>{% endfor %}</ul>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer">
+    <span>Regional Price &amp; Deals · {% translate "Fergana Valley prices" %}</span>
+    <span>{% blocktranslate %}Product data and photos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL, CC BY-SA). Demo prices are generated.{% endblocktranslate %}</span>
+  </footer>
   <script>
     document.getElementById("theme-toggle").addEventListener("click", function () {
       var root = document.documentElement;

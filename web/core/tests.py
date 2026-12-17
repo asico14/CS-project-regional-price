@@ -157,3 +157,14 @@ class DashboardTests(TestCase):
         from .testing import StaffTestCase
 
         StaffTestCase.assertStaffOnly(self, reverse("index"))
+
+
+from .testing import StaffTestCase  # noqa: E402
+
+
+class ErrorPageTests(StaffTestCase):
+    def test_friendly_404_in_uzbek(self):
+        response = self.client.get("/products/999999/")
+        self.assertEqual(response.status_code, 404)
+        self.assertContains(response, "Sahifa topilmadi", status_code=404)
+        self.assertContains(response, "Mahsulotlarga o'tish", status_code=404)

@@ -3,12 +3,15 @@
 {% block title %}{% translate "Dashboard" %} · Regional Price & Deals{% endblock %}
 {% block head %}
 <style>
-  .tiles { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 1rem; }
-  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; color: var(--text); }
-  a.tile:hover { text-decoration: none; border-color: var(--primary); }
-  .tile .stat { font-size: 1.6rem; }
-  .tile.alert { border-color: var(--bad); background: var(--bad-bg); }
+  .stats { display: grid; gap: .75rem; grid-template-columns: repeat(4, 1fr); margin-bottom: 1.25rem; }
+  .stat-card { display: flex; align-items: center; gap: .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; color: var(--text); }
+  a.stat-card:hover { text-decoration: none; border-color: var(--primary); box-shadow: 0 4px 14px var(--shadow); }
+  .stat-icon { font-size: 1.6rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 12px; background: var(--primary-soft); flex: 0 0 auto; }
+  .stat-card .stat { font-size: 1.5rem; line-height: 1.1; }
+  .stat-card .muted { font-size: .85rem; }
+  .stat-card.alert { border-color: var(--bad); background: var(--bad-bg); }
   .quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 </style>
 {% endblock %}
 {% block content %}
@@ -20,15 +23,15 @@
   <a class="btn" href="{% url 'posts:post_generate' %}">{% translate "Generate a post" %}</a>
 </div>
 
-<div class="tiles">
-  <a class="tile" href="{% url 'catalog:product_list' %}"><div class="muted">{% translate "Active products" %}</div><div class="stat">{{ counts.products }}</div></a>
-  <a class="tile" href="{% url 'locations:store_list' %}"><div class="muted">{% translate "Active stores" %}</div><div class="stat">{{ counts.stores }}</div></a>
-  <div class="tile"><div class="muted">{% translate "Prices today / 7 days" %}</div><div class="stat">{{ counts.prices_today }} / {{ counts.prices_week }}</div></div>
-  <div class="tile"><div class="muted">{% translate "Running promotions" %}</div><div class="stat">{{ counts.promotions }}</div></div>
-  <a class="tile" href="{% url 'posts:post_list' %}?status=draft"><div class="muted">{% translate "Drafts" %}</div><div class="stat">{{ counts.drafts }}</div></a>
-  <a class="tile" href="{% url 'posts:post_list' %}?status=scheduled"><div class="muted">{% translate "Scheduled" %}</div><div class="stat">{{ counts.scheduled }}</div></a>
-  <a class="tile" href="{% url 'posts:post_list' %}?status=published"><div class="muted">{% translate "Published, 7 days" %}</div><div class="stat">{{ counts.published_week }}</div></a>
-  <a class="tile{% if counts.failed %} alert{% endif %}" href="{% url 'posts:post_list' %}?status=failed"><div class="muted">{% translate "Failed" %}</div><div class="stat">{{ counts.failed }}</div></a>
+<div class="stats">
+  <a class="stat-card" href="{% url 'catalog:product_list' %}"><span class="stat-icon">🛍️</span><span><span class="muted">{% translate "Active products" %}</span><br><b class="stat">{{ counts.products }}</b></span></a>
+  <a class="stat-card" href="{% url 'locations:store_list' %}"><span class="stat-icon">🏬</span><span><span class="muted">{% translate "Active stores" %}</span><br><b class="stat">{{ counts.stores }}</b></span></a>
+  <a class="stat-card" href="{% url 'catalog:price_entry' %}"><span class="stat-icon">✍️</span><span><span class="muted">{% translate "Prices today / 7 days" %}</span><br><b class="stat">{{ counts.prices_today }} / {{ counts.prices_week }}</b></span></a>
+  <a class="stat-card" href="{% url 'catalog:promotion_list' %}"><span class="stat-icon">🔥</span><span><span class="muted">{% translate "Running promotions" %}</span><br><b class="stat">{{ counts.promotions }}</b></span></a>
+  <a class="stat-card" href="{% url 'posts:post_list' %}?status=draft"><span class="stat-icon">📝</span><span><span class="muted">{% translate "Drafts" %}</span><br><b class="stat">{{ counts.drafts }}</b></span></a>
+  <a class="stat-card" href="{% url 'posts:post_list' %}?status=scheduled"><span class="stat-icon">⏰</span><span><span class="muted">{% translate "Scheduled" %}</span><br><b class="stat">{{ counts.scheduled }}</b></span></a>
+  <a class="stat-card" href="{% url 'posts:post_list' %}?status=published"><span class="stat-icon">📣</span><span><span class="muted">{% translate "Published, 7 days" %}</span><br><b class="stat">{{ counts.published_week }}</b></span></a>
+  <a class="stat-card{% if counts.failed %} alert{% endif %}" href="{% url 'posts:post_list' %}?status=failed"><span class="stat-icon">⚠️</span><span><span class="muted">{% translate "Failed" %}</span><br><b class="stat">{{ counts.failed }}</b></span></a>
 </div>
 
 <div class="grid">

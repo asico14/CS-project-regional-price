@@ -16,3 +16,28 @@ class LoginForm(AuthenticationForm):
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.label_suffix = ""  # "Parol", not "Parol:"
+
+
+EMPTY_CHOICE = "---------"
+
+
+class FriendlyChoicesMixin:
+    """Dropdowns start with "— choose —" instead of Django's "---------"."""
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("label_suffix", "")  # "Name", not "Name:"
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            if isinstance(field, forms.ModelChoiceField):
+                if field.empty_label == EMPTY_CHOICE:
+                    field.empty_label = _("— choose —")
+            elif isinstance(field, forms.ChoiceField):
+                field.choices = [
+                    ("", _("— choose —")) if value == "" and label == EMPTY_CHOICE
+                    else (value, label)
+                    for value, label in field.choices
+                ]

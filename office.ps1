@@ -94,6 +94,12 @@ function Initialize-EnvFile {
     }
     # GitHub Actions publishes; a worker on this laptop must not.
     if ((Get-Setting 'PUBLISH_WITH_GITHUB') -ne '1') { Set-Setting 'PUBLISH_WITH_GITHUB' '1' }
+    # The back office reads GitHub's public publish log to show what was sent.
+    $remote = (& git remote get-url origin)
+    if ($remote -match 'github\.com[:/](.+?)(\.git)?$') {
+        $logUrl = "https://raw.githubusercontent.com/$($Matches[1])/publish-log/ledger.json"
+        if ((Get-Setting 'PUBLISH_LOG_URL') -ne $logUrl) { Set-Setting 'PUBLISH_LOG_URL' $logUrl }
+    }
 }
 
 # --- GitHub ----------------------------------------------------------------------
@@ -245,6 +251,8 @@ function Start-Publisher {
         $remote = (& git remote get-url origin)
         if ($remote -notmatch 'github\.com[:/](.+?)(\.git)?$') { return }
         $repo = $Matches[1]
+        # Plain ASCII: a byte-order mark would hide the "protocol" line from git.
+        $OutputEncoding = New-Object System.Text.ASCIIEncoding
         $answer = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
         $token = ($answer | Where-Object { $_ -like 'password=*' } | Select-Object -First 1) -replace '^password=', ''
         if (-not $token) { throw 'no GitHub sign-in' }
@@ -255,7 +263,7 @@ function Start-Publisher {
         Write-Host 'The publisher on GitHub was started: posts go out at their time.' -ForegroundColor Green
     } catch {
         Write-Host ('Could not start the publisher right now; GitHub starts it on its own ' +
-                    'later (posts may then be late).') -ForegroundColor Yellow
+                    "later (posts may then be late). Reason: $($_.Exception.Message)") -ForegroundColor Yellow
     }
 }
 

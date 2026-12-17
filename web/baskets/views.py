@@ -18,6 +18,20 @@ class BasketListView(StaffRequiredMixin, ListView):
     template_name = "baskets/basket_list.html"
     queryset = Basket.objects.annotate(item_count=Count("items"))
 
+    def get_context_data(self, **kwargs):
+        """Each basket with a few product photos and where it is cheapest
+        (in the city picked in the header)."""
+        from catalog.shop import current_city
+
+        context = super().get_context_data(**kwargs)
+        city = current_city(self.request)
+        for basket in context["basket_list"]:
+            basket.photos = [item.product for item in basket.items.select_related("product")
+                             if item.product.image][:4]
+            basket.best = compare_basket(basket, city).best if basket.item_count else None
+        context["city"] = city
+        return context
+
 
 @staff_required
 def basket_edit(request, pk=None):

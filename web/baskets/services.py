@@ -43,6 +43,12 @@ class StoreResult:
     def is_complete(self):
         return not self.missing
 
+    @property
+    def abs_difference(self):
+        """A store with missing products can be cheaper than the winner
+        (which has them all): the page then shows a minus sign."""
+        return abs(self.difference)
+
 
 @dataclass
 class Comparison:

@@ -6,7 +6,20 @@ def shop(request):
     if not getattr(request, "user", None) or not request.user.is_authenticated:
         return {}
     session = getattr(request, "session", None)
+    match = getattr(request, "resolver_match", None)
+    name = getattr(match, "url_name", "") or ""
+    namespace = getattr(match, "namespace", "") or ""
+    if name == "index":
+        active = "home"
+    elif name == "promotion_list":
+        active = "promotions"
+    elif name == "price_entry":
+        active = "prices"
+    else:
+        active = {"catalog": "products", "locations": "stores", "baskets": "baskets",
+                  "posts": "posts"}.get(namespace, "")
     return {
+        "nav_active": active,
         "shop_cities": City.objects.all(),
         "shop_city": session.get(SESSION_CITY, "") if session is not None else "",
     }

@@ -44,7 +44,7 @@
             {% if result.is_complete %}{{ result.total|intcomma }}
             {% else %}≈ {{ result.estimated_total|intcomma }}<br><small class="muted">{% blocktranslate with total=result.total|intcomma %}{{ total }} without missing{% endblocktranslate %}</small>{% endif %}
           </td>
-          <td class="num">{% if result.difference %}+{{ result.difference|intcomma }}{% else %}—{% endif %}</td>
+          <td class="num">{% if result.difference > 0 %}+{{ result.difference|intcomma }}{% elif result.difference < 0 %}−{{ result.abs_difference|intcomma }}{% else %}—{% endif %}</td>
           <td>
             {% if not result.is_complete %}<span class="badge warn">{% blocktranslate with count=result.missing|length products=result.missing|join:", " %}missing {{ count }}: {{ products }}{% endblocktranslate %}</span>{% endif %}
             <details>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page not found" %} · Regional Price & Deals{% endblock %}
+{% block content %}
+<section class="error-page">
+  <div class="error-code">404</div>
+  <h1>{% translate "Page not found" %}</h1>
+  <p>{% translate "This page does not exist or was removed. Products from the old demo catalogue have new addresses." %}</p>
+  <div class="head-actions" style="justify-content:center">
+    <a class="btn primary" href="{% url 'catalog:product_list' %}">{% translate "Go to products" %}</a>
+    <a class="btn" href="{% url 'index' %}">{% translate "Home" %}</a>
+  </div>
+</section>
+{% endblock %}

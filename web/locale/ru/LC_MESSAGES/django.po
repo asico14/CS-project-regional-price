@@ -893,3 +893,46 @@ msgstr "Светлая или тёмная тема"
 
 msgid "Recommended"
 msgstr "Рекомендуемые"
+
+msgid "— choose —"
+msgstr "— выберите —"
+
+msgid "Main menu"
+msgstr "Главное меню"
+
+msgid "Fergana Valley prices"
+msgstr "Цены Ферганской долины"
+
+msgid ""
+"Product data and photos: <a href=\"https://world.openfoodfacts.org\" "
+"target=\"_blank\" rel=\"noopener\">Open Food Facts</a> contributors (ODbL, "
+"CC BY-SA). Demo prices are generated."
+msgstr ""
+"Данные и фото товаров: участники <a href=\"https://world.openfoodfacts.org\""
+" target=\"_blank\" rel=\"noopener\">Open Food Facts</a> (ODbL, CC BY-SA). "
+"Демонстрационные цены сгенерированы."
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "Compare stores"
+msgstr "Сравнить магазины"
+
+msgid "Tip: press “Add to basket” on any product."
+msgstr "Совет: нажмите «В корзину» у любого товара."
+
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+msgid ""
+"This page does not exist or was removed. Products from the old demo "
+"catalogue have new addresses."
+msgstr ""
+"Такой страницы нет или она удалена. У товаров из старого демо-каталога новые"
+" адреса."
+
+msgid "Go to products"
+msgstr "Перейти к товарам"

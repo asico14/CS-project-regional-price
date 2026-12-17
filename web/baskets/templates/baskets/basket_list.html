@@ -1,26 +1,33 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n humanize %}
 {% block title %}{% translate "Baskets" %} · Regional Price & Deals{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>{% translate "Baskets" %}</h1>
   <a class="btn primary" href="{% url 'baskets:basket_create' %}">{% translate "New basket" %}</a>
 </div>
-<div class="table-wrap card">
-  <table>
-    <thead><tr><th>{% translate "Name" %}</th><th class="num">{% translate "Products" %}</th><th>{% translate "Updated" %}</th><th></th></tr></thead>
-    <tbody>
-    {% for basket in basket_list %}
-      <tr>
-        <td><a href="{% url 'baskets:basket_compare' basket.pk %}">{{ basket.name }}</a>{% if not basket.is_active %} <span class="badge">{% translate "inactive" %}</span>{% endif %}</td>
-        <td class="num">{{ basket.item_count }}</td>
-        <td>{{ basket.updated_at|date:"d.m.Y H:i" }}</td>
-        <td><a href="{% url 'baskets:basket_edit' basket.pk %}">{% translate "Edit" %}</a></td>
-      </tr>
-    {% empty %}
-      <tr><td colspan="4" class="muted">{% translate "No baskets yet. A basket is a shopping list whose total is compared between stores." %}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
+<div class="basket-grid">
+{% for basket in basket_list %}
+  <article class="card basket-card">
+    <div class="basket-photos">
+      {% for product in basket.photos %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% empty %}<span class="basket-icon">🧺</span>{% endfor %}
+    </div>
+    <h2><a href="{% url 'baskets:basket_compare' basket.pk %}">{{ basket.name }}</a>{% if not basket.is_active %} <span class="badge">{% translate "inactive" %}</span>{% endif %}</h2>
+    <div class="muted small">{% blocktranslate count counter=basket.item_count %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktranslate %} · {% translate "Updated" %} {{ basket.updated_at|date:"d.m.Y" }}</div>
+    {% if basket.best %}
+      <div class="basket-best">
+        <span class="muted small">{% translate "Cheapest" %}{% if city %} · {{ city.name }}{% endif %}</span>
+        <b>{{ basket.best.estimated_total|intcomma }} {% translate "so'm" %}</b>
+        <span>{{ basket.best.store.name }} <span class="muted">({{ basket.best.store.city }})</span></span>
+      </div>
+    {% endif %}
+    <div class="head-actions">
+      <a class="btn primary" href="{% url 'baskets:basket_compare' basket.pk %}">{% translate "Compare stores" %}</a>
+      <a class="btn" href="{% url 'baskets:basket_edit' basket.pk %}">{% translate "Edit" %}</a>
+    </div>
+  </article>
+{% empty %}
+  <p class="muted">{% translate "No baskets yet. A basket is a shopping list whose total is compared between stores." %} {% translate "Tip: press “Add to basket” on any product." %}</p>
+{% endfor %}
 </div>
 {% endblock %}

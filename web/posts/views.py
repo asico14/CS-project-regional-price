@@ -9,6 +9,7 @@ from django.views.generic import ListView
 from core.permissions import StaffRequiredMixin, staff_required
 from locations.models import City
 
+from . import publish_log
 from .forms import GENERATOR_FORMS, PostForm
 from .hashtags import build_hashtags
 from .models import Post
@@ -21,6 +22,7 @@ class PostListView(StaffRequiredMixin, ListView):
     template_name = "posts/post_list.html"
 
     def get_queryset(self):
+        publish_log.refresh()  # show what GitHub published meanwhile
         self.status = self.request.GET.get("status", "")
         posts = Post.objects.select_related("city")
         if self.status in Post.Status.values:

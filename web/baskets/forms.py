@@ -1,4 +1,6 @@
 from django import forms
+
+from core.forms import FriendlyChoicesMixin
 from django.forms import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
@@ -19,7 +21,7 @@ class BasketForm(forms.ModelForm):
         widgets = {"description": forms.Textarea(attrs={"rows": 3})}
 
 
-class BasketItemForm(forms.ModelForm):
+class BasketItemForm(FriendlyChoicesMixin, forms.ModelForm):
     class Meta:
         model = BasketItem
         fields = ["product", "quantity"]
