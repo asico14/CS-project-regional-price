@@ -125,7 +125,19 @@ export function priceAnswer(snapshot, rawWords, day = today()) {
   return blocks.join("\n\n");
 }
 
+const promotionsMemo = new WeakMap();
+
+/** Same answer for the same price list and day: computed once (the free
+ *  plan allows only 10 ms of CPU per message). */
 export function promotionsAnswer(snapshot, day = today()) {
+  const memo = promotionsMemo.get(snapshot);
+  if (memo && memo.day === day) return memo.text;
+  const text = computePromotions(snapshot, day);
+  promotionsMemo.set(snapshot, { day, text });
+  return text;
+}
+
+function computePromotions(snapshot, day) {
   const promotions = [];
   for (const product of snapshot.products) {
     for (const offer of product[5]) {
