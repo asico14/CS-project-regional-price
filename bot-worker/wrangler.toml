@@ -1,0 +1,16 @@
+# The always-on Telegram bot (Cloudflare Worker, free plan). See README.md.
+name = "narxlarim-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SNAPSHOT_URL = "https://raw.githubusercontent.com/asico14/CS-project-regional-price/bot-data/snapshot.json"
+DISCUSSION_GROUP_ID = "-1005928683220"
+
+# Every 5 minutes: close comment threads the price list did not know yet.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "PENDING"
+id = "REPLACE_WITH_KV_ID"

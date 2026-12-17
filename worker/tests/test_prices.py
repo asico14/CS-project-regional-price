@@ -180,3 +180,31 @@ class BotCommandTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SnapshotTests(unittest.TestCase):
+    def test_price_list_for_the_always_on_bot(self):
+        conn = make_prices_db()
+        conn.executescript("""
+            CREATE TABLE catalog_category (id INTEGER PRIMARY KEY, name TEXT);
+            INSERT INTO catalog_category VALUES (1, 'Sut mahsulotlari');
+            ALTER TABLE catalog_product ADD COLUMN category_id INTEGER DEFAULT 1;
+        """)
+        add_price(conn, 1, 1, 12000)
+        add_price(conn, 1, 2, 9800, regular=12900, until="2026-12-20")
+        add_price(conn, 1, 4, 100)  # closed store: left out
+        post_id = conn.execute(
+            "INSERT INTO posts_post (body, status, telegram_message_id, comments_enabled, "
+            "published_at) VALUES ('x', 'published', 77, 0, ?)",
+            (datasync_now := "2026-12-10 08:00:00.000000",)).lastrowid
+        import datasync
+        from datetime import datetime, timezone
+        snap = datasync.build_snapshot(conn, now=datetime(2026, 12, 10, 9, tzinfo=timezone.utc))
+        self.assertEqual(snap["cities"], ["Andijon", "Farg'ona"])
+        milk = next(p for p in snap["products"] if p[0] == "Sut 3.2%")
+        self.assertEqual(milk[1:5], ["Nestle", "l", 0.9, "Sut mahsulotlari"])
+        self.assertEqual([o[0] for o in milk[5]], [9800, 12000])  # cheapest first
+        self.assertEqual(milk[5][0][1:3], [12900, "2026-12-20"])
+        self.assertNotIn("Eski choy", [p[0] for p in snap["products"]])  # inactive
+        self.assertEqual(snap["comments"], {"77": 0})
+        self.assertTrue(post_id)

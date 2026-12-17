@@ -356,8 +356,95 @@ class SavedData:
         return db.connect(os.path.join(work, DB_NAME)), os.path.join(work, MEDIA_NAME)
 
 
+# --- the bot's price list (read by the Cloudflare Worker) ----------------------
+
+SNAPSHOT_BRANCH = "bot-data"
+# Channel posts whose comment setting the Worker needs to know.
+SNAPSHOT_POSTS_DAYS = 3
+
+
+def build_snapshot(conn, now=None):
+    """Everything the always-on bot needs to answer price questions:
+    active products with their current price in every active store, and
+    which recent channel posts have comments switched off. Prices are
+    public information; nothing private goes in here."""
+    now = now or db.utcnow()
+    cities = [r["name"] for r in conn.execute("SELECT name FROM locations_city ORDER BY name")]
+    city_index = {name: i for i, name in enumerate(cities)}
+    stores, store_index = [], {}
+    for row in conn.execute(
+            "SELECT s.id, s.name, c.name AS city FROM locations_store s "
+            "JOIN locations_city c ON c.id = s.city_id WHERE s.is_active = 1 ORDER BY s.id"):
+        store_index[row["id"]] = len(stores)
+        stores.append([row["name"], city_index[row["city"]]])
+    rows = conn.execute(prices.CURRENT_PRICES.replace(
+        "SELECT pr.product_id,", "SELECT pr.product_id, pr.store_id,")).fetchall()
+    by_product = {}
+    for row in rows:
+        by_product.setdefault(row["product_id"], []).append([
+            row["price"], row["regular_price"],
+            str(row["promo_until"])[:10] if row["promo_until"] else None,
+            store_index[row["store_id"]], str(row["observed_on"])[:10],
+        ])
+    products = []
+    for row in conn.execute(
+            "SELECT p.id, p.name, p.brand, p.unit, p.unit_size, c.name AS category "
+            "FROM catalog_product p JOIN catalog_category c ON c.id = p.category_id "
+            "WHERE p.is_active = 1 ORDER BY p.name, p.brand"):
+        offers = sorted(by_product.get(row["id"], []), key=lambda o: o[0])
+        products.append([row["name"], row["brand"], row["unit"],
+                         float(row["unit_size"]), row["category"], offers])
+    since = db.to_db(now - timedelta(days=SNAPSHOT_POSTS_DAYS))
+    comments = {
+        str(r["telegram_message_id"]): int(bool(r["comments_enabled"]))
+        for r in conn.execute(
+            f"SELECT telegram_message_id, comments_enabled FROM {db.TABLE} "
+            "WHERE status = ? AND telegram_message_id IS NOT NULL AND published_at >= ?",
+            (db.PUBLISHED, since))
+    }
+    return {"v": 1, "cities": cities, "stores": stores, "products": products,
+            "comments": comments}
+
+
+class SnapshotStore:
+    """Pushes the price list to the ``bot-data`` branch when it changed
+    (one commit, no history: only the latest list matters)."""
+
+    def __init__(self, ledger, save_ledger, workdir, branch=SNAPSHOT_BRANCH):
+        self.ledger = ledger
+        self.save_ledger = save_ledger
+        self.path = os.path.join(workdir, "snapshot.json")
+        self.branch = branch
+
+    def update(self, conn):
+        import hashlib
+        import json
+
+        snapshot = build_snapshot(conn)
+        body = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+        if self.ledger.get("snapshot") == digest:
+            return False
+        snapshot["generated"] = db.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        with open(self.path, "w", encoding="utf-8", newline="\n") as file:
+            json.dump(snapshot, file, ensure_ascii=False, separators=(",", ":"))
+        blob = git("hash-object", "-w", "--no-filters", self.path)
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},snapshot.json", env=env)
+            tree = git("write-tree", env=env)
+        commit = git("commit-tree", tree, "-m", "Price list for the bot")
+        git("push", "--force", "origin", f"{commit}:refs/heads/{self.branch}")
+        self.ledger["snapshot"] = digest
+        self.save_ledger()
+        print("Bot price list updated.", flush=True)
+        return True
+
+
 async def watch(application, data, ledger, store, channel, group, until,
-                clock=None, now=None, sleep=asyncio.sleep, poll_seconds=60):
+                clock=None, now=None, sleep=asyncio.sleep, poll_seconds=60,
+                snapshot=None, answer=True):
     """Publish, answer the bot, and keep doing so every ``poll_seconds``
     while the next scheduled post is due before ``until`` (monotonic
     seconds). Returns when that post is due, if it is later (the caller
@@ -384,10 +471,16 @@ async def watch(application, data, ledger, store, channel, group, until,
             if any(summary.values()):
                 print(f"Publishing: {summary}", flush=True)
             await _daily_and_menu(application, conn, ledger, store, channel)
-            wait = COMMENTS_WAIT_SECONDS if group and summary["published"] else 0
-            handled = await answer_updates(application, conn, wait)
-            if handled:
-                print(f"Bot messages handled: {handled}", flush=True)
+            if snapshot is not None:
+                try:
+                    snapshot.update(conn)
+                except Exception as error:  # noqa: BLE001 - publishing goes on
+                    logger.warning("Bot price list not updated: %s", error)
+            if answer:
+                wait = COMMENTS_WAIT_SECONDS if group and summary["published"] else 0
+                handled = await answer_updates(application, conn, wait)
+                if handled:
+                    print(f"Bot messages handled: {handled}", flush=True)
             due = db.next_scheduled_at(conn)
             if due is None:
                 return None
@@ -472,8 +565,15 @@ async def _run(data, ledger, store, token, channel, group, watch_minutes):
     application = Application.builder().token(token).build()
     bot.add_handlers(application, int(group) if group else None)
     async with application:
+        # With the always-on bot (Cloudflare Worker) Telegram sends messages
+        # to the Worker's webhook: this run must not read them as well.
+        webhook = (await application.bot.get_webhook_info()).url
+        if webhook:
+            print("The always-on bot answers messages; this run only publishes.")
         until = asyncio.get_running_loop().time() + watch_minutes * 60
-        return await watch(application, data, ledger, store, channel, group, until)
+        snapshot = SnapshotStore(ledger, store, os.path.join(data.workdir, "bot-data"))
+        return await watch(application, data, ledger, store, channel, group, until,
+                           snapshot=snapshot, answer=not webhook)
 
 
 def main(argv=None):
