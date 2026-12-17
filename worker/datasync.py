@@ -317,59 +317,163 @@ def cmd_apply_ledger(args):
     print(f"Publish log applied: {len(changed)} post(s) updated.")
 
 
-def cmd_publish(args):
-    work = os.path.abspath(args.workdir)
-    unpack(args.bundle, work, os.environ.get("DATA_KEY", ""))
-    ledger = ledger_mod.load(args.ledger, read_identity(work))
-    store = GitLogStore(ledger, args.ledger, args.branch, args.parent)
-    database = os.path.join(work, DB_NAME)
-    media = os.path.join(work, MEDIA_NAME)
-    os.environ["DATABASE_PATH"] = database  # for the bot's /status answer
-    os.environ["MEDIA_ROOT"] = media
+class SavedData:
+    """The data saved from the laptop, as a database the run can use.
 
+    ``head()`` says which save is on GitHub now; ``load()`` unpacks it. In a
+    single pass the bundle the workflow fetched is used as it is; while
+    watching, a newer save is fetched from the ``data`` branch so edits
+    made on the laptop meanwhile are respected.
+    """
+
+    def __init__(self, workdir, key, bundle=None, follow_branch=False):
+        self.workdir = os.path.abspath(workdir)
+        self.key = key
+        self.bundle = bundle
+        self.follow_branch = follow_branch
+        self.loads = 0
+
+    def head(self):
+        if not self.follow_branch:
+            return "bundle"
+        return git("ls-remote", "origin", "refs/heads/data").split()[0]
+
+    def load(self):
+        self.loads += 1
+        work = os.path.join(self.workdir, f"v{self.loads}")
+        bundle = self.bundle
+        if self.follow_branch:
+            git("fetch", "--quiet", "--no-tags", "--depth=1", "origin", "data")
+            data = subprocess.run(["git", "show", "FETCH_HEAD:bundle.enc"],
+                                  capture_output=True, check=True).stdout
+            bundle = os.path.join(self.workdir, f"bundle-v{self.loads}.enc")
+            os.makedirs(self.workdir, exist_ok=True)
+            with open(bundle, "wb") as file:
+                file.write(data)
+        unpack(bundle, work, self.key)
+        os.environ["DATABASE_PATH"] = os.path.join(work, DB_NAME)  # for /status
+        os.environ["MEDIA_ROOT"] = os.path.join(work, MEDIA_NAME)
+        return db.connect(os.path.join(work, DB_NAME)), os.path.join(work, MEDIA_NAME)
+
+
+async def watch(application, data, ledger, store, channel, group, until,
+                clock=None, now=None, sleep=asyncio.sleep, poll_seconds=60):
+    """Publish, answer the bot, and keep doing so every ``poll_seconds``
+    while the next scheduled post is due before ``until`` (monotonic
+    seconds). Returns when that post is due, if it is later (the caller
+    starts a fresh run for it), or None when nothing is scheduled."""
+    import publisher
+
+    clock = clock or db.utcnow
+    now = now or asyncio.get_running_loop().time
+    head, conn = None, None
+    try:
+        while True:
+            current = data.head()
+            if current != head:
+                if conn is not None:
+                    conn.close()
+                conn, media = data.load()
+                head = current
+                print(f"Using the data saved as {head[:12]}")
+            summary = await publish_run(
+                conn, ledger, store,
+                publisher.make_publisher(application.bot, channel, media),
+                now=clock(),
+            )
+            if any(summary.values()):
+                print(f"Publishing: {summary}", flush=True)
+            await _daily_and_menu(application, conn, ledger, store, channel)
+            wait = COMMENTS_WAIT_SECONDS if group and summary["published"] else 0
+            handled = await answer_updates(application, conn, wait)
+            if handled:
+                print(f"Bot messages handled: {handled}", flush=True)
+            due = db.next_scheduled_at(conn)
+            if due is None:
+                return None
+            seconds = (due - clock()).total_seconds()
+            if now() + max(seconds, 0) > until:
+                return due
+            await sleep(min(poll_seconds, max(1, seconds)))
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+async def _daily_and_menu(application, conn, ledger, store, channel):
+    if ledger.get("commands_version") != COMMANDS_VERSION:
+        await application.bot.set_my_commands(COMMANDS)
+        ledger["commands_version"] = COMMANDS_VERSION
+        store()
+        print("Bot command menu updated.")
+    if os.environ.get("DAILY_POST", "").strip() == "1":
+        try:
+            outcome = await post_daily_digest(application.bot, conn, ledger, store, channel)
+        except Exception as error:  # noqa: BLE001 - commands still get answers
+            outcome = f"failed: {error}"
+            logger.warning("Daily post failed: %s", error)
+        if outcome == "posted":
+            print("Daily post: posted")
+
+
+def start_next_run():
+    """Ask GitHub to run this workflow again (allowed for GITHUB_TOKEN)."""
+    import json
+    import urllib.request
+
+    token = os.environ.get("GITHUB_TOKEN", "")
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if not token or not repo:
+        print("::warning::Cannot start the next run: no GITHUB_TOKEN.")
+        return False
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/actions/workflows/publish.yml/dispatches",
+        data=json.dumps({"ref": os.environ.get("GITHUB_REF_NAME", "main")}).encode(),
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.status == 204
+
+
+def cmd_publish(args):
+    key = os.environ.get("DATA_KEY", "")
+    work = os.path.abspath(args.workdir)
+    data = SavedData(work, key, bundle=args.bundle, follow_branch=args.watch_minutes > 0)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     channel = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
     group = os.environ.get("TELEGRAM_DISCUSSION_GROUP_ID", "").strip()
-    with closing(db.connect(database)) as conn:
-        if not token or not channel:
+    if not token or not channel:
+        unpack(args.bundle, work, key)
+        with closing(db.connect(os.path.join(work, DB_NAME))) as conn:
             due = len(db.due_post_ids(conn, db.utcnow(), 1000))
-            print(f"::notice::TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID is not set, "
-                  f"so nothing was published ({due} post(s) are due).")
-            return
-        asyncio.run(_publish_and_answer(conn, ledger, store, token, channel,
-                                        group, media))
+        print(f"::notice::TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID is not set, "
+              f"so nothing was published ({due} post(s) are due).")
+        return
+    if not args.watch_minutes:
+        data.bundle = args.bundle
+    identity_work = os.path.join(work, "identity-check")
+    unpack(args.bundle, identity_work, key)
+    ledger = ledger_mod.load(args.ledger, read_identity(identity_work))
+    shutil.rmtree(identity_work, ignore_errors=True)
+    store = GitLogStore(ledger, args.ledger, args.branch, args.parent)
+    next_due = asyncio.run(_run(data, ledger, store, token, channel, group,
+                                args.watch_minutes))
+    if next_due is not None and args.watch_minutes:
+        print(f"Next post is due at {next_due:%Y-%m-%d %H:%M} UTC: starting a new run.")
+        start_next_run()
 
 
-async def _publish_and_answer(conn, ledger, store, token, channel, group, media):
+async def _run(data, ledger, store, token, channel, group, watch_minutes):
     from telegram.ext import Application
 
     import bot
-    import publisher
 
     application = Application.builder().token(token).build()
     bot.add_handlers(application, int(group) if group else None)
     async with application:
-        summary = await publish_run(
-            conn, ledger, store,
-            publisher.make_publisher(application.bot, channel, media),
-        )
-        print(f"Publishing: {summary}")
-        if ledger.get("commands_version") != COMMANDS_VERSION:
-            await application.bot.set_my_commands(COMMANDS)
-            ledger["commands_version"] = COMMANDS_VERSION
-            store()
-            print("Bot command menu updated.")
-        if os.environ.get("DAILY_POST", "").strip() == "1":
-            try:
-                outcome = await post_daily_digest(
-                    application.bot, conn, ledger, store, channel)
-            except Exception as error:  # noqa: BLE001 - commands still get answers
-                outcome = f"failed: {error}"
-                logger.warning("Daily post failed: %s", error)
-            print(f"Daily post: {outcome}")
-        wait = COMMENTS_WAIT_SECONDS if group and summary["published"] else 0
-        handled = await answer_updates(application, conn, wait)
-        print(f"Bot messages handled: {handled}")
+        until = asyncio.get_running_loop().time() + watch_minutes * 60
+        return await watch(application, data, ledger, store, channel, group, until)
 
 
 def main(argv=None):
@@ -390,6 +494,9 @@ def main(argv=None):
     command.add_argument("--workdir", required=True)
     command.add_argument("--branch", default="publish-log")
     command.add_argument("--parent", default="")
+    command.add_argument("--watch-minutes", type=int, default=0,
+                         help="keep publishing on time and answering the bot "
+                              "this long while posts are scheduled")
     command.set_defaults(run=cmd_publish)
     args = parser.parse_args(argv)
     try:

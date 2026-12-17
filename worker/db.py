@@ -124,6 +124,22 @@ def fail_stale(conn, now, stale_after=timedelta(minutes=10)):
     return cursor.rowcount
 
 
+def next_scheduled_at(conn):
+    """When the next scheduled post is due (aware UTC), or None."""
+    row = conn.execute(
+        f"SELECT MIN(scheduled_at) AS due FROM {TABLE} WHERE status = ?", (SCHEDULED,)
+    ).fetchone()
+    if not row or not row["due"]:
+        return None
+    text = str(row["due"]).replace("T", " ")[:26]
+    for pattern in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
+        try:
+            return datetime.strptime(text, pattern).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
 def count_by_status(conn):
     rows = conn.execute(f"SELECT status, COUNT(*) AS n FROM {TABLE} GROUP BY status")
     return {row["status"]: row["n"] for row in rows}

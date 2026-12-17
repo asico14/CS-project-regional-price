@@ -234,6 +234,29 @@ function Save-Office {
     Invoke-Tool 'git' @('update-ref', 'refs/remotes/origin/data', $commit) | Out-Null
     Set-Content -LiteralPath $BaseFile -Value $commit -Encoding Ascii
     Write-Host 'Saved to GitHub. Scheduled posts are published from there.' -ForegroundColor Green
+    Start-Publisher
+}
+
+# Ask GitHub to start the publisher now (it waits for each scheduled post and
+# publishes it on time). Uses the GitHub sign-in git already has on this
+# laptop; the token is never shown or stored anywhere else.
+function Start-Publisher {
+    try {
+        $remote = (& git remote get-url origin)
+        if ($remote -notmatch 'github\.com[:/](.+?)(\.git)?$') { return }
+        $repo = $Matches[1]
+        $answer = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
+        $token = ($answer | Where-Object { $_ -like 'password=*' } | Select-Object -First 1) -replace '^password=', ''
+        if (-not $token) { throw 'no GitHub sign-in' }
+        $headers = @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json' }
+        Invoke-RestMethod -Method Post -Headers $headers -ContentType 'application/json' `
+            -Uri "https://api.github.com/repos/$repo/actions/workflows/publish.yml/dispatches" `
+            -Body '{"ref":"main"}' | Out-Null
+        Write-Host 'The publisher on GitHub was started: posts go out at their time.' -ForegroundColor Green
+    } catch {
+        Write-Host ('Could not start the publisher right now; GitHub starts it on its own ' +
+                    'later (posts may then be late).') -ForegroundColor Yellow
+    }
 }
 
 function Stop-Office {

@@ -1,5 +1,9 @@
-# Publishes the scheduled posts to Telegram, every 10 minutes, without a
-# server. The back office runs on a laptop and saves its data, encrypted,
+# Publishes the scheduled posts to Telegram without a server. A run starts
+# when the laptop saves (office.cmd asks GitHub for one), every 10 minutes
+# as a backup (GitHub often skips these), and by itself: while posts are
+# scheduled, a run checks every minute for up to 5.5 hours, publishes each
+# post on time and answers the bot, then starts the next run if a post is
+# still waiting. The back office runs on a laptop and saves its data, encrypted,
 # to the "data" branch (office.ps1). This job unpacks a copy, sends the
 # posts that are due and records the results in ledger.json on the
 # "publish-log" branch, which the laptop reads back. See worker/datasync.py.
@@ -30,11 +34,12 @@ concurrency:
 
 permissions:
   contents: write  # to push the publish log
+  actions: write   # to start the next run while posts are waiting
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     env:
       DATA_KEY: ${{ secrets.DATA_KEY }}
     steps:
@@ -76,6 +81,7 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           TELEGRAM_DISCUSSION_GROUP_ID: ${{ secrets.TELEGRAM_DISCUSSION_GROUP_ID }}
           DAILY_POST: ${{ vars.DAILY_POST }}
+          GITHUB_TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
@@ -86,4 +92,5 @@ jobs:
             --bundle "$RUNNER_TEMP/bundle.enc" \
             --ledger "$RUNNER_TEMP/ledger.json" \
             --workdir "$RUNNER_TEMP/data" \
-            --parent "${{ steps.data.outputs.parent }}"
+            --parent "${{ steps.data.outputs.parent }}" \
+            --watch-minutes 330

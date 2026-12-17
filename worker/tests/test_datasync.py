@@ -363,3 +363,89 @@ class WorkerGuardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeSavedData:
+    """Stands in for SavedData: a list of databases, one per save."""
+
+    def __init__(self, conns, heads):
+        self.conns = list(conns)
+        self.heads = list(heads)
+        self.loads = 0
+
+    def head(self):
+        return self.heads.pop(0) if len(self.heads) > 1 else self.heads[0]
+
+    def load(self):
+        self.loads += 1
+        return self.conns.pop(0), "/tmp/media"
+
+
+class WatchTests(unittest.TestCase):
+    def run_watch(self, data, until, clock_times):
+        app = FakeApp(FakeBot([]))
+        app.bot.set_my_commands = mock.AsyncMock()
+        ledger = ledger_mod.new("x")
+        ticks = {"t": 0.0}
+        clocks = iter(clock_times)
+        current = {"now": NOW}
+
+        def clock():
+            current["now"] = next(clocks, current["now"])
+            return current["now"]
+
+        async def fake_sleep(seconds):
+            ticks["t"] += seconds
+
+        sent = []
+
+        async def fake_send(bot_, chat_id, post, media_root):
+            sent.append(post["id"])
+            return 900 + post["id"]
+
+        with mock.patch("publisher.send", fake_send):
+            due = asyncio.run(datasync.watch(
+                app, data, ledger, FakeStore(ledger), "@c", "", until,
+                clock=clock, now=lambda: ticks["t"], sleep=fake_sleep))
+        return due, sent, ledger
+
+    def test_waits_for_a_post_and_publishes_it_on_time(self):
+        conn = make_db()
+        post_id = add_post(conn, minutes=3)  # due in 3 minutes
+        # the clock moves 1 minute per pass
+        times = [NOW, NOW + timedelta(minutes=1), NOW + timedelta(minutes=2),
+                 NOW + timedelta(minutes=3), NOW + timedelta(minutes=4)]
+        with mock.patch.object(db, "utcnow", side_effect=lambda: times[min(len(times) - 1, 3)]):
+            due, sent, ledger = self.run_watch(FakeSavedData([conn], ["a"]), until=3600,
+                                               clock_times=times)
+        self.assertIsNone(due)  # nothing left to wait for
+        self.assertEqual(sent, [post_id])
+        self.assertEqual(ledger["posts"][str(post_id)]["status"], "published")
+
+    def test_far_post_hands_over_to_a_new_run(self):
+        conn = make_db()
+        add_post(conn, minutes=60 * 24)  # tomorrow
+        with mock.patch.object(db, "utcnow", return_value=NOW):
+            due, sent, _ = self.run_watch(FakeSavedData([conn], ["a"]), until=600,
+                                          clock_times=[NOW])
+        self.assertEqual(due, NOW + timedelta(days=1))
+        self.assertEqual(sent, [])
+
+    def test_a_new_save_on_github_is_loaded(self):
+        first, second = make_db(), make_db()
+        add_post(first, minutes=5)
+        add_post(second, minutes=5, body="edited on the laptop")
+        data = FakeSavedData([first, second], ["a", "b", "b"])
+        with mock.patch.object(db, "utcnow", return_value=NOW):
+            due, sent, _ = self.run_watch(data, until=3600, clock_times=[NOW])
+        self.assertEqual(data.loads, 2)
+        self.assertEqual(sent, [])  # not due yet when the hour ran out
+        self.assertEqual(due, NOW + timedelta(minutes=5))
+
+    def test_next_scheduled_at(self):
+        conn = make_db()
+        self.assertIsNone(db.next_scheduled_at(conn))
+        add_post(conn, minutes=30)
+        add_post(conn, minutes=10)
+        add_post(conn, status="draft", minutes=1)
+        self.assertEqual(db.next_scheduled_at(conn), NOW + timedelta(minutes=10))
