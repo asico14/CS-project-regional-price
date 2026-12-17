@@ -15,13 +15,15 @@ laptop (office.cmd)                      GitHub
 ```
 
 **Good to know:**
-- A scheduled post goes out at the first check after its time. Checks run
-  every 10 minutes; when GitHub is busy they can be late, sometimes by much
-  more.
-- The bot answers at the next check, not at once: `/narx sut` (where a
-  product is cheapest), `/narx kartoshka Andijon` (in one city), `/aksiya`
-  (running promotions), or just a product name in a private chat. It uses
-  the data from your last save, so it works while the laptop is off.
+- **Posts go out on time.** Saving in `office.cmd` starts the publisher on
+  GitHub; it waits for each scheduled post and sends it at its minute (for
+  far-away posts it starts a fresh run by itself).
+- **The bot answers at once, day and night**, through a free Cloudflare
+  Worker (`bot-worker/`): `/narx sut` (where a product is cheapest),
+  `/narx kartoshka Andijon` (in one city), `/aksiya` (running promotions),
+  or just a product name in a private chat. It uses the prices from your
+  last save (the publisher puts a public price list on the `bot-data`
+  branch), so it works while the laptop is off.
 - **Daily promotions post (optional):** the bot can post the running
   promotions to the channel by itself, once a day after 09:00. Switch it on
   under Settings → Secrets and variables → Actions → **Variables** → New
@@ -109,3 +111,18 @@ run `office.cmd` again.
   (`bundle.previous.enc`).
 - The laptop's copy of the data before each download is kept in the
   container, in `/data/previous`.
+
+## The always-on bot (Cloudflare)
+Already set up: the Worker `narxlarim-bot` runs on the free Cloudflare plan
+at `https://narxlarim-bot.narxlarim-bot.workers.dev` and Telegram sends the
+bot's messages there. Its settings are in `bot-worker/wrangler.toml`; the bot
+token and the webhook secret are stored as Cloudflare secrets.
+
+- **Change the Worker:** edit `bot-worker/src/`, run `npm test` and
+  `npx wrangler deploy` in `bot-worker/` (after `npx wrangler login`).
+- **New bot token:** `npx wrangler secret put TELEGRAM_BOT_TOKEN`, and
+  update the GitHub secret too.
+- **Back to the old way** (GitHub answering the bot every few minutes):
+  delete the webhook with
+  `https://api.telegram.org/bot<TOKEN>/deleteWebhook` in your browser.
+

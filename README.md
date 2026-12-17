@@ -55,8 +55,11 @@ translation of the back office.
 - **Bot on its own:** anyone can ask the bot for prices without the back
   office: `/narx sut` (cheapest stores), `/narx kartoshka Andijon` (one
   city), `/aksiya` (running promotions), or just the product name in a
-  private chat (`worker/prices.py`). Optionally it also posts the running
-  promotions to the channel once a day by itself (`DAILY_POST=1`).
+  private chat. It answers at once, day and night, from a free Cloudflare
+  Worker (`bot-worker/`, webhook) that reads the public price list the
+  GitHub publisher keeps on the `bot-data` branch; the same answers as
+  `worker/prices.py`. Optionally it also posts the running promotions to
+  the channel once a day by itself (`DAILY_POST=1`).
 - **i18n:** every back-office page, form, message and channel post is in
   Uzbek by default, with Russian as the second language.
 
