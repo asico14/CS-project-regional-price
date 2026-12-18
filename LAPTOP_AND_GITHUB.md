@@ -112,6 +112,19 @@ run `office.cmd` again.
 - The laptop's copy of the data before each download is kept in the
   container, in `/data/previous`.
 
+## The website and the bot's buttons
+- **Website for shoppers:** <https://narxlarim-bot.narxlarim-bot.workers.dev/>
+  — search (Uzbek, Russian or English), categories, promotions, city,
+  sorting, and each product's price in every store. Inside Telegram the
+  bot's **🛒 Narxlar** button opens the same site as a mini app. Every
+  channel post has a **🛒 Narxlarni ko'rish** button that opens it, and
+  the back office links to it (🌐 tab).
+- **The bot works with buttons:** a menu under the message box
+  (🔎 Mahsulot qidirish, 🔥 Aksiyalar, 📂 Toifalar, 📍 Shahar, 🛒 Saytni
+  ochish); results, categories and promotions are tap-buttons with ◀️ ▶️
+  pages; each person's city is remembered. Typing a product name still
+  works, in any language.
+
 ## The always-on bot (Cloudflare)
 Already set up: the Worker `narxlarim-bot` runs on the free Cloudflare plan
 at `https://narxlarim-bot.narxlarim-bot.workers.dev` and Telegram sends the
@@ -122,6 +135,9 @@ token and the webhook secret are stored as Cloudflare secrets.
   `npx wrangler deploy` in `bot-worker/` (after `npx wrangler login`).
 - **New bot token:** `npx wrangler secret put TELEGRAM_BOT_TOKEN`, and
   update the GitHub secret too.
+- **Settings sent to Telegram again** (webhook, menu, mini-app button):
+  open `https://narxlarim-bot.narxlarim-bot.workers.dev/setup?key=<WEBHOOK_SECRET>`
+  with the secret from `bot-worker/.dev.vars` (kept on this laptop only).
 - **Back to the old way** (GitHub answering the bot every few minutes):
   delete the webhook with
   `https://api.telegram.org/bot<TOKEN>/deleteWebhook` in your browser.
