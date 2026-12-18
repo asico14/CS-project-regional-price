@@ -14,6 +14,8 @@
 import { searchLib } from "./search.js";
 
 const S = searchLib();
+// Plain comparison: localeCompare is too slow for the 10 ms CPU budget.
+const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 export const { fold } = S;
 
 export const UNITS = { kg: "kg", l: "litr", pc: "dona", pack: "qadoq" };
@@ -229,28 +231,43 @@ export function categoryScreen(snapshot, index, page, city, day, siteUrl) {
   if (!category) return categoriesScreen(snapshot);
   const products = snapshot.products
     .filter((p) => p.c === Number(index))
-    .sort((a, b) => (b.o.length > 0) - (a.o.length > 0) || a.n.localeCompare(b.n));
+    .sort((a, b) => (b.o.length > 0) - (a.o.length > 0) || byText(a.n, b.n));
   return {
     text: `${category[1]} ${category[0]} — ${products.length} ta mahsulot (${cityName(snapshot, city)}).\nNarxini ko'rish uchun tanlang:`,
     keyboard: productPage(snapshot, products, page, city, day, (n) => `c:${index}:${n}`, siteUrl, `#c=${index}`),
   };
 }
 
-export function promotionsScreen(snapshot, page, city, day, siteUrl) {
+const promotionMemo = new WeakMap();
+
+/** Running promotions (best one per product), computed once per list,
+ *  city and day. */
+function promotionItems(snapshot, city, day) {
+  let memo = promotionMemo.get(snapshot);
+  if (!memo) { memo = new Map(); promotionMemo.set(snapshot, memo); }
+  const key = `${city}|${day}`;
+  if (memo.has(key)) return memo.get(key);
   const items = [];
   for (const p of snapshot.products) {
     let best = null;
-    for (const o of offersFor(snapshot, p, city, day)) {
+    for (const o of p.o) {
+      if (city !== null && city !== undefined && snapshot.stores[o[3]][1] !== city) continue;
       if (!promotionRunning(o, day)) continue;
       const discount = Math.round((100 * (o[1] - o[0])) / o[1]);
       if (!best || discount > best.discount) best = { discount, offer: o };
     }
     if (best) items.push({ p, ...best });
   }
+  items.sort((a, b) => b.discount - a.discount || byText(a.p.n, b.p.n));
+  memo.set(key, items);
+  return items;
+}
+
+export function promotionsScreen(snapshot, page, city, day, siteUrl) {
+  const items = promotionItems(snapshot, city, day);
   if (!items.length) {
     return { text: `🔥 ${cityName(snapshot, city)}: hozir aksiyalar yo'q.`, keyboard: [[{ text: MENU.city, callback_data: "cities" }]] };
   }
-  items.sort((a, b) => b.discount - a.discount || a.p.n.localeCompare(b.p.n));
   const pages = Math.ceil(items.length / PAGE);
   const current = Math.min(Math.max(0, page), pages - 1);
   const lines = [`🔥 Aksiyalar (${cityName(snapshot, city)}) — ${items.length} ta:`, ""];

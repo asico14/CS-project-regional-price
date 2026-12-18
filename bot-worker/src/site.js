@@ -135,7 +135,10 @@ footer { max-width: 1200px; margin: 1rem auto 0; padding: 1.2rem 1rem 2.5rem; co
 
 /** The website's script: the bot's search code plus siteMain(). */
 export function appScript(searchSource, photoBase) {
-  return `(${siteMain.toString()})((${searchSource})(), ${JSON.stringify(photoBase)});`;
+  // Wrangler's bundler may add __name(fn, "name") calls inside functions;
+  // the browser needs a stand-in for that helper.
+  return `var __name = function (target) { return target; };\n` +
+    `(${siteMain.toString()})((${searchSource})(), ${JSON.stringify(photoBase)});`;
 }
 
 function siteMain(S, PHOTO_BASE) {

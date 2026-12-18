@@ -24,7 +24,8 @@ import {
 import { searchLib } from "./search.js";
 import { PAGE_HTML, appScript } from "./site.js";
 
-const SNAPSHOT_TTL_MS = 60 * 1000;
+// Keep the parsed list (and its search index) for 5 minutes per instance.
+const SNAPSHOT_TTL_MS = 5 * 60 * 1000;
 const PENDING_TTL_SECONDS = 2 * 3600;
 let cached = { at: 0, data: null, raw: null };
 

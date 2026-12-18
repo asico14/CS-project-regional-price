@@ -73,21 +73,29 @@ export function searchLib() {
     return folded ? folded.split(" ") : [];
   }
 
-  // A dictionary word found in a product token: short words must be whole.
-  function termInToken(term, token) {
-    if (term.length <= 3) return token === term;
-    return token.startsWith(term) || (term.length >= 6 && token.includes(term));
-  }
+  // Dictionary word -> its groups, for fast lookups (the free Cloudflare
+  // plan allows only 10 ms of CPU per message).
+  const TERM_GROUPS = new Map();
+  GROUPS.forEach((group, g) => group.forEach((term) => {
+    if (!TERM_GROUPS.has(term)) TERM_GROUPS.set(term, []);
+    TERM_GROUPS.get(term).push(g);
+  }));
 
-  // The product types a single folded word belongs to ("yogurt" -> yogurt).
+  // The product types a folded word belongs to: a dictionary word must be
+  // the whole word (short ones) or its beginning ("shokoladniy").
   const tokenGroupsCache = new Map();
   function tokenGroups(token) {
     let found = tokenGroupsCache.get(token);
-    if (!found) {
-      found = [];
-      GROUPS.forEach((group, g) => { if (group.some((term) => termInToken(term, token))) found.push(g); });
-      tokenGroupsCache.set(token, found);
+    if (found) return found;
+    const set = new Set();
+    const exact = TERM_GROUPS.get(token);
+    if (exact) exact.forEach((g) => set.add(g));
+    for (let n = 4; n < token.length; n += 1) {
+      const groups = TERM_GROUPS.get(token.slice(0, n));
+      if (groups) groups.forEach((g) => set.add(g));
     }
+    found = Array.from(set);
+    tokenGroupsCache.set(token, found);
     return found;
   }
 
@@ -117,9 +125,7 @@ export function searchLib() {
       const brand = words(p.b);
       const tokens = name.concat(brand);
       const groups = new Set();
-      GROUPS.forEach((group, g) => {
-        if (group.some((term) => tokens.some((token) => termInToken(term, token)))) groups.add(g);
-      });
+      tokens.forEach((token) => tokenGroups(token).forEach((g) => groups.add(g)));
       return { name, brand, groups, category: categoryWords[p.c] || [] };
     });
     indexes.set(snapshot, idx);
