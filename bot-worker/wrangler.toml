@@ -6,6 +6,9 @@ compatibility_date = "2026-12-01"
 [vars]
 SNAPSHOT_URL = "https://raw.githubusercontent.com/asico14/CS-project-regional-price/bot-data/snapshot.json"
 DISCUSSION_GROUP_ID = "-1005928683220"
+PHOTO_BASE = "https://raw.githubusercontent.com/asico14/CS-project-regional-price/main/web/catalog/demo_catalog/photos/"
+CHANNEL_URL = "https://t.me/RegionalPrice"
+BOT_URL = "https://t.me/narxlarimbot"
 
 # Every 5 minutes: close comment threads the price list did not know yet.
 [triggers]

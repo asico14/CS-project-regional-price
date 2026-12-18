@@ -100,6 +100,8 @@ function Initialize-EnvFile {
         $logUrl = "https://raw.githubusercontent.com/$($Matches[1])/publish-log/ledger.json"
         if ((Get-Setting 'PUBLISH_LOG_URL') -ne $logUrl) { Set-Setting 'PUBLISH_LOG_URL' $logUrl }
     }
+    # The public website (Cloudflare Worker), linked from the back office.
+    if (-not (Get-Setting 'SITE_URL')) { Set-Setting 'SITE_URL' 'https://narxlarim-bot.narxlarim-bot.workers.dev/' }
 }
 
 # --- GitHub ----------------------------------------------------------------------

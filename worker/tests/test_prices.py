@@ -186,9 +186,12 @@ class SnapshotTests(unittest.TestCase):
     def test_price_list_for_the_always_on_bot(self):
         conn = make_prices_db()
         conn.executescript("""
-            CREATE TABLE catalog_category (id INTEGER PRIMARY KEY, name TEXT);
-            INSERT INTO catalog_category VALUES (1, 'Sut mahsulotlari');
+            CREATE TABLE catalog_category (id INTEGER PRIMARY KEY, name TEXT, icon TEXT);
+            INSERT INTO catalog_category VALUES (1, 'Sut mahsulotlari', '🥛');
             ALTER TABLE catalog_product ADD COLUMN category_id INTEGER DEFAULT 1;
+            ALTER TABLE catalog_product ADD COLUMN barcode TEXT DEFAULT '';
+            ALTER TABLE catalog_product ADD COLUMN image TEXT DEFAULT '';
+            UPDATE catalog_product SET barcode = '4780042470011', image = 'products/x.jpg' WHERE id = 1;
         """)
         add_price(conn, 1, 1, 12000)
         add_price(conn, 1, 2, 9800, regular=12900, until="2026-12-20")
@@ -199,12 +202,22 @@ class SnapshotTests(unittest.TestCase):
             (datasync_now := "2026-12-10 08:00:00.000000",)).lastrowid
         import datasync
         from datetime import datetime, timezone
-        snap = datasync.build_snapshot(conn, now=datetime(2026, 12, 10, 9, tzinfo=timezone.utc))
+        import tempfile, os
+        photos = tempfile.mkdtemp()
+        open(os.path.join(photos, "4780042470011.jpg"), "wb").close()
+        snap = datasync.build_snapshot(conn, now=datetime(2026, 12, 10, 9, tzinfo=timezone.utc),
+                                       photo_dir=photos)
+        self.assertEqual(snap["v"], 2)
         self.assertEqual(snap["cities"], ["Andijon", "Farg'ona"])
-        milk = next(p for p in snap["products"] if p[0] == "Sut 3.2%")
-        self.assertEqual(milk[1:5], ["Nestle", "l", 0.9, "Sut mahsulotlari"])
-        self.assertEqual([o[0] for o in milk[5]], [9800, 12000])  # cheapest first
-        self.assertEqual(milk[5][0][1:3], [12900, "2026-12-20"])
-        self.assertNotIn("Eski choy", [p[0] for p in snap["products"]])  # inactive
+        self.assertEqual(snap["categories"], [["Sut mahsulotlari", "🥛"]])
+        milk = next(p for p in snap["products"] if p["n"] == "Sut 3.2%")
+        self.assertEqual((milk["i"], milk["b"], milk["u"], milk["s"], milk["c"]),
+                         (1, "Nestle", "l", 0.9, 0))
+        self.assertEqual(milk["ph"], "4780042470011")
+        self.assertEqual([o[0] for o in milk["o"]], [9800, 12000])  # cheapest first
+        self.assertEqual(milk["o"][0][1:3], [12900, "2026-12-20"])
+        meat = next(p for p in snap["products"] if p["n"] == "Mol go'shti")
+        self.assertNotIn("ph", meat)
+        self.assertNotIn("Eski choy", [p["n"] for p in snap["products"]])  # inactive
         self.assertEqual(snap["comments"], {"77": 0})
         self.assertTrue(post_id)

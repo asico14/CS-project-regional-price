@@ -936,3 +936,6 @@ msgstr ""
 
 msgid "Go to products"
 msgstr "Перейти к товарам"
+
+msgid "Public website"
+msgstr "Публичный сайт"

@@ -363,12 +363,25 @@ SNAPSHOT_BRANCH = "bot-data"
 SNAPSHOT_POSTS_DAYS = 3
 
 
-def build_snapshot(conn, now=None):
-    """Everything the always-on bot needs to answer price questions:
-    active products with their current price in every active store, and
+# Pack photos that are in the public repository (the demo catalogue); the
+# website and the bot link to them on GitHub. Photos uploaded in the back
+# office stay private, so those products show a tile instead.
+PHOTO_DIR = os.environ.get("SITE_PHOTO_DIR", os.path.join("web", "catalog", "demo_catalog", "photos"))
+
+
+def build_snapshot(conn, now=None, photo_dir=None):
+    """Everything the always-on bot and the website need: active products
+    with their current price in every active store, the categories, and
     which recent channel posts have comments switched off. Prices are
-    public information; nothing private goes in here."""
+    public information; nothing private goes in here.
+
+    Format (v2): products are objects
+    ``{"i": id, "n": name, "b": brand, "u": unit, "s": size,
+    "c": category index, "o": offers, "ph": barcode of a public photo}``,
+    offers ``[price, regular_price, promo_until, store index, observed_on]``
+    sorted by price."""
     now = now or db.utcnow()
+    photo_dir = PHOTO_DIR if photo_dir is None else photo_dir
     cities = [r["name"] for r in conn.execute("SELECT name FROM locations_city ORDER BY name")]
     city_index = {name: i for i, name in enumerate(cities)}
     stores, store_index = [], {}
@@ -377,6 +390,10 @@ def build_snapshot(conn, now=None):
             "JOIN locations_city c ON c.id = s.city_id WHERE s.is_active = 1 ORDER BY s.id"):
         store_index[row["id"]] = len(stores)
         stores.append([row["name"], city_index[row["city"]]])
+    categories, category_index = [], {}
+    for row in conn.execute("SELECT id, name, icon FROM catalog_category ORDER BY name"):
+        category_index[row["id"]] = len(categories)
+        categories.append([row["name"], row["icon"] or "🛒"])
     rows = conn.execute(prices.CURRENT_PRICES.replace(
         "SELECT pr.product_id,", "SELECT pr.product_id, pr.store_id,")).fetchall()
     by_product = {}
@@ -388,12 +405,18 @@ def build_snapshot(conn, now=None):
         ])
     products = []
     for row in conn.execute(
-            "SELECT p.id, p.name, p.brand, p.unit, p.unit_size, c.name AS category "
-            "FROM catalog_product p JOIN catalog_category c ON c.id = p.category_id "
-            "WHERE p.is_active = 1 ORDER BY p.name, p.brand"):
-        offers = sorted(by_product.get(row["id"], []), key=lambda o: o[0])
-        products.append([row["name"], row["brand"], row["unit"],
-                         float(row["unit_size"]), row["category"], offers])
+            "SELECT id, name, brand, unit, unit_size, category_id, barcode, image "
+            "FROM catalog_product WHERE is_active = 1 ORDER BY name, brand"):
+        product = {
+            "i": row["id"], "n": row["name"], "b": row["brand"], "u": row["unit"],
+            "s": float(row["unit_size"]), "c": category_index.get(row["category_id"], 0),
+            "o": sorted(by_product.get(row["id"], []), key=lambda o: o[0]),
+        }
+        barcode = row["barcode"] or ""
+        if barcode and row["image"] and photo_dir and \
+                os.path.isfile(os.path.join(photo_dir, f"{barcode}.jpg")):
+            product["ph"] = barcode
+        products.append(product)
     since = db.to_db(now - timedelta(days=SNAPSHOT_POSTS_DAYS))
     comments = {
         str(r["telegram_message_id"]): int(bool(r["comments_enabled"]))
@@ -402,8 +425,8 @@ def build_snapshot(conn, now=None):
             "WHERE status = ? AND telegram_message_id IS NOT NULL AND published_at >= ?",
             (db.PUBLISHED, since))
     }
-    return {"v": 1, "cities": cities, "stores": stores, "products": products,
-            "comments": comments}
+    return {"v": 2, "cities": cities, "stores": stores, "categories": categories,
+            "products": products, "comments": comments}
 
 
 class SnapshotStore:

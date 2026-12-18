@@ -929,3 +929,6 @@ msgstr ""
 
 msgid "Go to products"
 msgstr "Mahsulotlarga o'tish"
+
+msgid "Public website"
+msgstr "Ommaviy sayt"

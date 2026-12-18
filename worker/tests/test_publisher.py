@@ -151,3 +151,16 @@ class StatusTransitionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SiteButtonTests(unittest.TestCase):
+    def test_button_only_with_site_url(self):
+        import os
+        from unittest import mock
+
+        with mock.patch.dict(os.environ, {"SITE_URL": ""}):
+            self.assertIsNone(publisher.site_button())
+        with mock.patch.dict(os.environ, {"SITE_URL": "https://example.workers.dev/"}):
+            markup = publisher.site_button()
+        button = markup.inline_keyboard[0][0]
+        self.assertEqual((button.text, button.url), ("🛒 Narxlarni ko'rish", "https://example.workers.dev/"))

@@ -26,8 +26,8 @@ TASHKENT = timezone(timedelta(hours=5), "Asia/Tashkent")
 # have them (web/posts/tests_worker_schema.py).
 COLUMNS = {
     "catalog_product": ("id", "name", "brand", "unit", "unit_size", "is_active",
-                        "category_id"),
-    "catalog_category": ("id", "name"),
+                        "category_id", "barcode", "image"),
+    "catalog_category": ("id", "name", "icon"),
     "catalog_price": ("id", "product_id", "store_id", "price", "regular_price",
                       "promo_until", "observed_on", "created_at"),
     "locations_store": ("id", "name", "city_id", "is_active"),

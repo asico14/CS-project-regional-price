@@ -317,3 +317,6 @@ select.compact { width: auto; padding: .35rem .5rem; font-size: .88rem; }
 .error-page { text-align: center; padding: 3rem 1rem; }
 .error-page .error-code { font-size: 4.5rem; font-weight: 800; color: var(--primary); line-height: 1; }
 .error-page p { color: var(--muted); max-width: 32rem; margin: 1rem auto 1.5rem; }
+
+.tabs .tab-site { margin-left: auto; }
+.tabs .tab-site + .tab-admin { margin-left: 0; }

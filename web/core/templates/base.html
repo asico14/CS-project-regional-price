@@ -70,6 +70,7 @@
       <a href="{% url 'baskets:basket_list' %}"{% if nav_active == "baskets" %} class="active" aria-current="page"{% endif %}>🧺 {% translate "Baskets" %}</a>
       <a href="{% url 'posts:post_list' %}"{% if nav_active == "posts" %} class="active" aria-current="page"{% endif %}>📣 {% translate "Posts" %}</a>
       <a href="{% url 'locations:store_list' %}"{% if nav_active == "stores" %} class="active" aria-current="page"{% endif %}>🏬 {% translate "Stores" %}</a>
+      {% if public_site_url %}<a class="tab-site" href="{{ public_site_url }}" target="_blank" rel="noopener">🌐 {% translate "Public website" %}</a>{% endif %}
       <a class="tab-admin" href="{% url 'admin:index' %}">⚙️ {% translate "Admin" %}</a>
     </nav>
     {% endif %}

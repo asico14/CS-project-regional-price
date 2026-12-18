@@ -20,6 +20,7 @@ def shop(request):
                   "posts": "posts"}.get(namespace, "")
     return {
         "nav_active": active,
+        "public_site_url": __import__("os").environ.get("SITE_URL", "").strip(),
         "shop_cities": City.objects.all(),
         "shop_city": session.get(SESSION_CITY, "") if session is not None else "",
     }

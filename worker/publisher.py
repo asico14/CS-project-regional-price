@@ -30,6 +30,7 @@ import os
 from datetime import timedelta
 from html import escape
 
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.constants import ParseMode
 from telegram.error import BadRequest, Forbidden, NetworkError, RetryAfter, TimedOut
 
@@ -86,6 +87,15 @@ def prepare(post, media_root):
     return html, photo
 
 
+def site_button():
+    """A "see the prices" button under each channel post, when the website's
+    address is configured (SITE_URL)."""
+    url = os.environ.get("SITE_URL", "").strip()
+    if not url:
+        return None
+    return InlineKeyboardMarkup([[InlineKeyboardButton("🛒 Narxlarni ko'rish", url=url)]])
+
+
 async def send(bot, chat_id, post, media_root):
     """Send one post; return the Telegram message id.
 
@@ -97,11 +107,12 @@ async def send(bot, chat_id, post, media_root):
             with open(photo, "rb") as file:
                 message = await bot.send_photo(
                     chat_id=chat_id, photo=file, caption=html,
-                    parse_mode=ParseMode.HTML,
+                    parse_mode=ParseMode.HTML, reply_markup=site_button(),
                 )
         else:
             message = await bot.send_message(
                 chat_id=chat_id, text=html, parse_mode=ParseMode.HTML,
+                reply_markup=site_button(),
             )
     except RetryAfter as error:
         wait = error.retry_after
